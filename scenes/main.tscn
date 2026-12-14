@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://cyc8y60l3urga"]
 
 [ext_resource type="Script" uid="uid://b7gux8w6ub482" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dpulav2v882fs" path="res://scripts/lantern.gd" id="2_lantern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
 
 [node name="Main" type="Node2D"]
 
+[node name="Night" type="CanvasModulate" parent="."]
+color = Color(0.015, 0.016, 0.022, 1)
+
 [node name="Ground" type="Polygon2D" parent="."]
-color = Color(0.16, 0.18, 0.15, 1)
+color = Color(0.45, 0.42, 0.34, 1)
 polygon = PackedVector2Array(-2000, -2000, 2000, -2000, 2000, 2000, -2000, 2000)
 
 [node name="Player" type="CharacterBody2D" parent="."]
@@ -24,3 +28,8 @@ shape = SubResource("RectangleShape2D_body")
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position_smoothing_enabled = true
 position_smoothing_speed = 5.0
+
+[node name="Lantern" type="PointLight2D" parent="Player"]
+color = Color(1, 0.86, 0.62, 1)
+energy = 1.25
+script = ExtResource("2_lantern")
