@@ -14,6 +14,10 @@
 4. 项目按 2D 配置：画面拉伸为 `canvas_items` / `expand`，渲染器为 Compatibility（OpenGL）。
 5. 在编辑器中按 `F5`，或点击右上角的运行按钮，即可运行游戏。主场景是 `scenes/main.tscn`。用方向键或 WASD 移动，镜头会平滑跟随角色。
 
+## 参与贡献
+
+请先阅读 [贡献说明](CONTRIBUTING.md)。改动从 issue 开始，再从 `main` 拉分支；一个 PR 只做一件事。
+
 ## 许可证
 
 代码以 [MIT 许可证](LICENSE) 发布。版权所有 © 2026 leen2175。
