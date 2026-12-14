@@ -1,0 +1,21 @@
+# lantern-walk（提灯漫游）
+
+提灯漫游是一款 2D 俯视游戏。玩家在夜里提着一盏灯行走，只有灯火照亮的范围才看得清楚。
+
+## 引擎版本
+
+请使用 **Godot 4.8 稳定版**（`4.8-stable`，2026 年 12 月 10 日发布）打开本项目。下载地址：[Godot 4.8 stable](https://godotengine.org/download/archive/4.8-stable/)。
+
+## 打开和运行
+
+1. 安装 Godot 4.8 稳定版。
+2. 启动 Godot，在项目管理器里选择「导入」。
+3. 选中本仓库根目录中的 `project.godot`，然后打开项目。
+4. 项目按 2D 配置：画面拉伸为 `canvas_items` / `expand`，渲染器为 Compatibility（OpenGL）。
+5. 在编辑器中按 `F5`，或点击右上角的运行按钮，即可运行游戏。
+
+仓库目前只有项目骨架，还没有主场景。第一次按 `F5` 时，Godot 会要求指定主场景；玩法场景会在后续提交中加入。
+
+## 许可证
+
+代码以 [MIT 许可证](LICENSE) 发布。版权所有 © 2026 leen2175。
