@@ -1,0 +1,84 @@
+extends SceneTree
+## Run: godot --headless --path . --script res://tests/two_courtyards.gd
+
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func check(condition: bool, clue: String) -> void:
+	if not condition:
+		failures += 1
+		push_error(clue)
+
+func run_frames(count: int) -> void:
+	for i in count:
+		await physics_frame
+
+func walk(action: String, frames: int) -> void:
+	Input.action_press(action)
+	await run_frames(frames)
+	Input.action_release(action)
+	await run_frames(3)
+
+func place(p: CharacterBody2D, pos: Vector2) -> void:
+	p.position = pos
+	await run_frames(5)
+
+func _run() -> void:
+	check(change_scene_to_file("res://scenes/main.tscn") == OK, "main could not open")
+	await scene_changed
+	await run_frames(5)
+	var p: CharacterBody2D = current_scene.get_node("Player")
+	var msg: Control = current_scene.get_node("%Message")
+	check(p.position == Vector2(0,190), "stage 1 spawn changed")
+	await place(p, Vector2(0,-388))
+	check(msg.visible and not p.get("has_key"), "stage 1 unkeyed door should show hint")
+	await place(p, Vector2(0,190))
+	check(not msg.visible, "stage 1 hint should clear on exit")
+	await place(p, Vector2(-70,110))
+	check(p.get("has_key") and not is_instance_valid(current_scene.get_node_or_null("Courtyard/Key")), "stage 1 pickup did not register")
+	p.position = Vector2(0,-388)
+	await run_frames(12)
+	check(current_scene.scene_file_path == "res://scenes/corridor.tscn", "stage 1 keyed door did not advance")
+	if failures:
+		quit(1)
+		return
+	p = current_scene.get_node("Player")
+	msg = current_scene.get_node("%Message")
+	check(p.position == Vector2(0,233) and not p.get("has_key"), "stage 2 must initialize a fresh player")
+	check(not msg.visible and current_scene.has_node("Courtyard/Key"), "stage 2 inherited stale UI or missing key")
+	if "--side-yard" in OS.get_cmdline_user_args():
+		var clue := current_scene.get_node("Courtyard/SideYardClues/FallenSign/Leaf") as Sprite2D
+		var marker := current_scene.get_node("Courtyard/SideYardClues/WestMarker/Leaf") as Sprite2D
+		check(clue.texture != null and clue.texture == marker.texture, "side-yard clue must match the west marker")
+		await walk("move_right", 72)
+		await walk("move_up", 42)
+		check(p.position.distance_to(clue.global_position) < 60 and not p.get("has_key"), "south entrance should reach the optional clue")
+		await walk("move_up", 52)
+		await walk("move_left", 72)
+		check(absf(p.position.x) < 13 and p.position.y < -50, "north opening must rejoin the main route")
+		await walk("move_up", 61)
+	else:
+		await walk("move_up", 154)
+	await walk("move_up",36)
+	check(p.position.y > -330 and p.position.y < -310, "center divider must block movement")
+	# Walk via the east opening to the north door, then the west path to the key.
+	await walk("move_right",75)
+	await walk("move_up",36)
+	check(p.position.y < -410, "east opening should allow passage")
+	await walk("move_left",75)
+	check(msg.visible and not p.get("has_key"), "stage 2 door must require its own key")
+	await walk("move_down",11)
+	await walk("move_left",90)
+	await walk("move_down",69)
+	check(p.get("has_key"), "stage 2 west alcove should be accessible")
+	await walk("move_up",69)
+	await walk("move_right",90)
+	await walk("move_up",16)
+	check(msg.visible and msg.get_node("Card/Label").text.begins_with("走到了门口"), "stage 2 should end at the keyed door")
+	var end_position := p.position
+	await walk("move_right",25)
+	check(p.position == end_position, "ending should lock player movement")
+	print("Two-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
+	quit(0 if failures == 0 else 1)

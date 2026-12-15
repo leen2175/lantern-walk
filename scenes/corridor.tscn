@@ -1,0 +1,179 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/courtyard_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/wall_stub.png" id="2_wall"]
+
+[ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="3_leaf"]
+
+[sub_resource type="RectangleShape2D" id="side"]
+size = Vector2(32, 800)
+[sub_resource type="RectangleShape2D" id="span"]
+size = Vector2(368, 32)
+[sub_resource type="RectangleShape2D" id="divider"]
+size = Vector2(340, 28)
+[sub_resource type="RectangleShape2D" id="alcove"]
+size = Vector2(120, 28)
+
+[sub_resource type="RectangleShape2D" id="side_yard_wall"]
+size = Vector2(224, 28)
+
+[node name="Corridor" instance=ExtResource("1_base")]
+
+[node name="Ground" parent="Courtyard"]
+polygon = PackedVector2Array(-416, -480, 416, -480, 416, 320, -416, 320)
+uv = PackedVector2Array(0, 0, 832, 0, 832, 800, 0, 800)
+
+[node name="West" parent="Courtyard/Walls"]
+position = Vector2(-400, -80)
+shape = SubResource("side")
+
+[node name="WestVisual" parent="Courtyard/Walls"]
+position = Vector2(-400, -80)
+scale = Vector2(1, 1.136364)
+
+[node name="East" parent="Courtyard/Walls"]
+position = Vector2(400, -80)
+shape = SubResource("side")
+
+[node name="EastVisual" parent="Courtyard/Walls"]
+position = Vector2(400, -80)
+scale = Vector2(1, 1.136364)
+
+[node name="NorthLeft" parent="Courtyard/Walls"]
+position = Vector2(-232, -464)
+shape = SubResource("span")
+
+[node name="NorthLeftVisual" parent="Courtyard/Walls"]
+position = Vector2(-232, -464)
+scale = Vector2(1.210526, 1)
+
+[node name="NorthRight" parent="Courtyard/Walls"]
+position = Vector2(232, -464)
+shape = SubResource("span")
+
+[node name="NorthRightVisual" parent="Courtyard/Walls"]
+position = Vector2(232, -464)
+scale = Vector2(1.210526, 1)
+
+[node name="SouthLeft" parent="Courtyard/Walls"]
+position = Vector2(-232, 304)
+shape = SubResource("span")
+
+[node name="SouthLeftVisual" parent="Courtyard/Walls"]
+position = Vector2(-232, 304)
+scale = Vector2(1.210526, 1)
+
+[node name="SouthRight" parent="Courtyard/Walls"]
+position = Vector2(232, 304)
+shape = SubResource("span")
+
+[node name="SouthRightVisual" parent="Courtyard/Walls"]
+position = Vector2(232, 304)
+scale = Vector2(1.210526, 1)
+
+[node name="Gate" parent="Courtyard/Walls"]
+position = Vector2(0, 304)
+
+[node name="GateVisual" parent="Courtyard/Walls"]
+position = Vector2(0, 304)
+
+[node name="Door" parent="Courtyard"]
+position = Vector2(0, -464)
+
+[node name="Reach" parent="Courtyard"]
+position = Vector2(0, -436)
+
+[node name="Key" parent="Courtyard"]
+position = Vector2(-300, -165)
+
+[node name="Player" parent="."]
+position = Vector2(0, 233)
+
+[node name="Tree" parent="Courtyard/Obstacles"]
+position = Vector2(-174, -43)
+
+[node name="TreeVisual" parent="Courtyard/Obstacles"]
+position = Vector2(-174, -43)
+
+[node name="Stone" parent="Courtyard/Obstacles"]
+position = Vector2(208, -220)
+
+[node name="StoneVisual" parent="Courtyard/Obstacles"]
+position = Vector2(208, -220)
+
+[node name="Stub" parent="Courtyard/Obstacles"]
+position = Vector2(0, -345)
+shape = SubResource("divider")
+
+[node name="StubVisual" parent="Courtyard/Obstacles"]
+position = Vector2(0, -345)
+scale = Vector2(2.833333, 1)
+
+[node name="PocketSouth" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-324, -92)
+shape = SubResource("alcove")
+
+[node name="PocketSouthVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-324, -92)
+texture_filter = 1
+texture = ExtResource("2_wall")
+
+[node name="PocketEast" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-220, -150)
+rotation = 1.5707963
+shape = SubResource("alcove")
+
+[node name="PocketEastVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-220, -150)
+rotation = 1.5707963
+texture_filter = 1
+texture = ExtResource("2_wall")
+
+[node name="SideYardWall" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(150, 68)
+rotation = 1.5707963
+shape = SubResource("side_yard_wall")
+
+[node name="SideYardWallA" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(150, 12)
+rotation = 1.5707963
+scale = Vector2(0.933333, 1)
+texture_filter = 1
+texture = ExtResource("2_wall")
+
+[node name="SideYardWallB" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(150, 124)
+rotation = 1.5707963
+scale = Vector2(0.933333, 1)
+texture_filter = 1
+texture = ExtResource("2_wall")
+
+[node name="SideYardClues" type="Node2D" parent="Courtyard"]
+
+[node name="FallenSign" type="Node2D" parent="Courtyard/SideYardClues"]
+position = Vector2(238, 129)
+rotation = -0.25
+
+[node name="Board" type="Polygon2D" parent="Courtyard/SideYardClues/FallenSign"]
+polygon = PackedVector2Array(-24, -13, 20, -13, 20, -9, 23, -9, 23, 13, -20, 13, -20, 10, -24, 10)
+color = Color(0.49, 0.35, 0.23, 1)
+
+[node name="Grain" type="Line2D" parent="Courtyard/SideYardClues/FallenSign"]
+points = PackedVector2Array(-20, 9, -12, 7, 15, 9, 21, 7)
+width = 2.0
+default_color = Color(0.30, 0.21, 0.15, 1)
+
+[node name="Leaf" type="Sprite2D" parent="Courtyard/SideYardClues/FallenSign"]
+texture_filter = 1
+texture = ExtResource("3_leaf")
+
+[node name="WestMarker" type="Node2D" parent="Courtyard/SideYardClues"]
+position = Vector2(-251, -221)
+
+[node name="Plaque" type="Polygon2D" parent="Courtyard/SideYardClues/WestMarker"]
+polygon = PackedVector2Array(-20, -13, 16, -13, 20, -9, 20, 9, 16, 13, -20, 13)
+color = Color(0.45, 0.43, 0.34, 1)
+
+[node name="Leaf" type="Sprite2D" parent="Courtyard/SideYardClues/WestMarker"]
+texture_filter = 1
+texture = ExtResource("3_leaf")

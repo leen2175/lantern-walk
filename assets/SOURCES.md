@@ -15,3 +15,5 @@
 | `ground.png` | 地面的轻微纹理，平铺在院子上 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
+
+- `leaf_mark.svg`：本项目原创叶纹图形，按仓库的 MIT 许可证发布。

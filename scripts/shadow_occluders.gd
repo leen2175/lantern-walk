@@ -31,7 +31,7 @@ func _ready() -> void:
 		polygon.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
 		var occluder := LightOccluder2D.new()
 		occluder.name = shape_node.name + "Occluder"
-		occluder.position = shape_node.position
+		occluder.transform = shape_node.transform
 		occluder.occluder = polygon
 		add_child(occluder)
 
