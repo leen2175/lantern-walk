@@ -18,7 +18,10 @@ func stop_moving() -> void:
 
 
 func pick_up_key() -> void:
+	if has_key:
+		return
 	has_key = true
+	$KeyPickupSound.play()
 
 func _physics_process(_delta: float) -> void:
 	if not _can_move:

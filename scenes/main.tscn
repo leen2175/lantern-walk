@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dk3m8key0walk" path="res://scripts/key.gd" id="16_key"]
 [ext_resource type="Texture2D" path="res://assets/key.png" id="17_keytex"]
 [ext_resource type="Script" uid="uid://boccludeshadow1" path="res://scripts/shadow_occluders.gd" id="18_shadow"]
+[ext_resource type="AudioStream" path="res://assets/key_pickup.wav" id="19_key_pickup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
@@ -202,6 +203,10 @@ texture = ExtResource("15_player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("RectangleShape2D_body")
+
+[node name="KeyPickupSound" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("19_key_pickup")
+volume_db = -9.0
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position_smoothing_enabled = true
