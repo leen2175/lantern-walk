@@ -211,16 +211,23 @@ script = ExtResource("2_lantern")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="Message" type="CenterContainer" parent="UI"]
+[node name="Message" type="VBoxContainer" parent="UI"]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 2
 
 [node name="Card" type="PanelContainer" parent="UI/Message"]
+size_flags_horizontal = 4
+size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
 [node name="Label" type="Label" parent="UI/Message/Card"]
