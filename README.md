@@ -21,3 +21,5 @@
 ## 许可证
 
 代码以 [MIT 许可证](LICENSE) 发布。版权所有 © 2026 leen2175。
+
+结束文字用的字体是 Noto Sans SC Regular 的子集。来源和许可证见 [fonts/README.md](fonts/README.md)，许可证全文是 [SIL Open Font License 1.1](fonts/OFL.txt)。
