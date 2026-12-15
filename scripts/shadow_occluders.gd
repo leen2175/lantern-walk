@@ -1,6 +1,6 @@
 extends Node2D
 
-## Shadows for each rectangular collision on this body, pulled in from the edge.
+## Shadows from collision footprints. Tree and stone are rounded; walls stay rectangular.
 ## Counter-clockwise cull throws the shadow away from the lantern.
 const _LIT_RIM := 12.0
 
@@ -13,21 +13,44 @@ func _ready() -> void:
 		var rect := shape_node.shape as RectangleShape2D
 		if rect == null:
 			continue
-		# In from the collision edge so the sprite's lit face is not inside the shadow.
-		var half := rect.size * 0.5 - Vector2(_LIT_RIM, _LIT_RIM)
-		half.x = maxf(half.x, 2.0)
-		half.y = maxf(half.y, 2.0)
 		var polygon := OccluderPolygon2D.new()
 		# Clockwise on screen (y grows downward); cull the other winding.
-		polygon.polygon = PackedVector2Array([
-			Vector2(-half.x, -half.y),
-			Vector2(half.x, -half.y),
-			Vector2(half.x, half.y),
-			Vector2(-half.x, half.y),
-		])
+		var rounded := _rounded_outline(shape_node.name)
+		if rounded.is_empty():
+			# Walls stay rectangular, in from the edge so the lit face survives.
+			var half := rect.size * 0.5 - Vector2(_LIT_RIM, _LIT_RIM)
+			half.x = maxf(half.x, 2.0)
+			half.y = maxf(half.y, 2.0)
+			rounded = PackedVector2Array([
+				Vector2(-half.x, -half.y),
+				Vector2(half.x, -half.y),
+				Vector2(half.x, half.y),
+				Vector2(-half.x, half.y),
+			])
+		polygon.polygon = rounded
 		polygon.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
 		var occluder := LightOccluder2D.new()
 		occluder.name = shape_node.name + "Occluder"
 		occluder.position = shape_node.position
 		occluder.occluder = polygon
 		add_child(occluder)
+
+
+## Canopy-and-trunk, and the stone blob. Points are sprite-local and already inset.
+func _rounded_outline(shape_name: String) -> PackedVector2Array:
+	match shape_name:
+		"Tree":
+			return PackedVector2Array([
+				Vector2(20.5, 5.4), Vector2(16.2, 10.4), Vector2(1.1, 22.0),
+				Vector2(-0.4, 22.0), Vector2(-15.5, 9.0), Vector2(-19.1, 4.0),
+				Vector2(-19.1, -1.1), Vector2(-11.2, -19.1), Vector2(-6.8, -22.7),
+				Vector2(1.1, -22.0), Vector2(11.2, -17.6), Vector2(19.8, -1.1),
+			])
+		"Stone":
+			return PackedVector2Array([
+				Vector2(14.0, 3.2), Vector2(11.2, 6.8), Vector2(4.7, 9.7),
+				Vector2(-1.8, 9.7), Vector2(-10.4, 6.1), Vector2(-14.8, 3.2),
+				Vector2(-14.8, -0.4), Vector2(-11.9, -7.6), Vector2(-4.7, -9.0),
+				Vector2(4.0, -7.6), Vector2(9.0, -6.1), Vector2(11.9, -0.4),
+			])
+	return PackedVector2Array()
