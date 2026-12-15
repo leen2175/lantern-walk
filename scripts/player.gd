@@ -6,12 +6,19 @@ extends CharacterBody2D
 ## False once the far door ends this version. Movement input is ignored.
 var _can_move := true
 
+## True after the courtyard key is picked up. The far door ends the walk only then.
+var has_key := false
+
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
 
 func stop_moving() -> void:
 	_can_move = false
 	velocity = Vector2.ZERO
+
+
+func pick_up_key() -> void:
+	has_key = true
 
 func _physics_process(_delta: float) -> void:
 	if not _can_move:
