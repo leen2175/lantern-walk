@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://assets/wall_stub.png" id="13_stub"]
 [ext_resource type="Texture2D" path="res://assets/door.png" id="14_door"]
 [ext_resource type="Texture2D" path="res://assets/player.png" id="15_player"]
+[ext_resource type="Script" uid="uid://dk3m8key0walk" path="res://scripts/key.gd" id="16_key"]
+[ext_resource type="Texture2D" path="res://assets/key.png" id="17_keytex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
@@ -39,6 +41,9 @@ size = Vector2(120, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
 size = Vector2(80, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_key"]
+size = Vector2(36, 24)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
 bg_color = Color(0.08, 0.07, 0.06, 0.92)
@@ -173,6 +178,17 @@ script = ExtResource("3_door")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/Reach"]
 shape = SubResource("RectangleShape2D_reach")
 
+[node name="Key" type="Area2D" parent="Courtyard"]
+position = Vector2(-70, 110)
+script = ExtResource("16_key")
+
+[node name="Visual" type="Sprite2D" parent="Courtyard/Key"]
+texture_filter = 1
+texture = ExtResource("17_keytex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/Key"]
+shape = SubResource("RectangleShape2D_key")
+
 [node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(0, 190)
 script = ExtResource("1_player")
@@ -208,6 +224,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
 [node name="Label" type="Label" parent="UI/Message/Card"]
+unique_name_in_owner = true
 theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
 theme_override_fonts/font = ExtResource("4_font")
 theme_override_font_sizes/font_size = 28
