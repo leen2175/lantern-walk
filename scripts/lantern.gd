@@ -12,9 +12,28 @@ const _TEXTURE_SIZE := 256
 		_apply_radius()
 
 
+## Where the light sits before a horizontal flip of the player sprite.
+var _hand := Vector2.ZERO
+
+@onready var _body: Sprite2D = $"../Body"
+
+
 func _ready() -> void:
+	# Scene position is the lantern in the hand. A flipped sprite mirrors it.
+	_hand = position
 	_build_texture()
 	_apply_radius()
+	_place_in_hand()
+
+
+func _process(_delta: float) -> void:
+	_place_in_hand()
+
+
+func _place_in_hand() -> void:
+	# flip_h and a negative scale each mirror the sprite; together they cancel.
+	var flipped := _body.flip_h != (_body.scale.x < 0.0)
+	position = Vector2(-_hand.x if flipped else _hand.x, _hand.y)
 
 
 func _apply_radius() -> void:

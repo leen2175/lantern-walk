@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/player.png" id="15_player"]
 [ext_resource type="Script" uid="uid://dk3m8key0walk" path="res://scripts/key.gd" id="16_key"]
 [ext_resource type="Texture2D" path="res://assets/key.png" id="17_keytex"]
+[ext_resource type="Script" uid="uid://boccludeshadow1" path="res://scripts/shadow_occluders.gd" id="18_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
@@ -68,6 +69,7 @@ polygon = PackedVector2Array(-352, -432, 352, -432, 352, 272, -352, 272)
 uv = PackedVector2Array(0, 0, 704, 0, 704, 704, 0, 704)
 
 [node name="Walls" type="StaticBody2D" parent="Courtyard"]
+script = ExtResource("18_shadow")
 
 [node name="West" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-336, -80)
@@ -133,6 +135,7 @@ texture_filter = 1
 texture = ExtResource("10_gate")
 
 [node name="Obstacles" type="StaticBody2D" parent="Courtyard"]
+script = ExtResource("18_shadow")
 
 [node name="Tree" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(-170, 0)
@@ -205,8 +208,13 @@ position_smoothing_enabled = true
 position_smoothing_speed = 5.0
 
 [node name="Lantern" type="PointLight2D" parent="Player"]
+position = Vector2(6, 0)
 color = Color(1, 0.86, 0.62, 1)
 energy = 1.25
+shadow_enabled = true
+shadow_color = Color(0.015, 0.016, 0.022, 1)
+shadow_filter = 1
+shadow_filter_smooth = 1.5
 script = ExtResource("2_lantern")
 
 [node name="UI" type="CanvasLayer" parent="."]
