@@ -212,9 +212,9 @@ position = Vector2(6, 0)
 color = Color(1, 0.86, 0.62, 1)
 energy = 1.25
 shadow_enabled = true
-shadow_color = Color(0.1, 0.06, 0.035, 1)
+shadow_color = Color(0.26, 0.16, 0.08, 1)
 shadow_filter = 2
-shadow_filter_smooth = 10.0
+shadow_filter_smooth = 22.0
 script = ExtResource("2_lantern")
 
 [node name="UI" type="CanvasLayer" parent="."]
