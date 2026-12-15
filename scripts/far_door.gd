@@ -13,3 +13,5 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	message.visible = true
 	set_deferred("monitoring", false)
+	if body.has_method("stop_moving"):
+		body.call("stop_moving")
