@@ -1,8 +1,11 @@
-# 结束文字字体
+# 界面文字字体
 
-`NotoSansSC-Regular-subset.ttf` 是 **Noto Sans SC Regular**（版本 2.004）的子集，只收录结束文字「走到了门口。这一版到这里结束。」里的字形。
+`NotoSansSC-Regular-subset.ttf` 是 **Noto Sans SC Regular**（版本 2.004）的子集，只收录这两句里的字形：
+
+- 结束语「走到了门口。这一版到这里结束。」
+- 门口提示「还要先找到钥匙。」
 
 - 来源：Google Fonts 提供的 Noto Sans SC（https://fonts.google.com/noto/specimen/Noto+Sans+SC）。上游是 Noto CJK，发布标签 Sans2.004（https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004）。
 - 版权：(c) 2014-2021 Adobe (http://www.adobe.com/)，保留字体名称 Source。
 - 许可证：[SIL Open Font License 1.1](OFL.txt)。可以随本项目再分发，不能单独出售字体。字体名称表里的许可证地址是 http://scripts.sil.org/OFL。
-- 这份文件删去了结束文字用不到的字形，属于 OFL 下的修改版。保留字体名称是 Source；字体族名仍是 Noto Sans SC，没有改用保留名称。
+- 这份文件删去了上面两句用不到的字形，属于 OFL 下的修改版。保留字体名称是 Source；字体族名仍是 Noto Sans SC，没有改用保留名称。新增的「还要先找到钥匙。」字形来自同一份 Noto Sans SC Regular 2.004。
