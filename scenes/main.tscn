@@ -3,6 +3,17 @@
 [ext_resource type="Script" uid="uid://b7gux8w6ub482" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://dpulav2v882fs" path="res://scripts/lantern.gd" id="2_lantern"]
 [ext_resource type="Script" uid="uid://deyr3edr56xx0" path="res://scripts/far_door.gd" id="3_door"]
+[ext_resource type="Texture2D" path="res://assets/ground.png" id="4_ground"]
+[ext_resource type="Texture2D" path="res://assets/wall_west.png" id="5_west"]
+[ext_resource type="Texture2D" path="res://assets/wall_east.png" id="6_east"]
+[ext_resource type="Texture2D" path="res://assets/wall_north.png" id="7_north"]
+[ext_resource type="Texture2D" path="res://assets/wall_south.png" id="8_south"]
+[ext_resource type="Texture2D" path="res://assets/gate.png" id="9_gate"]
+[ext_resource type="Texture2D" path="res://assets/tree.png" id="10_tree"]
+[ext_resource type="Texture2D" path="res://assets/stone.png" id="11_stone"]
+[ext_resource type="Texture2D" path="res://assets/wall_stub.png" id="12_stub"]
+[ext_resource type="Texture2D" path="res://assets/door.png" id="13_door"]
+[ext_resource type="Texture2D" path="res://assets/player.png" id="14_player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
@@ -46,8 +57,12 @@ color = Color(0.015, 0.016, 0.022, 1)
 [node name="Courtyard" type="Node2D" parent="."]
 
 [node name="Ground" type="Polygon2D" parent="Courtyard"]
+texture_filter = 2
+texture_repeat = 2
 color = Color(0.45, 0.42, 0.34, 1)
+texture = ExtResource("4_ground")
 polygon = PackedVector2Array(-352, -432, 352, -432, 352, 272, -352, 272)
+uv = PackedVector2Array(0, 0, 704, 0, 704, 704, 0, 704)
 
 [node name="Walls" type="StaticBody2D" parent="Courtyard"]
 
@@ -55,64 +70,64 @@ polygon = PackedVector2Array(-352, -432, 352, -432, 352, 272, -352, 272)
 position = Vector2(-336, -80)
 shape = SubResource("RectangleShape2D_side")
 
-[node name="WestVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="WestVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-336, -80)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-16, -352, 16, -352, 16, 352, -16, 352)
+texture_filter = 1
+texture = ExtResource("5_west")
 
 [node name="East" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(336, -80)
 shape = SubResource("RectangleShape2D_side")
 
-[node name="EastVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="EastVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(336, -80)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-16, -352, 16, -352, 16, 352, -16, 352)
+texture_filter = 1
+texture = ExtResource("6_east")
 
 [node name="NorthLeft" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-200, -416)
 shape = SubResource("RectangleShape2D_span")
 
-[node name="NorthLeftVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="NorthLeftVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-200, -416)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-152, -16, 152, -16, 152, 16, -152, 16)
+texture_filter = 1
+texture = ExtResource("7_north")
 
 [node name="NorthRight" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(200, -416)
 shape = SubResource("RectangleShape2D_span")
 
-[node name="NorthRightVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="NorthRightVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(200, -416)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-152, -16, 152, -16, 152, 16, -152, 16)
+texture_filter = 1
+texture = ExtResource("7_north")
 
 [node name="SouthLeft" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-200, 256)
 shape = SubResource("RectangleShape2D_span")
 
-[node name="SouthLeftVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="SouthLeftVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-200, 256)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-152, -16, 152, -16, 152, 16, -152, 16)
+texture_filter = 1
+texture = ExtResource("8_south")
 
 [node name="SouthRight" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(200, 256)
 shape = SubResource("RectangleShape2D_span")
 
-[node name="SouthRightVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="SouthRightVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(200, 256)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-152, -16, 152, -16, 152, 16, -152, 16)
+texture_filter = 1
+texture = ExtResource("8_south")
 
 [node name="Gate" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(0, 256)
 shape = SubResource("RectangleShape2D_entrance")
 
-[node name="GateVisual" type="Polygon2D" parent="Courtyard/Walls"]
+[node name="GateVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(0, 256)
-color = Color(0.4, 0.28, 0.18, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
+texture_filter = 1
+texture = ExtResource("9_gate")
 
 [node name="Obstacles" type="StaticBody2D" parent="Courtyard"]
 
@@ -120,28 +135,28 @@ polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
 position = Vector2(-170, 0)
 shape = SubResource("RectangleShape2D_tree")
 
-[node name="TreeVisual" type="Polygon2D" parent="Courtyard/Obstacles"]
+[node name="TreeVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 position = Vector2(-170, 0)
-color = Color(0.16, 0.34, 0.18, 1)
-polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+texture_filter = 1
+texture = ExtResource("10_tree")
 
 [node name="Stone" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(180, -210)
 shape = SubResource("RectangleShape2D_stone")
 
-[node name="StoneVisual" type="Polygon2D" parent="Courtyard/Obstacles"]
+[node name="StoneVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 position = Vector2(180, -210)
-color = Color(0.52, 0.5, 0.46, 1)
-polygon = PackedVector2Array(-24, -20, 24, -20, 24, 20, -24, 20)
+texture_filter = 1
+texture = ExtResource("11_stone")
 
 [node name="Stub" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(150, 60)
 shape = SubResource("RectangleShape2D_stub")
 
-[node name="StubVisual" type="Polygon2D" parent="Courtyard/Obstacles"]
+[node name="StubVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 position = Vector2(150, 60)
-color = Color(0.33, 0.31, 0.29, 1)
-polygon = PackedVector2Array(-60, -14, 60, -14, 60, 14, -60, 14)
+texture_filter = 1
+texture = ExtResource("12_stub")
 
 [node name="Door" type="StaticBody2D" parent="Courtyard"]
 position = Vector2(0, -416)
@@ -149,9 +164,9 @@ position = Vector2(0, -416)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/Door"]
 shape = SubResource("RectangleShape2D_entrance")
 
-[node name="Visual" type="Polygon2D" parent="Courtyard/Door"]
-color = Color(0.62, 0.38, 0.2, 1)
-polygon = PackedVector2Array(-48, -16, 48, -16, 48, 16, -48, 16)
+[node name="Visual" type="Sprite2D" parent="Courtyard/Door"]
+texture_filter = 1
+texture = ExtResource("13_door")
 
 [node name="Reach" type="Area2D" parent="Courtyard"]
 position = Vector2(0, -388)
@@ -164,9 +179,9 @@ shape = SubResource("RectangleShape2D_reach")
 position = Vector2(0, 190)
 script = ExtResource("1_player")
 
-[node name="Body" type="Polygon2D" parent="Player"]
-color = Color(0.93, 0.78, 0.35, 1)
-polygon = PackedVector2Array(-10, -14, 10, -14, 10, 14, -10, 14)
+[node name="Body" type="Sprite2D" parent="Player"]
+texture_filter = 1
+texture = ExtResource("14_player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("RectangleShape2D_body")
