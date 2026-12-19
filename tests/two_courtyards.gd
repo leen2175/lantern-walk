@@ -58,6 +58,10 @@ func _run() -> void:
 		await walk("move_up", 52)
 		await walk("move_left", 72)
 		check(absf(p.position.x) < 13 and p.position.y < -50, "north opening must rejoin the main route")
+		var crossing := current_scene.get_node("Courtyard/SideYardClues/CrossingMarker/Leaf") as Sprite2D
+		check(crossing.texture == clue.texture, "crossing must repeat the optional leaf clue")
+		check(p.global_position.distance_to(crossing.global_position) < 110, "crossing clue should be inside lantern range when rejoining the route")
+		check(crossing.light_mask == clue.light_mask and not p.get("has_key"), "clue is a lit visual, not an automatic pickup")
 		await walk("move_up", 61)
 	else:
 		await walk("move_up", 154)

@@ -167,6 +167,18 @@ default_color = Color(0.30, 0.21, 0.15, 1)
 texture_filter = 1
 texture = ExtResource("3_leaf")
 
+[node name="CrossingMarker" type="Node2D" parent="Courtyard/SideYardClues"]
+position = Vector2(-67, -59)
+rotation = -0.13
+
+[node name="Plaque" type="Polygon2D" parent="Courtyard/SideYardClues/CrossingMarker"]
+polygon = PackedVector2Array(-23, -12, 20, -10, 22, 8, 14, 12, -20, 10)
+color = Color(0.45, 0.43, 0.34, 1)
+
+[node name="Leaf" type="Sprite2D" parent="Courtyard/SideYardClues/CrossingMarker"]
+texture_filter = 1
+texture = ExtResource("3_leaf")
+
 [node name="WestMarker" type="Node2D" parent="Courtyard/SideYardClues"]
 position = Vector2(-251, -221)
 
