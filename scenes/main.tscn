@@ -6,3 +6,8 @@
 
 [node name="Reach" parent="Courtyard"]
 next_scene_file = "res://scenes/corridor.tscn"
+
+[node name="LevelIntro" parent="UI"]
+level_number = 1
+level_name = "庭院"
+theme_line = "提灯初行，寻找钥匙"

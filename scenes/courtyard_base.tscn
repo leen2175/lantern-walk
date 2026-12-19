@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://boccludeshadow1" path="res://scripts/shadow_occluders.gd" id="18_shadow"]
 [ext_resource type="AudioStream" path="res://assets/key_pickup.wav" id="19_key_pickup"]
 
+[ext_resource type="PackedScene" path="res://scenes/level_intro.tscn" id="21_intro"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
 
@@ -250,3 +252,5 @@ theme_override_fonts/font = ExtResource("4_font")
 theme_override_font_sizes/font_size = 28
 text = "走到了门口。这一版到这里结束。"
 horizontal_alignment = 1
+
+[node name="LevelIntro" parent="UI" instance=ExtResource("21_intro")]

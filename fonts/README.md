@@ -1,9 +1,10 @@
 # 界面文字字体
 
-`NotoSansSC-Regular-subset.ttf` 是 **Noto Sans SC Regular**（版本 2.004）的子集，只收录这两句里的字形：
+`NotoSansSC-Regular-subset.ttf` 是 **Noto Sans SC Regular**（版本 2.004）的子集，只收录当前界面用到的字形：
 
 - 结束语「走到了门口。这一版到这里结束。」
 - 门口提示「还要先找到钥匙。」
+- 三关入场卡的编号、名称和主题（见对应场景的 `LevelIntro` 配置）。
 
 - 来源：Google Fonts 提供的 Noto Sans SC（https://fonts.google.com/noto/specimen/Noto+Sans+SC）。上游是 Noto CJK，发布标签 Sans2.004（https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004）。
 - 版权：(c) 2014-2021 Adobe (http://www.adobe.com/)，保留字体名称 Source。
