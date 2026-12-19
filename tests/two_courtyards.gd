@@ -34,6 +34,17 @@ func check_intro(number: int, title: String, theme: String) -> void:
 	for character in heading.text + subtitle.text:
 		check(font.has_char(character.unicode_at(0)), "missing intro glyph: %s" % character)
 
+func choose_test_spawn() -> void:
+	var key: Area2D = current_scene.get_node("Courtyard/Key")
+	var spots: PackedVector2Array = key.get("spawn_positions")
+	check(spots.size() == 3 and spots.has(key.position), "only a defined hiding spot can be selected")
+	print(current_scene.name, " selected: ", key.position)
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--spawn="):
+			var index := arg.trim_prefix("--spawn=").to_int()
+			if index >= 0 and index < spots.size():
+				key.position = spots[index]
+
 func _run() -> void:
 	check(change_scene_to_file("res://scenes/main.tscn") == OK, "main could not open")
 	await scene_changed
@@ -42,6 +53,7 @@ func _run() -> void:
 	var msg: Control = current_scene.get_node("%Message")
 	check(p.position == Vector2(0,190), "stage 1 spawn changed")
 	check_intro(1, "庭院", "提灯初行，寻找钥匙")
+	check(current_scene.get_node("Courtyard/Key").position == Vector2(-70, 110), "tutorial key stays fixed")
 	await place(p, Vector2(0,-388))
 	check(msg.visible and not p.get("has_key"), "stage 1 unkeyed door should show hint")
 	await place(p, Vector2(0,190))
@@ -59,6 +71,7 @@ func _run() -> void:
 	check(p.position == Vector2(0,233) and not p.get("has_key"), "stage 2 must initialize a fresh player")
 	check(not msg.visible and current_scene.has_node("Courtyard/Key"), "stage 2 inherited stale UI or missing key")
 	check_intro(2, "回廊", "读懂沿途的痕迹")
+	choose_test_spawn()
 	if "--side-yard" in OS.get_cmdline_user_args():
 		var clue := current_scene.get_node("Courtyard/SideYardClues/FallenSign/Leaf") as Sprite2D
 		var marker := current_scene.get_node("Courtyard/SideYardClues/WestMarker/Leaf") as Sprite2D
@@ -99,6 +112,7 @@ func _run() -> void:
 	msg = current_scene.get_node("%Message")
 	check(not p.get("has_key"), "stage 3 must require its own key")
 	check_intro(3, "影巷", "留意光与影的线索")
+	choose_test_spawn()
 	await walk("move_up", 70)
 	check(p.position.y > -12 and p.position.y < 4, "the center screen must block a straight path north")
 	var wall := current_scene.get_node("Courtyard/Obstacles/Stub") as CollisionShape2D
@@ -114,10 +128,10 @@ func _run() -> void:
 	check(p.position.x < 211 and not p.get("has_key"), "the nook screen must block a shortcut through the wall")
 	await walk("move_up", 40)
 	await walk("move_right", 22)
-	await walk("move_down", 34)
+	await walk("move_down", 39)
 	check(p.get("has_key"), "the north opening must lead into the key nook")
 	check(not current_scene.get_node("UI/LevelIntro").visible, "intro should fade without blocking exploration")
-	await walk("move_up", 40)
+	await walk("move_up", 45)
 	await walk("move_left", 84)
 	await walk("move_up", 25)
 	check(msg.visible and msg.get_node("Card/Label").text.begins_with("走到了门口"), "stage 3 keyed door must show the ending")

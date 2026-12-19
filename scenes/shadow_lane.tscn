@@ -93,6 +93,7 @@ texture = ExtResource("3_wall")
 
 [node name="Key" parent="Courtyard"]
 position = Vector2(282, -173)
+spawn_positions = PackedVector2Array(282, -173, 266, -206, 297, -146)
 
 [node name="Apron" type="Polygon2D" parent="Courtyard"]
 polygon = PackedVector2Array(-62, 18, 126, 18, 143, -55, 250, -55, 250, 132, -62, 132)
