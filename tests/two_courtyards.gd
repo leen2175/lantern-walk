@@ -79,10 +79,30 @@ func _run() -> void:
 	check(p.get("has_key"), "stage 2 west alcove should be accessible")
 	await walk("move_up",69)
 	await walk("move_right",90)
-	await walk("move_up",16)
-	check(msg.visible and msg.get_node("Card/Label").text.begins_with("走到了门口"), "stage 2 should end at the keyed door")
+	await walk("move_up", 16)
+	check(current_scene.scene_file_path == "res://scenes/shadow_lane.tscn", "stage 2 keyed door must advance to shadow lane")
+	if failures:
+		quit(1)
+		return
+	p = current_scene.get_node("Player")
+	msg = current_scene.get_node("%Message")
+	check(not p.get("has_key"), "stage 3 must require its own key")
+	await walk("move_up", 70)
+	check(p.position.y > -12 and p.position.y < 4, "the center screen must block a straight path north")
+	var wall := current_scene.get_node("Courtyard/Obstacles/Stub") as CollisionShape2D
+	var post := current_scene.get_node("Courtyard/Obstacles/ShadowPost") as CollisionShape2D
+	var lamp := current_scene.get_node("Courtyard/FixedLamp") as PointLight2D
+	var gap_crossing: Variant = Geometry2D.line_intersects_line(lamp.global_position, (post.global_position - lamp.global_position).normalized(), Vector2(0, wall.position.y), Vector2.RIGHT)
+	check(gap_crossing is Vector2 and gap_crossing.x > 150 and gap_crossing.x < 300, "the post shadow should point into the eastern gap")
+	check(lamp.shadow_enabled and current_scene.has_node("Courtyard/Obstacles/ShadowPostOccluder"), "the cue must cast a real shadow")
+	await walk("move_right", 63)
+	await walk("move_up", 45)
+	check(p.get("has_key") and p.position.y < -145, "east passage must reach the third key")
+	await walk("move_left", 63)
+	await walk("move_up", 80)
+	check(msg.visible and msg.get_node("Card/Label").text.begins_with("走到了门口"), "stage 3 keyed door must show the ending")
 	var end_position := p.position
-	await walk("move_right",25)
+	await walk("move_right", 25)
 	check(p.position == end_position, "ending should lock player movement")
-	print("Two-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
+	print("Three-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
 	quit(0 if failures == 0 else 1)

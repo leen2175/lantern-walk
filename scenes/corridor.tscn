@@ -82,6 +82,7 @@ position = Vector2(0, -464)
 
 [node name="Reach" parent="Courtyard"]
 position = Vector2(0, -436)
+next_scene_file = "res://scenes/shadow_lane.tscn"
 
 [node name="Key" parent="Courtyard"]
 position = Vector2(-300, -165)
