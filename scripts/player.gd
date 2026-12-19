@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal key_picked_up
+
 ## Pixels per second. Diagonal input is normalized, so it is not faster.
 @export var speed: float = 200.0
 
@@ -22,6 +24,7 @@ func pick_up_key() -> void:
 		return
 	has_key = true
 	$KeyPickupSound.play()
+	key_picked_up.emit()
 
 func _physics_process(_delta: float) -> void:
 	if not _can_move:

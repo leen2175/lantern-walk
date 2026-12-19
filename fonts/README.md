@@ -4,6 +4,7 @@
 
 - 结束语「走到了门口。这一版到这里结束。」
 - 门口提示「还要先找到钥匙。」
+- 拾取提示「已拾取钥匙」。
 - 三关入场卡的编号、名称和主题（见对应场景的 `LevelIntro` 配置）。
 
 - 来源：Google Fonts 提供的 Noto Sans SC（https://fonts.google.com/noto/specimen/Noto+Sans+SC）。上游是 Noto CJK，发布标签 Sans2.004（https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004）。
