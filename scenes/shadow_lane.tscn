@@ -3,6 +3,16 @@
 [ext_resource type="PackedScene" path="res://scenes/courtyard_base.tscn" id="1_base"]
 [ext_resource type="Texture2D" path="res://assets/ground.png" id="2_ground"]
 [ext_resource type="Texture2D" path="res://assets/wall_stub.png" id="3_wall"]
+[ext_resource type="Texture2D" path="res://assets/wall_west.png" id="4_west"]
+[ext_resource type="Texture2D" path="res://assets/wall_north.png" id="5_north"]
+[ext_resource type="Texture2D" path="res://assets/wall_south.png" id="6_south"]
+[ext_resource type="Texture2D" path="res://assets/stone.png" id="7_stone"]
+[ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="8_leaf"]
+[ext_resource type="Texture2D" path="res://assets/bamboo.png" id="9_bamboo"]
+[ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="10_lattice"]
+[ext_resource type="Texture2D" path="res://assets/pond.png" id="11_pond"]
+[ext_resource type="Texture2D" path="res://assets/bridge.png" id="12_bridge"]
+[ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="13_step"]
 
 [sub_resource type="RectangleShape2D" id="screen"]
 size = Vector2(450, 28)
@@ -15,6 +25,33 @@ size = Vector2(130, 28)
 
 [sub_resource type="RectangleShape2D" id="nook_lip"]
 size = Vector2(108, 28)
+
+[sub_resource type="RectangleShape2D" id="west_north"]
+size = Vector2(32, 484)
+
+[sub_resource type="RectangleShape2D" id="west_south"]
+size = Vector2(32, 52)
+
+[sub_resource type="RectangleShape2D" id="yard_span"]
+size = Vector2(300, 32)
+
+[sub_resource type="RectangleShape2D" id="yard_west_north"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="yard_west_south"]
+size = Vector2(32, 104)
+
+[sub_resource type="RectangleShape2D" id="north_fill"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="yard_stone"]
+size = Vector2(48, 40)
+
+[sub_resource type="RectangleShape2D" id="bamboo"]
+size = Vector2(36, 48)
+
+[sub_resource type="RectangleShape2D" id="pond"]
+size = Vector2(118, 70)
 
 [sub_resource type="Gradient" id="lamp_falloff"]
 offsets = PackedFloat32Array(0, 0.42, 0.78, 1)
@@ -31,7 +68,93 @@ fill_to = Vector2(1, 0.5)
 [node name="ShadowLane" instance=ExtResource("1_base")]
 
 [node name="Ground" parent="Courtyard"]
-color = Color(0.36, 0.41, 0.42, 1)
+color = Color(0.70, 0.74, 0.72, 1)
+polygon = PackedVector2Array(-352, -432, 352, -432, 352, 272, -352, 272, -352, 252, -636, 252, -636, 20, -352, 20)
+uv = PackedVector2Array(0, 0, 704, 0, 704, 704, 0, 704, 0, 684, -284, 684, -284, 452, 0, 452)
+
+[node name="West" parent="Courtyard/Walls"]
+disabled = true
+
+[node name="WestVisual" parent="Courtyard/Walls"]
+visible = false
+
+[node name="WestNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-336, -190)
+shape = SubResource("west_north")
+
+[node name="WestNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-336, -190)
+scale = Vector2(1, 0.6875)
+texture_filter = 1
+texture = ExtResource("4_west")
+
+[node name="WestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-336, 246)
+shape = SubResource("west_south")
+
+[node name="WestSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-336, 246)
+scale = Vector2(1, 0.073864)
+texture_filter = 1
+texture = ExtResource("4_west")
+
+[node name="YardNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-486, 36)
+shape = SubResource("yard_span")
+
+[node name="YardNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-486, 36)
+scale = Vector2(0.986842, 1)
+texture_filter = 1
+texture = ExtResource("5_north")
+
+[node name="YardSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-486, 236)
+shape = SubResource("yard_span")
+
+[node name="YardSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-486, 236)
+scale = Vector2(0.986842, 1)
+texture_filter = 1
+texture = ExtResource("6_south")
+
+[node name="YardWestNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-620, 36)
+shape = SubResource("yard_west_north")
+
+[node name="YardWestNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-620, 36)
+scale = Vector2(1, 0.045455)
+texture_filter = 1
+texture = ExtResource("4_west")
+
+[node name="YardWestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-620, 200)
+shape = SubResource("yard_west_south")
+
+[node name="YardWestSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-620, 200)
+scale = Vector2(1, 0.147727)
+texture_filter = 1
+texture = ExtResource("4_west")
+
+[node name="NorthFill" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(0, -416)
+shape = SubResource("north_fill")
+
+[node name="NorthFillVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(0, -416)
+scale = Vector2(0.315789, 1)
+texture_filter = 1
+texture = ExtResource("5_north")
+
+[node name="Door" parent="Courtyard"]
+position = Vector2(-620, 100)
+rotation = 1.5707963
+
+[node name="Reach" parent="Courtyard"]
+position = Vector2(-592, 100)
+rotation = 1.5707963
 
 [node name="Tree" parent="Courtyard/Obstacles"]
 position = Vector2(-182, -154)
@@ -91,6 +214,99 @@ scale = Vector2(0.9, 1)
 texture_filter = 1
 texture = ExtResource("3_wall")
 
+[node name="YardStone" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-500, 142)
+shape = SubResource("yard_stone")
+
+[node name="YardStoneVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-500, 142)
+texture_filter = 1
+texture = ExtResource("7_stone")
+
+[node name="YardBamboo" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-430, 58)
+shape = SubResource("bamboo")
+
+[node name="YardBambooVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-430, 58)
+texture_filter = 1
+texture = ExtResource("9_bamboo")
+
+[node name="BambooC" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-448, 214)
+shape = SubResource("bamboo")
+
+[node name="BambooCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-448, 214)
+texture_filter = 1
+texture = ExtResource("9_bamboo")
+
+[node name="PondBody" type="StaticBody2D" parent="Courtyard"]
+
+[node name="Pond" type="CollisionShape2D" parent="Courtyard/PondBody"]
+position = Vector2(-530, 188)
+shape = SubResource("pond")
+
+[node name="PondVisual" type="Polygon2D" parent="Courtyard"]
+polygon = PackedVector2Array(-589, 153, -471, 153, -471, 223, -589, 223)
+uv = PackedVector2Array(0, 0, 118, 0, 118, 70, 0, 70)
+texture = ExtResource("11_pond")
+texture_repeat = 2
+texture_filter = 2
+color = Color(0.72, 0.86, 0.88, 1)
+
+[node name="ZigzagBridge" type="Node2D" parent="Courtyard"]
+
+[node name="BridgeA" type="Sprite2D" parent="Courtyard/ZigzagBridge"]
+position = Vector2(-500, 168)
+rotation = 0.18
+texture_filter = 1
+texture = ExtResource("12_bridge")
+
+[node name="BridgeB" type="Sprite2D" parent="Courtyard/ZigzagBridge"]
+position = Vector2(-530, 188)
+rotation = -0.42
+texture_filter = 1
+texture = ExtResource("12_bridge")
+
+[node name="BridgeC" type="Sprite2D" parent="Courtyard/ZigzagBridge"]
+position = Vector2(-560, 168)
+rotation = 0.22
+texture_filter = 1
+texture = ExtResource("12_bridge")
+
+[node name="LatticeEast" type="Sprite2D" parent="Courtyard"]
+position = Vector2(336, -80)
+texture_filter = 1
+texture = ExtResource("10_lattice")
+
+[node name="MoonPath" type="Node2D" parent="Courtyard"]
+
+[node name="StepA" type="Sprite2D" parent="Courtyard/MoonPath"]
+position = Vector2(-80, 150)
+texture_filter = 1
+texture = ExtResource("13_step")
+
+[node name="StepB" type="Sprite2D" parent="Courtyard/MoonPath"]
+position = Vector2(-180, 120)
+texture_filter = 1
+texture = ExtResource("13_step")
+
+[node name="StepC" type="Sprite2D" parent="Courtyard/MoonPath"]
+position = Vector2(-280, 104)
+texture_filter = 1
+texture = ExtResource("13_step")
+
+[node name="StepD" type="Sprite2D" parent="Courtyard/MoonPath"]
+position = Vector2(-400, 100)
+texture_filter = 1
+texture = ExtResource("13_step")
+
+[node name="StepE" type="Sprite2D" parent="Courtyard/MoonPath"]
+position = Vector2(-500, 100)
+texture_filter = 1
+texture = ExtResource("13_step")
+
 [node name="Key" parent="Courtyard"]
 position = Vector2(282, -173)
 spawn_positions = PackedVector2Array(282, -173, 266, -206, 297, -146)
@@ -101,7 +317,7 @@ uv = PackedVector2Array(0, 73, 188, 73, 205, 0, 312, 0, 312, 187, 0, 187)
 texture = ExtResource("2_ground")
 texture_repeat = 2
 texture_filter = 2
-color = Color(0.47, 0.46, 0.42, 1)
+color = Color(0.74, 0.73, 0.68, 1)
 
 [node name="FixedLamp" type="PointLight2D" parent="Courtyard"]
 position = Vector2(-48, 105)
@@ -119,6 +335,23 @@ position = Vector2(0, -5)
 polygon = PackedVector2Array(0, -9, 6, 1, 3, 8, -3, 8, -6, 1)
 color = Color(1, 0.72, 0.30, 1)
 z_index = 1
+
+[node name="WestYardClues" type="Node2D" parent="Courtyard"]
+
+[node name="OpeningLeaf" type="Sprite2D" parent="Courtyard/WestYardClues"]
+position = Vector2(-292, 100)
+texture_filter = 1
+texture = ExtResource("8_leaf")
+
+[node name="YardLeaf" type="Sprite2D" parent="Courtyard/WestYardClues"]
+position = Vector2(-468, 72)
+texture_filter = 1
+texture = ExtResource("8_leaf")
+
+[node name="DoorLeaf" type="Sprite2D" parent="Courtyard/WestYardClues"]
+position = Vector2(-560, 128)
+texture_filter = 1
+texture = ExtResource("8_leaf")
 
 [node name="LevelIntro" parent="UI"]
 level_number = 3

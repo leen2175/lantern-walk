@@ -1,8 +1,175 @@
 [gd_scene format=3 uid="uid://cyc8y60l3urga"]
 
 [ext_resource type="PackedScene" path="res://scenes/courtyard_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/wall_west.png" id="2_west"]
+[ext_resource type="Texture2D" path="res://assets/wall_north.png" id="3_north"]
+[ext_resource type="Texture2D" path="res://assets/wall_south.png" id="4_south"]
+[ext_resource type="Texture2D" path="res://assets/stone.png" id="5_stone"]
+[ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="6_leaf"]
+[ext_resource type="Texture2D" path="res://assets/bamboo.png" id="7_bamboo"]
+[ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="8_lattice"]
+[ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="9_step"]
+
+[sub_resource type="RectangleShape2D" id="west_north"]
+size = Vector2(32, 462)
+
+[sub_resource type="RectangleShape2D" id="west_south"]
+size = Vector2(32, 122)
+
+[sub_resource type="RectangleShape2D" id="alcove_west"]
+size = Vector2(32, 152)
+
+[sub_resource type="RectangleShape2D" id="alcove_span"]
+size = Vector2(180, 32)
+
+[sub_resource type="RectangleShape2D" id="alcove_stone"]
+size = Vector2(48, 40)
+
+[sub_resource type="RectangleShape2D" id="bamboo"]
+size = Vector2(36, 48)
 
 [node name="Main" instance=ExtResource("1_base")]
+
+[node name="Ground" parent="Courtyard"]
+polygon = PackedVector2Array(-352, -432, 352, -432, 352, 272, -352, 272, -352, 150, -516, 150, -516, 14, -352, 14)
+uv = PackedVector2Array(0, 0, 704, 0, 704, 704, 0, 704, 0, 582, -164, 582, -164, 446, 0, 446)
+
+[node name="West" parent="Courtyard/Walls"]
+disabled = true
+
+[node name="WestVisual" parent="Courtyard/Walls"]
+visible = false
+
+[node name="WestNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-336, -201)
+shape = SubResource("west_north")
+
+[node name="WestNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-336, -201)
+scale = Vector2(1, 0.65625)
+texture_filter = 1
+texture = ExtResource("2_west")
+
+[node name="WestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-336, 211)
+shape = SubResource("west_south")
+
+[node name="WestSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-336, 211)
+scale = Vector2(1, 0.173295)
+texture_filter = 1
+texture = ExtResource("2_west")
+
+[node name="AlcoveWest" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-500, 90)
+shape = SubResource("alcove_west")
+
+[node name="AlcoveWestVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-500, 90)
+scale = Vector2(1, 0.215909)
+texture_filter = 1
+texture = ExtResource("2_west")
+
+[node name="AlcoveNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-426, 30)
+shape = SubResource("alcove_span")
+
+[node name="AlcoveNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-426, 30)
+scale = Vector2(0.592105, 1)
+texture_filter = 1
+texture = ExtResource("3_north")
+
+[node name="AlcoveSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
+position = Vector2(-426, 150)
+shape = SubResource("alcove_span")
+
+[node name="AlcoveSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
+position = Vector2(-426, 150)
+scale = Vector2(0.592105, 1)
+texture_filter = 1
+texture = ExtResource("4_south")
+
+[node name="AlcoveStone" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-430, 108)
+shape = SubResource("alcove_stone")
+
+[node name="AlcoveStoneVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-430, 108)
+texture_filter = 1
+texture = ExtResource("5_stone")
+
+[node name="AlcoveBamboo" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-478, 118)
+shape = SubResource("bamboo")
+
+[node name="AlcoveBambooVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-478, 118)
+texture_filter = 1
+texture = ExtResource("7_bamboo")
+
+[node name="GardenBamboo" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(250, 150)
+shape = SubResource("bamboo")
+
+[node name="GardenBambooVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(250, 150)
+texture_filter = 1
+texture = ExtResource("7_bamboo")
+
+[node name="LatticeNorth" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-200, -416)
+texture_filter = 1
+texture = ExtResource("8_lattice")
+
+[node name="LatticeWest" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-336, -80)
+texture_filter = 1
+texture = ExtResource("8_lattice")
+
+[node name="StonePath" type="Node2D" parent="Courtyard"]
+
+[node name="StepA" type="Sprite2D" parent="Courtyard/StonePath"]
+position = Vector2(-18, 70)
+texture_filter = 1
+texture = ExtResource("9_step")
+
+[node name="StepB" type="Sprite2D" parent="Courtyard/StonePath"]
+position = Vector2(10, 10)
+texture_filter = 1
+texture = ExtResource("9_step")
+
+[node name="StepC" type="Sprite2D" parent="Courtyard/StonePath"]
+position = Vector2(-8, -70)
+texture_filter = 1
+texture = ExtResource("9_step")
+
+[node name="StepD" type="Sprite2D" parent="Courtyard/StonePath"]
+position = Vector2(6, -160)
+texture_filter = 1
+texture = ExtResource("9_step")
+
+[node name="StepE" type="Sprite2D" parent="Courtyard/StonePath"]
+position = Vector2(-4, -250)
+texture_filter = 1
+texture = ExtResource("9_step")
+
+[node name="StepF" type="Sprite2D" parent="Courtyard/StonePath"]
+position = Vector2(0, -330)
+texture_filter = 1
+texture = ExtResource("9_step")
+
+[node name="AlcoveClues" type="Node2D" parent="Courtyard"]
+
+[node name="AlcoveLeaf" type="Sprite2D" parent="Courtyard/AlcoveClues"]
+position = Vector2(-468, 58)
+texture_filter = 1
+texture = ExtResource("6_leaf")
+
+[node name="DoorLeaf" type="Sprite2D" parent="Courtyard/AlcoveClues"]
+position = Vector2(78, -368)
+texture_filter = 1
+texture = ExtResource("6_leaf")
 
 [node name="Reach" parent="Courtyard"]
 next_scene_file = "res://scenes/corridor.tscn"

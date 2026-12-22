@@ -1,7 +1,7 @@
 extends Area2D
 
 ## Shown when the player reaches this door while carrying the key.
-const ENDING_TEXT := "走到了门口。这一版到这里结束。"
+const ENDING_TEXT := "三个庭院都走完了。这一版到这里结束。"
 ## Shown on the same card when the door is reached without the key.
 const HINT_TEXT := "还要先找到钥匙。"
 
