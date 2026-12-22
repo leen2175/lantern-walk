@@ -24,6 +24,8 @@
 
 [ext_resource type="Script" path="res://scripts/key_pickup_notice.gd" id="22_notice"]
 
+[ext_resource type="Script" path="res://scripts/touch_move.gd" id="20_touch"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
 
@@ -278,5 +280,8 @@ theme_override_fonts/font = ExtResource("4_font")
 theme_override_font_sizes/font_size = 30
 text = "已拾取钥匙"
 horizontal_alignment = 1
+
+[node name="TouchMove" type="Node2D" parent="UI"]
+script = ExtResource("20_touch")
 
 [connection signal="key_picked_up" from="Player" to="UI/KeyPickupNotice" method="appear"]
