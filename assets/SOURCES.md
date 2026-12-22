@@ -26,7 +26,7 @@
 | `ground_dark.png` | 影巷深色石地 |
 | `ground_moss.png` | 影巷墙边苔痕 |
 | `path_paving.png` | 短径铺地 |
-| `qinian_hall.png` | 缩小的天坛祈年殿，简化立面和三重檐 |
+| `qinian_hall.png` | 缩小的天坛祈年殿，南立面、柱门、三重檐和圆台 |
 | `zuiweng_pavilion.png` | 醉翁亭，简化亭子 |
 | `lake_pavilion.png` | 西湖湖心亭，简化亭子 |
 | `stone_pavilion.png` | 石亭 |
@@ -36,6 +36,8 @@
 | `flower.png` | 路边花丛 |
 | `plant.png` | 路边草木 |
 | `corridor_eave.png` | 长廊南侧檐口 |
+| `corridor_bay.png` | 长廊一间，南侧柱子、彩画枋和屋檐 |
+| `corridor_pillar.png` | 长廊南侧柱 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 

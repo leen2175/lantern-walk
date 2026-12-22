@@ -73,6 +73,9 @@ size = Vector2(48, 40)
 [sub_resource type="RectangleShape2D" id="lamp"]
 size = Vector2(12, 14)
 
+[sub_resource type="RectangleShape2D" id="extra_stone"]
+size = Vector2(48, 40)
+
 [sub_resource type="Gradient" id="lamp_falloff"]
 offsets = PackedFloat32Array(0, 0.42, 0.78, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.86, 1, 1, 1, 0.40, 1, 1, 1, 0)
@@ -470,6 +473,35 @@ texture = ExtResource("20_lamp")
 [node name="PondLamp" type="PointLight2D" parent="Courtyard"]
 position = Vector2(-412, 122)
 script = ExtResource("21_glamp")
+
+[node name="NorthForkFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-72, -168)
+texture_filter = 1
+texture = ExtResource("18_flower")
+
+[node name="EastForkPlant" type="Sprite2D" parent="Courtyard"]
+position = Vector2(64, 88)
+texture_filter = 1
+texture = ExtResource("19_plant")
+
+[node name="SouthForkFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-48, 248)
+texture_filter = 1
+texture = ExtResource("18_flower")
+
+[node name="WestYardFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-392, 88)
+texture_filter = 1
+texture = ExtResource("18_flower")
+
+[node name="NorthForkStone" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(48, -214)
+shape = SubResource("extra_stone")
+
+[node name="NorthForkStoneVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(48, -214)
+texture_filter = 1
+texture = ExtResource("7_stone")
 
 [node name="LevelIntro" parent="UI"]
 level_number = 3

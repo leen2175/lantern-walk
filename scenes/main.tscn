@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/plant.png" id="15_plant"]
 [ext_resource type="Texture2D" path="res://assets/small_lamp.png" id="16_lamp"]
 [ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="17_glamp"]
+[ext_resource type="Texture2D" path="res://assets/tree.png" id="18_tree"]
+[ext_resource type="Texture2D" path="res://assets/stone.png" id="19_stone"]
 
 [sub_resource type="RectangleShape2D" id="west_north"]
 size = Vector2(32, 462)
@@ -36,7 +38,10 @@ size = Vector2(48, 40)
 size = Vector2(36, 48)
 
 [sub_resource type="RectangleShape2D" id="hall"]
-size = Vector2(128, 108)
+size = Vector2(148, 132)
+
+[sub_resource type="RectangleShape2D" id="stone"]
+size = Vector2(48, 40)
 
 [sub_resource type="RectangleShape2D" id="pavilion"]
 size = Vector2(54, 36)
@@ -195,11 +200,11 @@ texture_filter = 1
 texture = ExtResource("7_bamboo")
 
 [node name="QinianHall" type="CollisionShape2D" parent="Courtyard/Obstacles"]
-position = Vector2(0, -18)
+position = Vector2(0, -28)
 shape = SubResource("hall")
 
 [node name="QinianHallVisual" type="Sprite2D" parent="Courtyard"]
-position = Vector2(0, -36)
+position = Vector2(0, -52)
 texture_filter = 1
 texture = ExtResource("11_hall")
 
@@ -279,6 +284,67 @@ texture = ExtResource("16_lamp")
 
 [node name="AlcoveLamp" type="PointLight2D" parent="Courtyard"]
 position = Vector2(-392, 52)
+script = ExtResource("17_glamp")
+
+[node name="EastTree" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(286, -92)
+shape = SubResource("tree")
+
+[node name="EastTreeVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(286, -92)
+texture_filter = 1
+texture = ExtResource("18_tree")
+
+[node name="DeadEndStone" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-268, -214)
+shape = SubResource("stone")
+
+[node name="DeadEndStoneVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-268, -214)
+texture_filter = 1
+texture = ExtResource("19_stone")
+
+[node name="WestPathFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-248, 54)
+texture_filter = 1
+texture = ExtResource("14_flower")
+
+[node name="WestPathPlant" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-292, 108)
+texture_filter = 1
+texture = ExtResource("15_plant")
+
+[node name="DeadEndFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-132, -214)
+texture_filter = 1
+texture = ExtResource("14_flower")
+
+[node name="CourtPlantA" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-148, -148)
+texture_filter = 1
+texture = ExtResource("15_plant")
+
+[node name="CourtPlantB" type="Sprite2D" parent="Courtyard"]
+position = Vector2(150, -150)
+texture_filter = 1
+texture = ExtResource("15_plant")
+
+[node name="EastPathFlowerC" type="Sprite2D" parent="Courtyard"]
+position = Vector2(92, 54)
+texture_filter = 1
+texture = ExtResource("14_flower")
+
+[node name="DeadEndLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-168, -268)
+shape = SubResource("lamp")
+
+[node name="DeadEndLampVisual" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-168, -272)
+texture_filter = 1
+texture = ExtResource("16_lamp")
+
+[node name="DeadEndLamp" type="PointLight2D" parent="Courtyard"]
+position = Vector2(-168, -278)
 script = ExtResource("17_glamp")
 
 [node name="Reach" parent="Courtyard"]
