@@ -38,25 +38,24 @@ func _ready() -> void:
 
 ## Canopy-and-trunk, and the stone blob. Points are sprite-local and already inset.
 func _rounded_outline(shape_name: String) -> PackedVector2Array:
-	match shape_name:
-		"Tree":
-			return PackedVector2Array([
-				Vector2(20.5, 5.4), Vector2(16.2, 10.4), Vector2(1.1, 22.0),
-				Vector2(-0.4, 22.0), Vector2(-15.5, 9.0), Vector2(-19.1, 4.0),
-				Vector2(-19.1, -1.1), Vector2(-11.2, -19.1), Vector2(-6.8, -22.7),
-				Vector2(1.1, -22.0), Vector2(11.2, -17.6), Vector2(19.8, -1.1),
-			])
-		"Stone":
-			return PackedVector2Array([
-				Vector2(14.0, 3.2), Vector2(11.2, 6.8), Vector2(4.7, 9.7),
-				Vector2(-1.8, 9.7), Vector2(-10.4, 6.1), Vector2(-14.8, 3.2),
-				Vector2(-14.8, -0.4), Vector2(-11.9, -7.6), Vector2(-4.7, -9.0),
-				Vector2(4.0, -7.6), Vector2(9.0, -6.1), Vector2(11.9, -0.4),
-			])
-		"Bamboo", "BambooB", "BambooC", "AlcoveBamboo", "YardBamboo", "GroveBamboo":
-			return PackedVector2Array([
-				Vector2(10.0, -22.0), Vector2(16.0, -8.0), Vector2(14.0, 18.0),
-				Vector2(4.0, 26.0), Vector2(-12.0, 22.0), Vector2(-16.0, 4.0),
-				Vector2(-14.0, -16.0), Vector2(-4.0, -24.0),
-			])
+	if "Bamboo" in shape_name:
+		return PackedVector2Array([
+			Vector2(10.0, -22.0), Vector2(16.0, -8.0), Vector2(14.0, 18.0),
+			Vector2(4.0, 26.0), Vector2(-12.0, 22.0), Vector2(-16.0, 4.0),
+			Vector2(-14.0, -16.0), Vector2(-4.0, -24.0),
+		])
+	if "Tree" in shape_name:
+		return PackedVector2Array([
+			Vector2(20.5, 5.4), Vector2(16.2, 10.4), Vector2(1.1, 22.0),
+			Vector2(-0.4, 22.0), Vector2(-15.5, 9.0), Vector2(-19.1, 4.0),
+			Vector2(-19.1, -1.1), Vector2(-11.2, -19.1), Vector2(-6.8, -22.7),
+			Vector2(1.1, -22.0), Vector2(11.2, -17.6), Vector2(19.8, -1.1),
+		])
+	if "Stone" in shape_name:
+		return PackedVector2Array([
+			Vector2(14.0, 3.2), Vector2(11.2, 6.8), Vector2(4.7, 9.7),
+			Vector2(-1.8, 9.7), Vector2(-10.4, 6.1), Vector2(-14.8, 3.2),
+			Vector2(-14.8, -0.4), Vector2(-11.9, -7.6), Vector2(-4.7, -9.0),
+			Vector2(4.0, -7.6), Vector2(9.0, -6.1), Vector2(11.9, -0.4),
+		])
 	return PackedVector2Array()
