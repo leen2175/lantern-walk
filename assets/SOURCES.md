@@ -20,6 +20,22 @@
 | `key.png` | 院子里的钥匙，原创像素绘制 |
 | `key_pickup.wav` | 本项目原创合成的短金属拾取音，无采样素材 |
 | `ground.png` | 庭院铺地，平铺在院子上 |
+| `ground_stone.png` | 祈年殿周围的石庭铺地 |
+| `ground_wood.png` | 回廊木地板 |
+| `ground_pebble.png` | 卵石铺地 |
+| `ground_dark.png` | 影巷深色石地 |
+| `ground_moss.png` | 影巷墙边苔痕 |
+| `path_paving.png` | 短径铺地 |
+| `qinian_hall.png` | 缩小的天坛祈年殿，简化立面和三重檐 |
+| `zuiweng_pavilion.png` | 醉翁亭，简化亭子 |
+| `lake_pavilion.png` | 西湖湖心亭，简化亭子 |
+| `stone_pavilion.png` | 石亭 |
+| `paifang.png` | 牌坊 |
+| `zigzag_bridge.png` | 折曲的曲桥 |
+| `small_lamp.png` | 路边小石灯 |
+| `flower.png` | 路边花丛 |
+| `plant.png` | 路边草木 |
+| `corridor_eave.png` | 长廊南侧檐口 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 
