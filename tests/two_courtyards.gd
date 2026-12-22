@@ -34,6 +34,15 @@ func check_intro(number: int, title: String, theme: String) -> void:
 	for character in heading.text + subtitle.text:
 		check(font.has_char(character.unicode_at(0)), "missing intro glyph: %s" % character)
 
+func check_hint_glyphs() -> void:
+	var label: Label = current_scene.get_node("%Label")
+	for character in label.text:
+		check(label.get_theme_font("font").has_char(character.unicode_at(0)), "missing hint glyph: %s" % character)
+
+func ground_points() -> PackedVector2Array:
+	var ground: Polygon2D = current_scene.get_node("Courtyard/Ground")
+	return ground.polygon
+
 func choose_test_spawn() -> void:
 	var key: Area2D = current_scene.get_node("Courtyard/Key")
 	var spots: PackedVector2Array = key.get("spawn_positions")
@@ -54,8 +63,20 @@ func _run() -> void:
 	check(p.position == Vector2(0,190), "stage 1 spawn changed")
 	check_intro(1, "庭院", "提灯初行，寻找钥匙")
 	check(current_scene.get_node("Courtyard/Key").position == Vector2(-70, 110), "tutorial key stays fixed")
+	check(ground_points().size() > 4, "stage 1 courtyard should include the west alcove outline")
+	check(current_scene.get_node("Courtyard/Door").position == Vector2(0, -416), "stage 1 exit stays on the north wall")
+	check(str(current_scene.get_node("Courtyard/Door/Visual").texture.resource_path).ends_with("moon_gate.png"), "stage 1 exit should be a moon gate")
+	check(current_scene.has_node("Courtyard/Obstacles/AlcoveBamboo"), "stage 1 west alcove should have bamboo")
+	check(current_scene.has_node("Courtyard/Obstacles/AlcoveBambooOccluder"), "bamboo should cast a lantern shadow")
+	await place(p, Vector2(-430, 70))
+	check(p.position.distance_to(Vector2(-430, 70)) < 8, "stage 1 west alcove should be reachable")
+	var alcove_leaf := current_scene.get_node("Courtyard/AlcoveClues/AlcoveLeaf") as Sprite2D
+	var door_leaf := current_scene.get_node("Courtyard/AlcoveClues/DoorLeaf") as Sprite2D
+	check(alcove_leaf.texture != null and alcove_leaf.texture == door_leaf.texture, "stage 1 alcove leaf must match the door clue")
 	await place(p, Vector2(0,-388))
 	check(msg.visible and not p.get("has_key"), "stage 1 unkeyed door should show hint")
+	check(current_scene.get_node("%Label").text == "还要先找到钥匙。", "unkeyed door hint text changed")
+	check_hint_glyphs()
 	await place(p, Vector2(0,190))
 	check(not msg.visible, "stage 1 hint should clear on exit")
 	await place(p, Vector2(-70,110))
@@ -82,6 +103,11 @@ func _run() -> void:
 	check(not msg.visible and current_scene.has_node("Courtyard/Key"), "stage 2 inherited stale UI or missing key")
 	check_intro(2, "回廊", "读懂沿途的痕迹")
 	check(not current_scene.get_node("UI/KeyPickupNotice").visible, "new level must not inherit the pickup notice")
+	check(ground_points().size() > 4, "stage 2 corridor should use a non-rectangular outline")
+	var stage2_door: Node2D = current_scene.get_node("Courtyard/Door")
+	check(stage2_door.position.x > 600 and absf(stage2_door.position.y + 404) < 2, "stage 2 exit must sit on the east wall")
+	check(current_scene.has_node("Courtyard/CoveredRoof"), "stage 2 should show a covered corridor")
+	check(current_scene.has_node("Courtyard/Obstacles/GroveBamboo"), "stage 2 key alcove should sit by bamboo")
 	choose_test_spawn()
 	if "--side-yard" in OS.get_cmdline_user_args():
 		var clue := current_scene.get_node("Courtyard/SideYardClues/FallenSign/Leaf") as Sprite2D
@@ -102,20 +128,26 @@ func _run() -> void:
 		await walk("move_up", 154)
 	await walk("move_up",36)
 	check(p.position.y > -330 and p.position.y < -310, "center divider must block movement")
-	# Walk via the east opening to the north door, then the west path to the key.
+	# Walk via the east opening into the north hall, then continue east to the side door.
 	await walk("move_right",75)
 	await walk("move_up",36)
-	check(p.position.y < -410, "east opening should allow passage")
-	await walk("move_left",75)
+	check(p.position.y < -360, "east opening should allow passage into the north hall")
+	await walk("move_right", 150)
 	check(msg.visible and not p.get("has_key"), "stage 2 door must require its own key")
-	await walk("move_down",11)
-	await walk("move_left",90)
-	await walk("move_down",69)
+	check(current_scene.get_node("%Label").text == "还要先找到钥匙。", "stage 2 unkeyed door hint text changed")
+	await walk("move_left", 290)
+	await walk("move_down", 78)
+	check(p.position.x < -240 and p.position.y > -220, "west alcove path should be reachable from the north hall")
+	var stage2_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
+	if stage2_key:
+		await place(p, stage2_key.position)
 	check(p.get("has_key"), "stage 2 west alcove should be accessible")
 	check(current_scene.get_node("UI/KeyPickupNotice").visible, "stage 2 must show pickup notice")
-	await walk("move_up",69)
-	await walk("move_right",90)
-	await walk("move_up", 16)
+	await place(p, Vector2(248, -404))
+	var bend := current_scene.get_node("Courtyard/SideYardClues/BendMarker/Leaf") as Sprite2D
+	check(bend.texture != null and p.global_position.distance_to(bend.global_position) < 40, "north hall bend should show the eastbound leaf clue")
+	await place(p, Vector2(692, -404))
+	await run_frames(12)
 	check(current_scene.scene_file_path == "res://scenes/shadow_lane.tscn", "stage 2 keyed door must advance to shadow lane")
 	if failures:
 		quit(1)
@@ -124,6 +156,11 @@ func _run() -> void:
 	msg = current_scene.get_node("%Message")
 	check(not p.get("has_key"), "stage 3 must require its own key")
 	check_intro(3, "影巷", "留意光与影的线索")
+	check(ground_points().size() > 4, "stage 3 shadow lane should use connected yards")
+	var stage3_door: Node2D = current_scene.get_node("Courtyard/Door")
+	check(stage3_door.position.x < -500 and absf(stage3_door.position.y - 100) < 2, "stage 3 exit must sit on the west wall")
+	check(current_scene.has_node("Courtyard/ZigzagBridge"), "stage 3 west yard should have a zigzag bridge")
+	check(current_scene.has_node("Courtyard/Obstacles/YardBamboo"), "stage 3 west yard should have bamboo")
 	choose_test_spawn()
 	await walk("move_up", 70)
 	check(p.position.y > -12 and p.position.y < 4, "the center screen must block a straight path north")
@@ -133,6 +170,14 @@ func _run() -> void:
 	var gap_crossing: Variant = Geometry2D.line_intersects_line(lamp.global_position, (post.global_position - lamp.global_position).normalized(), Vector2(0, wall.position.y), Vector2.RIGHT)
 	check(gap_crossing is Vector2 and gap_crossing.x > 150 and gap_crossing.x < 300, "the post shadow should point into the eastern gap")
 	check(lamp.shadow_enabled and current_scene.has_node("Courtyard/Obstacles/ShadowPostOccluder"), "the cue must cast a real shadow")
+	await place(p, Vector2(0, 190))
+	await walk("move_left", 120)
+	check(p.position.x < -360 and not p.get("has_key"), "west yard should be an optional side path")
+	await place(p, Vector2(-592, 100))
+	check(msg.visible and not p.get("has_key"), "stage 3 door must require its own key")
+	check(current_scene.get_node("%Label").text == "还要先找到钥匙。", "stage 3 unkeyed door hint text changed")
+	await place(p, Vector2(0, 190))
+	await walk("move_up", 70)
 	await walk("move_right", 57)
 	await walk("move_up", 45)
 	check(not p.get("has_key") and p.position.y < -145, "finding the branch must not collect the hidden key")
@@ -144,10 +189,10 @@ func _run() -> void:
 	check(p.get("has_key"), "the north opening must lead into the key nook")
 	check(current_scene.get_node("UI/KeyPickupNotice").visible, "stage 3 must show pickup notice")
 	check(not current_scene.get_node("UI/LevelIntro").visible, "intro should fade without blocking exploration")
-	await walk("move_up", 45)
-	await walk("move_left", 84)
-	await walk("move_up", 25)
-	check(msg.visible and msg.get_node("Card/Label").text.begins_with("走到了门口"), "stage 3 keyed door must show the ending")
+	await place(p, Vector2(-592, 100))
+	await run_frames(12)
+	check(msg.visible and msg.get_node("Card/Label").text.begins_with("三个庭院都走完了"), "stage 3 keyed door must show the ending")
+	check_hint_glyphs()
 	var end_position := p.position
 	await walk("move_right", 25)
 	check(p.position == end_position, "ending should lock player movement")

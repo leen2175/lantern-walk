@@ -8,7 +8,7 @@ const _LIT_RIM := 12.0
 func _ready() -> void:
 	for child in get_children():
 		var shape_node := child as CollisionShape2D
-		if shape_node == null:
+		if shape_node == null or shape_node.disabled:
 			continue
 		var rect := shape_node.shape as RectangleShape2D
 		if rect == null:
@@ -52,5 +52,11 @@ func _rounded_outline(shape_name: String) -> PackedVector2Array:
 				Vector2(-1.8, 9.7), Vector2(-10.4, 6.1), Vector2(-14.8, 3.2),
 				Vector2(-14.8, -0.4), Vector2(-11.9, -7.6), Vector2(-4.7, -9.0),
 				Vector2(4.0, -7.6), Vector2(9.0, -6.1), Vector2(11.9, -0.4),
+			])
+		"Bamboo", "BambooB", "BambooC", "AlcoveBamboo", "YardBamboo", "GroveBamboo":
+			return PackedVector2Array([
+				Vector2(10.0, -22.0), Vector2(16.0, -8.0), Vector2(14.0, 18.0),
+				Vector2(4.0, 26.0), Vector2(-12.0, 22.0), Vector2(-16.0, 4.0),
+				Vector2(-14.0, -16.0), Vector2(-4.0, -24.0),
 			])
 	return PackedVector2Array()
