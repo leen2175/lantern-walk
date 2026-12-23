@@ -27,7 +27,13 @@
 | `ground_moss.png` | 影巷墙边苔痕 |
 | `path_paving.png` | 短径铺地 |
 | `qinian_hall.png` | 缩小的天坛祈年殿，南立面、柱门、三重檐和圆台 |
-| `zuiweng_pavilion.png` | 醉翁亭，简化亭子 |
+| `zuiweng_pavilion.png` | 醉翁亭，歇山青瓦、飞檐翘角、匾额、朱柱和美人靠 |
+| `garden_pavilion.png` | 庭院小亭 |
+| `taihu_stone.png` | 立式太湖石 |
+| `flower_white.png` | 白花丛 |
+| `plum_bush.png` | 花灌木 |
+| `ground_herringbone.png` | 人字铺地 |
+| `ground_icecrack.png` | 冰裂纹铺地 |
 | `lake_pavilion.png` | 西湖湖心亭，简化亭子 |
 | `stone_pavilion.png` | 石亭 |
 | `paifang.png` | 牌坊 |
