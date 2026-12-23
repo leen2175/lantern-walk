@@ -13,7 +13,8 @@
 | `moon_gate.png` | 月洞门 |
 | `bamboo.png` | 竹丛 |
 | `lattice_window.png` | 漏窗 |
-| `pond.png` | 池水 |
+| `pond.png` | 池水，带涟漪和荷叶 |
+| `pond_bank.png` | 池岸石边 |
 | `bridge.png` | 曲桥石板 |
 | `pillar.png` | 回廊柱 |
 | `stepping_stone.png` | 石径 |
@@ -34,16 +35,18 @@
 | `plum_bush.png` | 花灌木 |
 | `ground_herringbone.png` | 人字铺地 |
 | `ground_icecrack.png` | 冰裂纹铺地 |
-| `lake_pavilion.png` | 西湖湖心亭，简化亭子 |
+| `lake_pavilion.png` | 西湖湖心亭，两层、黄琉璃瓦、飞檐和「湖心亭」匾 |
 | `stone_pavilion.png` | 石亭 |
-| `paifang.png` | 牌坊 |
-| `zigzag_bridge.png` | 折曲的曲桥 |
+| `paifang.png` | 三间四柱牌坊，夹杆石和「回廊」匾 |
+| `zigzag_bridge.png` | 五折石曲桥，带栏杆 |
 | `small_lamp.png` | 路边小石灯 |
 | `flower.png` | 路边花丛 |
 | `plant.png` | 路边草木 |
 | `corridor_eave.png` | 长廊南侧檐口 |
-| `corridor_bay.png` | 长廊一间，南侧柱子、彩画枋和屋檐 |
+| `corridor_bay.png` `corridor_bay_b.png` `corridor_bay_c.png` | 长廊一间，绿柱、苏式彩画、坐凳栏杆和屋檐 |
 | `corridor_pillar.png` | 长廊南侧柱 |
+| `corridor_roof.png` | 长廊灰瓦屋面 |
+| `corridor_plaque.png` | 长廊匾额，字为「长廊」 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 
