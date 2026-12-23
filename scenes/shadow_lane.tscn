@@ -266,6 +266,7 @@ rotation = 1.5707963
 [node name="Reach" parent="Courtyard"]
 position = Vector2(-592, 100)
 rotation = 1.5707963
+next_scene_file = "res://scenes/bamboo_grove.tscn"
 
 [node name="Tree" parent="Courtyard/Obstacles"]
 position = Vector2(-182, -154)

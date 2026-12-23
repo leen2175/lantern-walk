@@ -26,6 +26,7 @@
 | `ground_pebble.png` | 卵石铺地 |
 | `ground_dark.png` | 影巷深色石地 |
 | `ground_moss.png` | 影巷墙边苔痕 |
+| `ground_grove.png` | 竹林泥土地，带苔痕和落叶 |
 | `path_paving.png` | 短径铺地 |
 | `qinian_hall.png` | 缩小的天坛祈年殿，南立面、柱门、三重檐和圆台 |
 | `zuiweng_pavilion.png` | 醉翁亭，歇山青瓦、飞檐翘角、匾额、朱柱和美人靠 |
@@ -47,6 +48,7 @@
 | `corridor_pillar.png` | 长廊南侧柱 |
 | `corridor_roof.png` | 长廊灰瓦屋面 |
 | `corridor_plaque.png` | 长廊匾额，字为「长廊」 |
+| `yueyang_tower.png` | 岳阳楼，三层矩形红墙、黄瓦飞檐和「岳阳楼」匾 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 

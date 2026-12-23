@@ -254,7 +254,7 @@ unique_name_in_owner = true
 theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
 theme_override_fonts/font = ExtResource("4_font")
 theme_override_font_sizes/font_size = 28
-text = "三个庭院都走完了。这一版到这里结束。"
+text = "四个庭院都走完了。这一版到这里结束。"
 horizontal_alignment = 1
 
 [node name="LevelIntro" parent="UI" instance=ExtResource("21_intro")]
