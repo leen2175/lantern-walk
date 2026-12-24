@@ -1074,7 +1074,7 @@ shape = SubResource("tower")
 
 [node name="YueyangTowerVisual" type="Sprite2D" parent="Courtyard"]
 
-position = Vector2(-560, -348)
+position = Vector2(-560, -368)
 
 z_index = 2
 
@@ -1770,7 +1770,7 @@ texture = ExtResource("7")
 
 [node name="PocketBambooA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-540, 150)
+position = Vector2(-552, 214)
 
 shape = SubResource("bamboo")
 
@@ -1778,7 +1778,7 @@ shape = SubResource("bamboo")
 
 [node name="PocketBambooAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-540, 150)
+position = Vector2(-552, 214)
 
 texture_filter = 1
 
@@ -1788,7 +1788,7 @@ texture = ExtResource("7")
 
 [node name="PocketBambooB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-500, 210)
+position = Vector2(-500, 122)
 
 shape = SubResource("bamboo")
 
@@ -1796,7 +1796,7 @@ shape = SubResource("bamboo")
 
 [node name="PocketBambooBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-500, 210)
+position = Vector2(-500, 122)
 
 texture_filter = 1
 
@@ -1806,7 +1806,7 @@ texture = ExtResource("7")
 
 [node name="PocketBambooC" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-470, 150)
+position = Vector2(-378, 136)
 
 shape = SubResource("bamboo")
 
@@ -1814,7 +1814,7 @@ shape = SubResource("bamboo")
 
 [node name="PocketBambooCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-470, 150)
+position = Vector2(-378, 136)
 
 texture_filter = 1
 
@@ -1824,7 +1824,7 @@ texture = ExtResource("7")
 
 [node name="PocketBambooD" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-400, 210)
+position = Vector2(-356, 222)
 
 shape = SubResource("bamboo")
 
@@ -1832,7 +1832,43 @@ shape = SubResource("bamboo")
 
 [node name="PocketBambooDVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-400, 210)
+position = Vector2(-356, 222)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+
+
+[node name="PocketBambooE" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-448, 128)
+
+shape = SubResource("bamboo")
+
+
+
+[node name="PocketBambooEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-448, 128)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+
+
+[node name="PocketBambooF" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-448, 228)
+
+shape = SubResource("bamboo")
+
+
+
+[node name="PocketBambooFVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-448, 228)
 
 texture_filter = 1
 

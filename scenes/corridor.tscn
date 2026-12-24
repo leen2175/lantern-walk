@@ -973,6 +973,117 @@ position = Vector2(620, -448)
 texture_filter = 1
 texture = ExtResource("33_fwhite")
 
+[node name="MidGardenPath" type="Polygon2D" parent="Courtyard"]
+z_index = -1
+texture_filter = 2
+texture_repeat = 2
+texture = ExtResource("12_path")
+color = Color(0.96, 0.94, 0.88, 1)
+polygon = PackedVector2Array(-168, -214, -88, -214, -88, -186, -168, -186)
+uv = PackedVector2Array(-168, -214, -88, -214, -88, -186, -168, -186)
+
+[node name="MidMoss" type="Polygon2D" parent="Courtyard"]
+z_index = -2
+texture_filter = 2
+texture_repeat = 2
+texture = ExtResource("30_moss")
+color = Color(0.92, 0.94, 0.88, 1)
+polygon = PackedVector2Array(-40, -230, 70, -230, 70, -150, -40, -150)
+uv = PackedVector2Array(-40, -230, 70, -230, 70, -150, -40, -150)
+
+[node name="MidTreeWest" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-128, -188)
+shape = SubResource("tree")
+
+[node name="MidTreeWestVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-128, -188)
+texture_filter = 1
+texture = ExtResource("18_tree")
+
+[node name="MidTreeEast" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(108, -198)
+shape = SubResource("tree")
+
+[node name="MidTreeEastVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(108, -198)
+texture_filter = 1
+texture = ExtResource("18_tree")
+
+[node name="MidTaihuWest" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-52, -168)
+shape = SubResource("taihu")
+
+[node name="MidTaihuWestVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-52, -168)
+texture_filter = 1
+texture = ExtResource("32_taihu")
+
+[node name="MidTaihuEast" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(48, -156)
+shape = SubResource("taihu")
+
+[node name="MidTaihuEastVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(48, -156)
+texture_filter = 1
+texture = ExtResource("32_taihu")
+
+[node name="MidPavilion" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-156, -236)
+shape = SubResource("garden_pavilion")
+
+[node name="MidPavilionVisual" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-156, -250)
+texture_filter = 1
+texture = ExtResource("31_gpav")
+
+[node name="MidLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+position = Vector2(-88, -214)
+shape = SubResource("lamp")
+
+[node name="MidLampVisual" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-88, -218)
+texture_filter = 1
+texture = ExtResource("17_lamp")
+
+[node name="MidLamp" type="PointLight2D" parent="Courtyard"]
+position = Vector2(-88, -224)
+script = ExtResource("21_glamp")
+
+[node name="MidFlowerA" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-16, -196)
+texture_filter = 1
+texture = ExtResource("15_flower")
+
+[node name="MidFlowerB" type="Sprite2D" parent="Courtyard"]
+position = Vector2(22, -210)
+texture_filter = 1
+texture = ExtResource("33_fwhite")
+
+[node name="MidPlantA" type="Sprite2D" parent="Courtyard"]
+position = Vector2(8, -176)
+texture_filter = 1
+texture = ExtResource("16_plant")
+
+[node name="MidPlantB" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-78, -150)
+texture_filter = 1
+texture = ExtResource("16_plant")
+
+[node name="MidPlum" type="Sprite2D" parent="Courtyard"]
+position = Vector2(78, -168)
+texture_filter = 1
+texture = ExtResource("34_plum")
+
+[node name="MidStepA" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-150, -200)
+texture_filter = 1
+texture = ExtResource("35_step")
+
+[node name="MidStepB" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-132, -188)
+texture_filter = 1
+texture = ExtResource("35_step")
+
 [node name="LevelIntro" parent="UI"]
 level_number = 2
 level_name = "回廊"
