@@ -308,10 +308,61 @@ func _run() -> void:
 	check(p.position.distance_to(Vector2(-500, -280)) < 12, "the Yueyang Tower path should be reachable")
 	await place(p, Vector2(-180, 348))
 	await run_frames(12)
-	check(msg.visible and msg.get_node("Card/Label").text.begins_with("四个庭院都走完了"), "stage 4 keyed door must show the ending")
+	check(current_scene.scene_file_path == "res://scenes/rockery.tscn", "stage 4 keyed door must advance to rockery")
+	if failures:
+		quit(1)
+		return
+	p = current_scene.get_node("Player")
+	msg = current_scene.get_node("%Message")
+	check(p.position == Vector2(500, -36) and not p.get("has_key"), "stage 5 must start at the northeast entrance without a key")
+	check_intro(5, "假山", "绕过假山，寻找钥匙")
+	check(ground_points().size() > 4, "stage 5 rockery should use an irregular outline")
+	var stage5_door: Node2D = current_scene.get_node("Courtyard/Door")
+	check(stage5_door.position.x < -700 and absf(stage5_door.position.y - 248) < 2, "stage 5 exit must sit on the lower west moon gate")
+	check(stage5_door.position.x < 0 and stage5_door.position.y > 0, "stage 5 exit must not sit opposite the northeast entrance")
+	check(str(current_scene.get_node("Courtyard/Door/Visual").texture.resource_path).ends_with("moon_gate.png"), "stage 5 exit should be a moon gate")
+	check(current_scene.has_node("Courtyard/JianshanTowerVisual"), "stage 5 should show 见山楼")
+	check(current_scene.has_node("Courtyard/Obstacles/RockeryA"), "stage 5 should have rockery clusters")
+	check(current_scene.has_node("Courtyard/Obstacles/RockeryAOccluder"), "rockery should cast a lantern shadow")
+	check(current_scene.has_node("Courtyard/Obstacles/RockeryPocketN1"), "stage 5 key pocket should sit by rockery stones")
+	check(current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/TowerPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 5 should keep short disconnected paths")
+	choose_test_spawn()
+	var stage5_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
+	check(stage5_key != null and stage5_key.position.x > 400 and stage5_key.position.y > 200, "stage 5 key should hide in the southeast rockery pocket")
+	await place(p, Vector2(-700, 248))
+	check(msg.visible and not p.get("has_key"), "stage 5 door must require its own key")
+	check(current_scene.get_node("%Label").text == "还要先找到钥匙。", "stage 5 unkeyed door hint text changed")
+	await place(p, Vector2(500, -36))
+	await walk("move_left", 40)
+	check(p.position.x < 470 and not p.get("has_key"), "northeast entrance should open into the rockery")
+	var stage5_spots: Array[Vector2] = [Vector2(448, 248), Vector2(432, 232), Vector2(440, 264)]
+	for i in stage5_spots.size():
+		if i > 0:
+			check(change_scene_to_file("res://scenes/rockery.tscn") == OK, "stage 5 could not reopen for key spawn")
+			await scene_changed
+			await run_frames(5)
+			p = current_scene.get_node("Player")
+			msg = current_scene.get_node("%Message")
+		stage5_key = current_scene.get_node_or_null("Courtyard/Key") as Area2D
+		check(stage5_key != null, "stage 5 key should still be hidden before the walk")
+		if stage5_key:
+			stage5_key.position = stage5_spots[i]
+		await place(p, Vector2(300, 248))
+		check(p.position.distance_to(Vector2(300, 248)) < 12.0, "stage 5 player should stand outside the southeast rockery pocket")
+		check(p.position.distance_to(stage5_spots[i]) > 40.0, "stage 5 walk must start outside the key pocket")
+		var walked := await walk_to(p, stage5_spots[i])
+		check(walked and p.get("has_key"), "stage 5 should walk to key spawn %d from outside the pocket" % i)
+		check(current_scene.get_node("UI/KeyPickupNotice").visible, "stage 5 must show pickup notice")
+	await place(p, Vector2(0, 250))
+	check(p.position.distance_to(Vector2(0, 250)) < 12, "the 见山楼 path should be reachable")
+	var reached_gate := await walk_to(p, Vector2(-660, 248))
+	check(reached_gate, "stage 5 should walk from the key pocket side to the lower west moon gate")
+	await walk("move_left", 24)
+	await run_frames(12)
+	check(msg.visible and msg.get_node("Card/Label").text.begins_with("五个庭院都走完了"), "stage 5 keyed door must show the ending")
 	check_hint_glyphs()
 	var end_position := p.position
 	await walk("move_right", 25)
 	check(p.position == end_position, "ending should lock player movement")
-	print("Four-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
+	print("Five-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
 	quit(0 if failures == 0 else 1)

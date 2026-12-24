@@ -50,6 +50,9 @@
 | `corridor_roof.png` | 长廊灰瓦屋面 |
 | `corridor_plaque.png` | 长廊匾额，字为「长廊」 |
 | `yueyang_tower.png` | 岳阳楼，三层矩形红墙、陡坡黄瓦飞檐和「岳阳楼」匾 |
+| `ground_rockery.png` | 假山园泥土地，带苔痕和碎石 |
+| `rockery.png` `rockery_b.png` `rockery_c.png` | 太湖石叠成的假山石组 |
+| `jianshan_tower.png` | 见山楼，两层矩形墙身、花窗、灰瓦飞檐和「见山楼」匾 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 

@@ -1,0 +1,2389 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/courtyard_base.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ground_rockery.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/wall_west.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/wall_east.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/wall_north.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/wall_south.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/rockery.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/rockery_b.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/rockery_c.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/path_paving.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ground_moss.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ground_pebble.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/jianshan_tower.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/garden_pavilion.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/stone_pavilion.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/tree.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/stone.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/taihu_stone.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/flower.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/flower_white.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/plant.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/plum_bush.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/small_lamp.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="24"]
+[ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="25"]
+
+[sub_resource type="RectangleShape2D" id="rock_a"]
+size = Vector2(70, 52)
+
+[sub_resource type="RectangleShape2D" id="rock_b"]
+size = Vector2(60, 48)
+
+[sub_resource type="RectangleShape2D" id="rock_c"]
+size = Vector2(80, 58)
+
+[sub_resource type="RectangleShape2D" id="tree"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="stone"]
+size = Vector2(48, 40)
+
+[sub_resource type="RectangleShape2D" id="taihu"]
+size = Vector2(28, 36)
+
+[sub_resource type="RectangleShape2D" id="lamp"]
+size = Vector2(12, 14)
+
+[sub_resource type="RectangleShape2D" id="tower"]
+size = Vector2(148, 72)
+
+[sub_resource type="RectangleShape2D" id="gpav"]
+size = Vector2(48, 28)
+
+[sub_resource type="RectangleShape2D" id="spav"]
+size = Vector2(44, 30)
+
+[sub_resource type="RectangleShape2D" id="W0"]
+size = Vector2(216, 32)
+
+[sub_resource type="RectangleShape2D" id="W1"]
+size = Vector2(32, 80)
+
+[sub_resource type="RectangleShape2D" id="W2"]
+size = Vector2(264, 32)
+
+[sub_resource type="RectangleShape2D" id="W3"]
+size = Vector2(32, 80)
+
+[sub_resource type="RectangleShape2D" id="W4"]
+size = Vector2(320, 32)
+
+[sub_resource type="RectangleShape2D" id="W5"]
+size = Vector2(32, 112)
+
+[sub_resource type="RectangleShape2D" id="W6"]
+size = Vector2(272, 32)
+
+[sub_resource type="RectangleShape2D" id="W7"]
+size = Vector2(32, 112)
+
+[sub_resource type="RectangleShape2D" id="W8"]
+size = Vector2(232, 32)
+
+[sub_resource type="RectangleShape2D" id="W9"]
+size = Vector2(32, 248)
+
+[sub_resource type="RectangleShape2D" id="W10"]
+size = Vector2(80, 32)
+
+[sub_resource type="RectangleShape2D" id="W11"]
+size = Vector2(32, 124)
+
+[sub_resource type="RectangleShape2D" id="W12"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="W13"]
+size = Vector2(32, 28)
+
+[sub_resource type="RectangleShape2D" id="W14"]
+size = Vector2(32, 28)
+
+[sub_resource type="RectangleShape2D" id="W15"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="W16"]
+size = Vector2(32, 156)
+
+[sub_resource type="RectangleShape2D" id="W17"]
+size = Vector2(80, 32)
+
+[sub_resource type="RectangleShape2D" id="W18"]
+size = Vector2(32, 200)
+
+[sub_resource type="RectangleShape2D" id="W19"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="W20"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="W21"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="W22"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="W23"]
+size = Vector2(632, 32)
+
+[sub_resource type="RectangleShape2D" id="W24"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="W25"]
+size = Vector2(192, 32)
+
+[sub_resource type="RectangleShape2D" id="W26"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="W27"]
+size = Vector2(200, 32)
+
+[sub_resource type="RectangleShape2D" id="W28"]
+size = Vector2(32, 52)
+
+[sub_resource type="RectangleShape2D" id="W29"]
+size = Vector2(32, 36)
+
+[sub_resource type="RectangleShape2D" id="W30"]
+size = Vector2(104, 32)
+
+[sub_resource type="RectangleShape2D" id="W31"]
+size = Vector2(32, 264)
+
+[sub_resource type="RectangleShape2D" id="W32"]
+size = Vector2(88, 32)
+
+[sub_resource type="RectangleShape2D" id="W33"]
+size = Vector2(32, 152)
+
+[sub_resource type="RectangleShape2D" id="W34"]
+size = Vector2(88, 32)
+
+[sub_resource type="RectangleShape2D" id="W35"]
+size = Vector2(32, 248)
+
+[node name="Rockery" instance=ExtResource("1")]
+
+
+[node name="Ground" parent="Courtyard"]
+
+z_index = -3
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("2")
+
+color = Color(0.84, 0.88, 0.78, 1)
+
+polygon = PackedVector2Array(-640, -404, -456, -404, -456, -452, -224, -452, -224, -404, 64, -404, 64, -484, 304, -484, 304, -404, 504, -404, 504, -188, 456, -188, 456, -96, 552, -96, 552, 24, 456, 24, 456, 148, 504, 148, 504, 316, 376, 316, 376, 348, 216, 348, 216, 380, -384, 380, -384, 348, -544, 348, -544, 316, -712, 316, -712, 164, -640, 164, -640, -68, -696, -68, -696, -188, -640, -188)
+
+uv = PackedVector2Array(-640, -404, -456, -404, -456, -452, -224, -452, -224, -404, 64, -404, 64, -484, 304, -484, 304, -404, 504, -404, 504, -188, 456, -188, 456, -96, 552, -96, 552, 24, 456, 24, 456, 148, 504, 148, 504, 316, 376, 316, 376, 348, 216, 348, 216, 380, -384, 380, -384, 348, -544, 348, -544, 316, -712, 316, -712, 164, -640, 164, -640, -68, -696, -68, -696, -188, -640, -188)
+
+
+[node name="MossNorth" type="Polygon2D" parent="Courtyard"]
+
+z_index = -2
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("11")
+
+color = Color(0.74, 0.82, 0.66, 1)
+
+polygon = PackedVector2Array(-200, -436, 40, -436, 40, -412, -200, -412)
+
+uv = PackedVector2Array(-200, -436, 40, -436, 40, -412, -200, -412)
+
+[node name="MossWest" type="Polygon2D" parent="Courtyard"]
+
+z_index = -2
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("11")
+
+color = Color(0.72, 0.80, 0.64, 1)
+
+polygon = PackedVector2Array(-680, -172, -656, -172, -656, -84, -680, -84)
+
+uv = PackedVector2Array(-680, -172, -656, -172, -656, -84, -680, -84)
+
+[node name="PebbleEast" type="Polygon2D" parent="Courtyard"]
+
+z_index = -2
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("12")
+
+color = Color(0.90, 0.88, 0.78, 1)
+
+polygon = PackedVector2Array(468, -80, 540, -80, 540, 8, 468, 8)
+
+uv = PackedVector2Array(468, -80, 540, -80, 540, 8, 468, 8)
+
+[node name="PebbleExit" type="Polygon2D" parent="Courtyard"]
+
+z_index = -2
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("12")
+
+color = Color(0.88, 0.86, 0.76, 1)
+
+polygon = PackedVector2Array(-700, 180, -560, 180, -560, 300, -700, 300)
+
+uv = PackedVector2Array(-700, 180, -560, 180, -560, 300, -700, 300)
+
+[node name="PocketShade" type="Polygon2D" parent="Courtyard"]
+
+z_index = -2
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("11")
+
+color = Color(0.38, 0.44, 0.34, 1)
+
+polygon = PackedVector2Array(408, 208, 492, 208, 492, 300, 408, 300)
+
+uv = PackedVector2Array(408, 208, 492, 208, 492, 300, 408, 300)
+
+[node name="MossSouth" type="Polygon2D" parent="Courtyard"]
+
+z_index = -2
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("11")
+
+color = Color(0.74, 0.82, 0.66, 1)
+
+polygon = PackedVector2Array(-160, 332, 160, 332, 160, 364, -160, 364)
+
+uv = PackedVector2Array(-160, 332, 160, 332, 160, 364, -160, 364)
+
+[node name="EastEntryPath" type="Polygon2D" parent="Courtyard"]
+
+z_index = -1
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("10")
+
+color = Color(0.92, 0.88, 0.76, 1)
+
+polygon = PackedVector2Array(360, -52, 540, -52, 540, -20, 360, -20)
+
+uv = PackedVector2Array(360, -52, 540, -52, 540, -20, 360, -20)
+
+[node name="NorthPavilionPath" type="Polygon2D" parent="Courtyard"]
+
+z_index = -1
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("10")
+
+color = Color(0.92, 0.88, 0.76, 1)
+
+polygon = PackedVector2Array(-372, -436, -300, -436, -300, -360, -372, -360)
+
+uv = PackedVector2Array(-372, -436, -300, -436, -300, -360, -372, -360)
+
+[node name="TowerPath" type="Polygon2D" parent="Courtyard"]
+
+z_index = -1
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("10")
+
+color = Color(0.92, 0.88, 0.76, 1)
+
+polygon = PackedVector2Array(-18, 188, 18, 188, 18, 268, -18, 268)
+
+uv = PackedVector2Array(-18, 188, 18, 188, 18, 268, -18, 268)
+
+[node name="ExitPath" type="Polygon2D" parent="Courtyard"]
+
+z_index = -1
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("10")
+
+color = Color(0.92, 0.88, 0.76, 1)
+
+polygon = PackedVector2Array(-700, 232, -560, 232, -560, 264, -700, 264)
+
+uv = PackedVector2Array(-700, 232, -560, 232, -560, 264, -700, 264)
+
+[node name="CenterPath" type="Polygon2D" parent="Courtyard"]
+
+z_index = -1
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("10")
+
+color = Color(0.92, 0.88, 0.76, 1)
+
+polygon = PackedVector2Array(-80, -40, 80, -40, 80, -12, -80, -12)
+
+uv = PackedVector2Array(-80, -40, 80, -40, 80, -12, -80, -12)
+
+[node name="WestGrovePath" type="Polygon2D" parent="Courtyard"]
+
+z_index = -1
+
+texture_filter = 2
+
+texture_repeat = 2
+
+texture = ExtResource("10")
+
+color = Color(0.92, 0.88, 0.76, 1)
+
+polygon = PackedVector2Array(-520, 40, -400, 40, -400, 68, -520, 68)
+
+uv = PackedVector2Array(-520, 40, -400, 40, -400, 68, -520, 68)
+
+[node name="West" parent="Courtyard/Walls"]
+
+disabled = true
+
+[node name="East" parent="Courtyard/Walls"]
+
+disabled = true
+
+[node name="NorthLeft" parent="Courtyard/Walls"]
+
+disabled = true
+
+[node name="NorthRight" parent="Courtyard/Walls"]
+
+disabled = true
+
+[node name="SouthLeft" parent="Courtyard/Walls"]
+
+disabled = true
+
+[node name="SouthRight" parent="Courtyard/Walls"]
+
+disabled = true
+
+[node name="WestVisual" parent="Courtyard/Walls"]
+
+visible = false
+
+[node name="EastVisual" parent="Courtyard/Walls"]
+
+visible = false
+
+[node name="NorthLeftVisual" parent="Courtyard/Walls"]
+
+visible = false
+
+[node name="NorthRightVisual" parent="Courtyard/Walls"]
+
+visible = false
+
+[node name="SouthLeftVisual" parent="Courtyard/Walls"]
+
+visible = false
+
+[node name="SouthRightVisual" parent="Courtyard/Walls"]
+
+visible = false
+
+[node name="W0" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-548, -420)
+
+shape = SubResource("W0")
+
+[node name="W0Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-548, -420)
+
+scale = Vector2(0.7105263157894737, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W1" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-472, -428)
+
+shape = SubResource("W1")
+
+[node name="W1Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-472, -428)
+
+scale = Vector2(1.0, 0.11363636363636363)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W2" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-340, -468)
+
+shape = SubResource("W2")
+
+[node name="W2Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-340, -468)
+
+scale = Vector2(0.868421052631579, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W3" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-208, -428)
+
+shape = SubResource("W3")
+
+[node name="W3Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-208, -428)
+
+scale = Vector2(1.0, 0.11363636363636363)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W4" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-80, -420)
+
+shape = SubResource("W4")
+
+[node name="W4Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-80, -420)
+
+scale = Vector2(1.0526315789473684, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W5" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(48, -444)
+
+shape = SubResource("W5")
+
+[node name="W5Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(48, -444)
+
+scale = Vector2(1.0, 0.1590909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W6" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(184, -500)
+
+shape = SubResource("W6")
+
+[node name="W6Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(184, -500)
+
+scale = Vector2(0.8947368421052632, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W7" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(320, -444)
+
+shape = SubResource("W7")
+
+[node name="W7Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(320, -444)
+
+scale = Vector2(1.0, 0.1590909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W8" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(404, -420)
+
+shape = SubResource("W8")
+
+[node name="W8Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(404, -420)
+
+scale = Vector2(0.7631578947368421, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W9" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(520, -296)
+
+shape = SubResource("W9")
+
+[node name="W9Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(520, -296)
+
+scale = Vector2(1.0, 0.3522727272727273)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W10" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(480, -172)
+
+shape = SubResource("W10")
+
+[node name="W10Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(480, -172)
+
+scale = Vector2(0.2631578947368421, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W11" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(472, -142)
+
+shape = SubResource("W11")
+
+[node name="W11Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(472, -142)
+
+scale = Vector2(1.0, 0.17613636363636365)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W12" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(504, -112)
+
+shape = SubResource("W12")
+
+[node name="W12Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(504, -112)
+
+scale = Vector2(0.42105263157894735, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W13" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(568, -98)
+
+shape = SubResource("W13")
+
+[node name="W13Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(568, -98)
+
+scale = Vector2(1.0, 0.03977272727272727)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W14" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(568, 26)
+
+shape = SubResource("W14")
+
+[node name="W14Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(568, 26)
+
+scale = Vector2(1.0, 0.03977272727272727)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W15" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(504, 40)
+
+shape = SubResource("W15")
+
+[node name="W15Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(504, 40)
+
+scale = Vector2(0.42105263157894735, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W16" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(472, 86)
+
+shape = SubResource("W16")
+
+[node name="W16Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(472, 86)
+
+scale = Vector2(1.0, 0.2215909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W17" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(480, 132)
+
+shape = SubResource("W17")
+
+[node name="W17Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(480, 132)
+
+scale = Vector2(0.2631578947368421, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W18" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(520, 232)
+
+shape = SubResource("W18")
+
+[node name="W18Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(520, 232)
+
+scale = Vector2(1.0, 0.2840909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W19" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(440, 332)
+
+shape = SubResource("W19")
+
+[node name="W19Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(440, 332)
+
+scale = Vector2(0.5263157894736842, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W20" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(392, 332)
+
+shape = SubResource("W20")
+
+[node name="W20Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(392, 332)
+
+scale = Vector2(1.0, 0.09090909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W21" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(296, 364)
+
+shape = SubResource("W21")
+
+[node name="W21Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(296, 364)
+
+scale = Vector2(0.631578947368421, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W22" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(232, 364)
+
+shape = SubResource("W22")
+
+[node name="W22Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(232, 364)
+
+scale = Vector2(1.0, 0.09090909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("4")
+
+[node name="W23" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-84, 396)
+
+shape = SubResource("W23")
+
+[node name="W23Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-84, 396)
+
+scale = Vector2(2.0789473684210527, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W24" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-400, 364)
+
+shape = SubResource("W24")
+
+[node name="W24Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-400, 364)
+
+scale = Vector2(1.0, 0.09090909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W25" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-464, 364)
+
+shape = SubResource("W25")
+
+[node name="W25Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-464, 364)
+
+scale = Vector2(0.631578947368421, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W26" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-560, 332)
+
+shape = SubResource("W26")
+
+[node name="W26Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-560, 332)
+
+scale = Vector2(1.0, 0.09090909090909091)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W27" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-628, 332)
+
+shape = SubResource("W27")
+
+[node name="W27Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-628, 332)
+
+scale = Vector2(0.6578947368421053, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W28" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-728, 174)
+
+shape = SubResource("W28")
+
+[node name="W28Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-728, 174)
+
+scale = Vector2(1.0, 0.07386363636363637)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W29" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-728, 314)
+
+shape = SubResource("W29")
+
+[node name="W29Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-728, 314)
+
+scale = Vector2(1.0, 0.05113636363636364)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W30" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-676, 148)
+
+shape = SubResource("W30")
+
+[node name="W30Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-676, 148)
+
+scale = Vector2(0.34210526315789475, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W31" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-656, 48)
+
+shape = SubResource("W31")
+
+[node name="W31Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-656, 48)
+
+scale = Vector2(1.0, 0.375)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W32" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-668, -52)
+
+shape = SubResource("W32")
+
+[node name="W32Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-668, -52)
+
+scale = Vector2(0.2894736842105263, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("6")
+
+[node name="W33" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-712, -128)
+
+shape = SubResource("W33")
+
+[node name="W33Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-712, -128)
+
+scale = Vector2(1.0, 0.2159090909090909)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="W34" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-668, -204)
+
+shape = SubResource("W34")
+
+[node name="W34Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-668, -204)
+
+scale = Vector2(0.2894736842105263, 1.0)
+
+texture_filter = 1
+
+texture = ExtResource("5")
+
+[node name="W35" type="CollisionShape2D" parent="Courtyard/Walls"]
+
+position = Vector2(-656, -296)
+
+shape = SubResource("W35")
+
+[node name="W35Visual" type="Sprite2D" parent="Courtyard/Walls"]
+
+position = Vector2(-656, -296)
+
+scale = Vector2(1.0, 0.3522727272727273)
+
+texture_filter = 1
+
+texture = ExtResource("3")
+
+[node name="Gate" parent="Courtyard/Walls"]
+
+position = Vector2(568, -36)
+
+rotation = 1.5707963
+
+[node name="GateVisual" parent="Courtyard/Walls"]
+
+position = Vector2(568, -36)
+
+rotation = 1.5707963
+
+[node name="Door" parent="Courtyard"]
+
+position = Vector2(-728, 248)
+
+rotation = 1.5707963
+
+[node name="Reach" parent="Courtyard"]
+
+position = Vector2(-700, 248)
+
+rotation = 1.5707963
+
+[node name="Tree" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, -300)
+
+[node name="TreeVisual" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, -300)
+
+[node name="Stone" parent="Courtyard/Obstacles"]
+
+position = Vector2(200, -280)
+
+[node name="StoneVisual" parent="Courtyard/Obstacles"]
+
+position = Vector2(200, -280)
+
+[node name="Stub" parent="Courtyard/Obstacles"]
+
+position = Vector2(-40, 80)
+
+[node name="StubVisual" parent="Courtyard/Obstacles"]
+
+position = Vector2(-40, 80)
+
+[node name="JianshanTower" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(0, 312)
+
+shape = SubResource("tower")
+
+[node name="JianshanTowerVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(0, 248)
+
+z_index = 2
+
+texture_filter = 1
+
+texture = ExtResource("13")
+
+[node name="NorthPavilion" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-336, -348)
+
+shape = SubResource("gpav")
+
+[node name="NorthPavilionVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-336, -362)
+
+z_index = 2
+
+texture_filter = 1
+
+texture = ExtResource("14")
+
+[node name="EastPavilion" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(300, 70)
+
+shape = SubResource("spav")
+
+[node name="EastPavilionVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(300, 56)
+
+z_index = 2
+
+texture_filter = 1
+
+texture = ExtResource("15")
+
+[node name="RockeryA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-500, -300)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-500, -300)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-420, -250)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-420, -250)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryC" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-280, -220)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-280, -220)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryD" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-140, -250)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryDVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-140, -250)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryE" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, -280)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, -280)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryF" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(180, -220)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryFVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(180, -220)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryG" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(300, -280)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryGVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(300, -280)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryH" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(360, -160)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryHVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(360, -160)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryI" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-540, -140)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryIVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-540, -140)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryJ" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-360, -80)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryJVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-360, -80)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryK" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-180, -120)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryKVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-180, -120)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryL" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(20, -140)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryLVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(20, -140)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryM" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(180, -80)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryMVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(180, -80)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryN" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(320, -40)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryNVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(320, -40)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryO" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-500, 20)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryOVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-500, 20)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryP" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-300, 20)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryPVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-300, 20)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryQ" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 20)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryQVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 20)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryR" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(120, 40)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryRVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(120, 40)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryS" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(280, 20)
+
+shape = SubResource("rock_c")
+
+[node name="RockerySVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(280, 20)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryT" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-560, 120)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryTVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-560, 120)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryU" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-380, 140)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryUVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-380, 140)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryV" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-180, 140)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryVVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-180, 140)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryW" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(80, 150)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryWVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(80, 150)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryX" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(240, 160)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryXVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(240, 160)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryY" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-480, 240)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryYVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-480, 240)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryZ" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-280, 250)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryZVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-280, 250)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryAA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(210, 200)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryAAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(210, 200)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryAB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(250, 300)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryABVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(250, 300)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryFillA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 90)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryFillAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 90)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryFillB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(90, -70)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryFillBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(90, -70)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryFillC" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-220, -20)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryFillCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-220, -20)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryFillD" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, 200)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryFillDVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, 200)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryPocketN1" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(424, 188)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryPocketN1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(424, 188)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryPocketN2" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(484, 192)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryPocketN2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(484, 192)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryPocketE1" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(508, 236)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryPocketE1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(508, 236)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryPocketE2" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(500, 284)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryPocketE2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(500, 284)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryPocketS1" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(430, 316)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryPocketS1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(430, 316)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryPocketS2" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(484, 318)
+
+shape = SubResource("rock_c")
+
+[node name="RockeryPocketS2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(484, 318)
+
+texture_filter = 1
+
+texture = ExtResource("9")
+
+[node name="RockeryPocketW1" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(392, 176)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryPocketW1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(392, 176)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryPocketW2" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(388, 324)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryPocketW2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(388, 324)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryExitA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-620, 180)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryExitAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-620, 180)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryExitB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-640, 300)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryExitBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-640, 300)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="RockeryEntryA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(400, -140)
+
+shape = SubResource("rock_b")
+
+[node name="RockeryEntryAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(400, -140)
+
+texture_filter = 1
+
+texture = ExtResource("8")
+
+[node name="RockeryEntryB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(400, 80)
+
+shape = SubResource("rock_a")
+
+[node name="RockeryEntryBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(400, 80)
+
+texture_filter = 1
+
+texture = ExtResource("7")
+
+[node name="TreeNW" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-560, -340)
+
+shape = SubResource("tree")
+
+[node name="TreeNWVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-560, -340)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeN" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(200, -360)
+
+shape = SubResource("tree")
+
+[node name="TreeNVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(200, -360)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeNE" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(400, -320)
+
+shape = SubResource("tree")
+
+[node name="TreeNEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(400, -320)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeW" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-600, -40)
+
+shape = SubResource("tree")
+
+[node name="TreeWVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-600, -40)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeC" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, -200)
+
+shape = SubResource("tree")
+
+[node name="TreeCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, -200)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeE" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(380, -80)
+
+shape = SubResource("tree")
+
+[node name="TreeEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(380, -80)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeSW" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-500, 300)
+
+shape = SubResource("tree")
+
+[node name="TreeSWVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-500, 300)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeS" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(200, 300)
+
+shape = SubResource("tree")
+
+[node name="TreeSVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(200, 300)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="TreeExit" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-600, 140)
+
+shape = SubResource("tree")
+
+[node name="TreeExitVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-600, 140)
+
+texture_filter = 1
+
+texture = ExtResource("16")
+
+[node name="StonePathA" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-240, -40)
+
+shape = SubResource("stone")
+
+[node name="StonePathAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-240, -40)
+
+texture_filter = 1
+
+texture = ExtResource("17")
+
+[node name="StonePathB" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(140, -20)
+
+shape = SubResource("taihu")
+
+[node name="StonePathBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(140, -20)
+
+texture_filter = 1
+
+texture = ExtResource("18")
+
+[node name="StonePathC" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 200)
+
+shape = SubResource("stone")
+
+[node name="StonePathCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 200)
+
+texture_filter = 1
+
+texture = ExtResource("17")
+
+[node name="StonePathD" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(80, 220)
+
+shape = SubResource("taihu")
+
+[node name="StonePathDVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(80, 220)
+
+texture_filter = 1
+
+texture = ExtResource("18")
+
+[node name="StonePathE" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-420, -180)
+
+shape = SubResource("taihu")
+
+[node name="StonePathEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-420, -180)
+
+texture_filter = 1
+
+texture = ExtResource("18")
+
+[node name="StonePathF" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(220, 80)
+
+shape = SubResource("stone")
+
+[node name="StonePathFVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(220, 80)
+
+texture_filter = 1
+
+texture = ExtResource("17")
+
+[node name="StonePathG" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-140, -300)
+
+shape = SubResource("stone")
+
+[node name="StonePathGVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-140, -300)
+
+texture_filter = 1
+
+texture = ExtResource("17")
+
+[node name="StonePathH" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, 80)
+
+shape = SubResource("taihu")
+
+[node name="StonePathHVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(40, 80)
+
+texture_filter = 1
+
+texture = ExtResource("18")
+
+[node name="FlowerA" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-480, -280)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerB" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-300, -180)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerC" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-80, -180)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerD" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(120, -180)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerE" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(260, -140)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerF" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-520, -20)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerG" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-220, 80)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerH" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(60, 100)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerI" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(200, 120)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerJ" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-440, 180)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerK" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-100, 260)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerL" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(100, 280)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerP" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-40, 120)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerQ" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(140, -100)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerR" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-160, 40)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerM" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-640, 200)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="FlowerN" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(340, -20)
+
+texture_filter = 1
+
+texture = ExtResource("20")
+
+[node name="FlowerO" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-360, -360)
+
+texture_filter = 1
+
+texture = ExtResource("19")
+
+[node name="PlantA" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-440, -220)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantB" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(80, -320)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantC" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-260, 40)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantD" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(160, -40)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantE" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-200, 200)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantF" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(40, 300)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantG" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(420, 40)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlantH" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-580, 80)
+
+texture_filter = 1
+
+texture = ExtResource("21")
+
+[node name="PlumA" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-180, -360)
+
+texture_filter = 1
+
+texture = ExtResource("22")
+
+[node name="PlumB" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(320, -200)
+
+texture_filter = 1
+
+texture = ExtResource("22")
+
+[node name="PlumC" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-400, 80)
+
+texture_filter = 1
+
+texture = ExtResource("22")
+
+[node name="PlumD" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(240, 200)
+
+texture_filter = 1
+
+texture = ExtResource("22")
+
+[node name="PlumE" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-80, 140)
+
+texture_filter = 1
+
+texture = ExtResource("22")
+
+[node name="LatticeN" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(180, -500)
+
+texture_filter = 1
+
+texture = ExtResource("24")
+
+[node name="LatticeW" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-696, -120)
+
+texture_filter = 1
+
+texture = ExtResource("24")
+
+[node name="LatticeE" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(504, -300)
+
+texture_filter = 1
+
+texture = ExtResource("24")
+
+[node name="LatticeS" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-300, 380)
+
+texture_filter = 1
+
+texture = ExtResource("24")
+
+[node name="NorthLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-300, -370)
+
+shape = SubResource("lamp")
+
+[node name="NorthLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-300, -374)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="NorthLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(-300, -380)
+
+script = ExtResource("25")
+
+[node name="EastLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(380, -50)
+
+shape = SubResource("lamp")
+
+[node name="EastLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(380, -54)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="EastLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(380, -60)
+
+script = ExtResource("25")
+
+[node name="CenterLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-40, -60)
+
+shape = SubResource("lamp")
+
+[node name="CenterLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-40, -64)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="CenterLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(-40, -70)
+
+script = ExtResource("25")
+
+[node name="WestLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-460, 60)
+
+shape = SubResource("lamp")
+
+[node name="WestLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-460, 56)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="WestLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(-460, 50)
+
+script = ExtResource("25")
+
+[node name="SouthLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-80, 200)
+
+shape = SubResource("lamp")
+
+[node name="SouthLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-80, 196)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="SouthLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(-80, 190)
+
+script = ExtResource("25")
+
+[node name="ExitLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(-600, 220)
+
+shape = SubResource("lamp")
+
+[node name="ExitLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(-600, 216)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="ExitLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(-600, 210)
+
+script = ExtResource("25")
+
+[node name="TowerLampPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
+
+position = Vector2(70, 200)
+
+shape = SubResource("lamp")
+
+[node name="TowerLampVisual" type="Sprite2D" parent="Courtyard"]
+
+position = Vector2(70, 196)
+
+texture_filter = 1
+
+texture = ExtResource("23")
+
+[node name="TowerLamp" type="PointLight2D" parent="Courtyard"]
+
+position = Vector2(70, 190)
+
+script = ExtResource("25")
+
+[node name="Key" parent="Courtyard"]
+
+position = Vector2(448, 248)
+
+spawn_positions = PackedVector2Array(448, 248, 432, 232, 440, 264)
+
+[node name="Player" parent="."]
+
+position = Vector2(500, -36)
+
+[node name="LevelIntro" parent="UI"]
+
+level_number = 5
+
+level_name = "假山"
+
+theme_line = "绕过假山，寻找钥匙"
+
