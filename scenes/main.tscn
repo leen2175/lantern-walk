@@ -718,6 +718,26 @@ position = Vector2(-368, 48)
 texture_filter = 1
 texture = ExtResource("15_plant")
 
+[node name="HallNorthFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-48, -188)
+texture_filter = 1
+texture = ExtResource("14_flower")
+
+[node name="HallNorthPlant" type="Sprite2D" parent="Courtyard"]
+position = Vector2(52, -196)
+texture_filter = 1
+texture = ExtResource("15_plant")
+
+[node name="HallNorthPlum" type="Sprite2D" parent="Courtyard"]
+position = Vector2(-88, -208)
+texture_filter = 1
+texture = ExtResource("27_plum")
+
+[node name="HallNorthWhite" type="Sprite2D" parent="Courtyard"]
+position = Vector2(86, -178)
+texture_filter = 1
+texture = ExtResource("26_fwhite")
+
 [node name="Reach" parent="Courtyard"]
 next_scene_file = "res://scenes/corridor.tscn"
 

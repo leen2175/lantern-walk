@@ -25,6 +25,66 @@ func place(p: CharacterBody2D, pos: Vector2) -> void:
 	p.position = pos
 	await run_frames(5)
 
+func body_blocked(p: CharacterBody2D, pos: Vector2) -> bool:
+	var space := p.get_world_2d().direct_space_state
+	var params := PhysicsShapeQueryParameters2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(20, 28)
+	params.shape = rect
+	params.transform = Transform2D(0.0, pos)
+	params.exclude = [p.get_rid()]
+	return not space.intersect_shape(params, 1).is_empty()
+
+func release_moves() -> void:
+	for action in ["move_left", "move_right", "move_up", "move_down"]:
+		Input.action_release(action)
+
+func walk_to(p: CharacterBody2D, goal: Vector2) -> bool:
+	var step := 4.0
+	var start := p.position
+	var parents := {start: start}
+	var queue: Array[Vector2] = [start]
+	var dirs := [Vector2(step, 0), Vector2(-step, 0), Vector2(0, step), Vector2(0, -step)]
+	var found := start
+	var reached := start.distance_to(goal) <= 12.0
+	while not queue.is_empty() and not reached:
+		var cur: Vector2 = queue.pop_front()
+		for d in dirs:
+			var nxt: Vector2 = cur + d
+			if parents.has(nxt):
+				continue
+			if nxt.x < -760 or nxt.x > 620 or nxt.y < -540 or nxt.y > 420:
+				continue
+			if body_blocked(p, nxt):
+				continue
+			parents[nxt] = cur
+			queue.append(nxt)
+			if nxt.distance_to(goal) <= 12.0:
+				found = nxt
+				reached = true
+				break
+	if not reached:
+		return false
+	var path: Array[Vector2] = [goal]
+	var walk := found
+	while walk != start:
+		path.push_front(walk)
+		walk = parents[walk]
+	for point in path:
+		var frames := 0
+		while p.position.distance_to(point) > 6.0 and frames < 80:
+			release_moves()
+			var delta := point - p.position
+			if absf(delta.x) > 1.5:
+				Input.action_press("move_right" if delta.x > 0.0 else "move_left")
+			if absf(delta.y) > 1.5:
+				Input.action_press("move_down" if delta.y > 0.0 else "move_up")
+			await physics_frame
+			frames += 1
+		release_moves()
+		await run_frames(1)
+	return p.position.distance_to(goal) <= 16.0
+
 func check_intro(number: int, title: String, theme: String) -> void:
 	var intro: Control = current_scene.get_node("UI/LevelIntro")
 	var heading: Label = intro.get_node("Card/Lines/Title")
@@ -226,10 +286,24 @@ func _run() -> void:
 	await place(p, Vector2(40, 48))
 	await walk("move_down", 36)
 	check(p.position.y > 90, "stepping stones should cross the stream")
-	if stage4_key:
-		await place(p, stage4_key.position)
-	check(p.get("has_key"), "stage 4 west bamboo pocket should be accessible")
-	check(current_scene.get_node("UI/KeyPickupNotice").visible, "stage 4 must show pickup notice")
+	var stage4_spots: Array[Vector2] = [Vector2(-520, 180), Vector2(-536, 158), Vector2(-504, 202)]
+	for i in stage4_spots.size():
+		if i > 0:
+			check(change_scene_to_file("res://scenes/bamboo_grove.tscn") == OK, "stage 4 could not reopen for key spawn")
+			await scene_changed
+			await run_frames(5)
+			p = current_scene.get_node("Player")
+			msg = current_scene.get_node("%Message")
+		stage4_key = current_scene.get_node_or_null("Courtyard/Key") as Area2D
+		check(stage4_key != null, "stage 4 key should still be hidden before the walk")
+		if stage4_key:
+			stage4_key.position = stage4_spots[i]
+		await place(p, Vector2(-400, 180))
+		check(p.position.distance_to(Vector2(-400, 180)) < 12.0, "stage 4 player should stand outside the west bamboo pocket")
+		check(p.position.distance_to(stage4_spots[i]) > 40.0, "stage 4 walk must start outside the key pocket")
+		var walked := await walk_to(p, stage4_spots[i])
+		check(walked and p.get("has_key"), "stage 4 should walk to key spawn %d from outside the pocket" % i)
+		check(current_scene.get_node("UI/KeyPickupNotice").visible, "stage 4 must show pickup notice")
 	await place(p, Vector2(-500, -280))
 	check(p.position.distance_to(Vector2(-500, -280)) < 12, "the Yueyang Tower path should be reachable")
 	await place(p, Vector2(-180, 348))

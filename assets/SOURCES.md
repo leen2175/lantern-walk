@@ -39,7 +39,8 @@
 | `lake_pavilion.png` | 西湖湖心亭，两层、黄琉璃瓦、飞檐和「湖心亭」匾 |
 | `stone_pavilion.png` | 石亭 |
 | `paifang.png` | 三间四柱牌坊，夹杆石和「回廊」匾 |
-| `zigzag_bridge.png` | 五折石曲桥，带栏杆 |
+| `zigzag_bridge.png` | 五折木曲桥，带栏杆和桥桩 |
+| `lake_platform.png` | 湖心亭石台 |
 | `small_lamp.png` | 路边小石灯 |
 | `flower.png` | 路边花丛 |
 | `plant.png` | 路边草木 |
@@ -48,7 +49,7 @@
 | `corridor_pillar.png` | 长廊南侧柱 |
 | `corridor_roof.png` | 长廊灰瓦屋面 |
 | `corridor_plaque.png` | 长廊匾额，字为「长廊」 |
-| `yueyang_tower.png` | 岳阳楼，三层矩形红墙、黄瓦飞檐和「岳阳楼」匾 |
+| `yueyang_tower.png` | 岳阳楼，三层矩形红墙、陡坡黄瓦飞檐和「岳阳楼」匾 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 
