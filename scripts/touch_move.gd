@@ -3,6 +3,11 @@ extends Node2D
 const RADIUS := 86.0
 var direction := Vector2.ZERO
 var _finger := -1
+var _mouse := false
+
+
+func covers(screen_pos: Vector2) -> bool:
+	return visible and screen_pos.distance_to(position) <= RADIUS
 
 
 func _ready() -> void:
@@ -30,6 +35,17 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag and event.index == _finger:
 		_steer(event.position)
 		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and _finger == -1 and not _mouse and covers(event.position):
+			_mouse = true
+			_steer(event.position)
+			get_viewport().set_input_as_handled()
+		elif _mouse and not event.pressed:
+			_release()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and _mouse:
+		_steer(event.position)
+		get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:
@@ -45,6 +61,7 @@ func _steer(at: Vector2) -> void:
 
 func _release() -> void:
 	_finger = -1
+	_mouse = false
 	direction = Vector2.ZERO
 	queue_redraw()
 
