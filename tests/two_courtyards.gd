@@ -53,7 +53,7 @@ func walk_to(p: CharacterBody2D, goal: Vector2) -> bool:
 			var nxt: Vector2 = cur + d
 			if parents.has(nxt):
 				continue
-			if nxt.x < -760 or nxt.x > 620 or nxt.y < -540 or nxt.y > 420:
+			if nxt.x < -760 or nxt.x > 620 or nxt.y < -540 or nxt.y > 450:
 				continue
 			if body_blocked(p, nxt):
 				continue
@@ -359,10 +359,72 @@ func _run() -> void:
 	check(reached_gate, "stage 5 should walk from the key pocket side to the lower west moon gate")
 	await walk("move_left", 24)
 	await run_frames(12)
-	check(msg.visible and msg.get_node("Card/Label").text.begins_with("五个庭院都走完了"), "stage 5 keyed door must show the ending")
+	check(current_scene.scene_file_path == "res://scenes/lotus_pond.tscn", "stage 5 keyed door must advance to lotus pond")
+	if failures:
+		quit(1)
+		return
+	p = current_scene.get_node("Player")
+	msg = current_scene.get_node("%Message")
+	release_moves()
+	await run_frames(3)
+	check(not p.get("has_key"), "stage 6 must initialize without a key")
+	check(p.position.x > 400 and absf(p.position.y - 20) < 40, "stage 6 must start near the east entrance")
+	await place(p, Vector2(500, 20))
+	check_intro(6, "荷塘", "绕过荷塘，寻找钥匙")
+	check(ground_points().size() > 4, "stage 6 lotus pond should use an irregular outline")
+	var stage6_door: Node2D = current_scene.get_node("Courtyard/Door")
+	check(stage6_door.position.y > 300 and absf(stage6_door.position.x + 160) < 2, "stage 6 exit must sit at the south moon gate left of center")
+	check(stage6_door.position.y > 0 and stage6_door.position.x < 0, "stage 6 exit must not sit opposite the east entrance")
+	check(str(current_scene.get_node("Courtyard/Door/Visual").texture.resource_path).ends_with("moon_gate.png"), "stage 6 exit should be a moon gate")
+	check(current_scene.has_node("Courtyard/YuanxiangHallVisual"), "stage 6 should show 远香堂")
+	check(current_scene.has_node("Courtyard/PondVisual"), "stage 6 should have a lotus pond")
+	check(current_scene.has_node("Courtyard/LeafA"), "stage 6 pond should show lotus leaves")
+	check(current_scene.has_node("Courtyard/BloomA"), "stage 6 pond should show lotus blooms")
+	check(current_scene.has_node("Courtyard/Obstacles/WillowA"), "stage 6 should have willows")
+	check(current_scene.has_node("Courtyard/Obstacles/WillowAOccluder"), "willows should cast a lantern shadow")
+	check(current_scene.has_node("Courtyard/Obstacles/PocketWillowN"), "stage 6 key pocket should sit by garden planting")
+	check(current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/HallPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 6 should keep short disconnected paths")
+	choose_test_spawn()
+	var stage6_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
+	check(stage6_key != null and stage6_key.position.x < -480 and stage6_key.position.y < -280, "stage 6 key should hide in the northwest pocket")
+	check(stage6_key.position.x > -560, "stage 6 key pocket must stay open toward the east")
+	await place(p, Vector2(-160, 388))
+	check(msg.visible and not p.get("has_key"), "stage 6 door must require its own key")
+	check(current_scene.get_node("%Label").text == "还要先找到钥匙。", "stage 6 unkeyed door hint text changed")
+	await place(p, Vector2(500, 20))
+	await walk("move_left", 40)
+	check(p.position.x < 470 and not p.get("has_key"), "east entrance should open into the lotus garden")
+	await place(p, Vector2(0, -220))
+	await walk("move_down", 50)
+	check(p.position.y < -140, "the lotus pond must block walking across the water")
+	await place(p, Vector2(100, 220))
+	check(p.position.distance_to(Vector2(100, 220)) < 12, "the 远香堂 path should be reachable")
+	var stage6_spots: Array[Vector2] = [Vector2(-520, -336), Vector2(-520, -352), Vector2(-512, -320)]
+	for i in stage6_spots.size():
+		if i > 0:
+			check(change_scene_to_file("res://scenes/lotus_pond.tscn") == OK, "stage 6 could not reopen for key spawn")
+			await scene_changed
+			await run_frames(5)
+			p = current_scene.get_node("Player")
+			msg = current_scene.get_node("%Message")
+		stage6_key = current_scene.get_node_or_null("Courtyard/Key") as Area2D
+		check(stage6_key != null, "stage 6 key should still be hidden before the walk")
+		if stage6_key:
+			stage6_key.position = stage6_spots[i]
+		await place(p, Vector2(-400, -340))
+		check(p.position.distance_to(Vector2(-400, -340)) < 12.0, "stage 6 player should stand outside the northwest key pocket")
+		check(p.position.distance_to(stage6_spots[i]) > 40.0, "stage 6 walk must start outside the key pocket")
+		var walked := await walk_to(p, stage6_spots[i])
+		check(walked and p.get("has_key"), "stage 6 should walk to key spawn %d from outside the pocket" % i)
+		check(current_scene.get_node("UI/KeyPickupNotice").visible, "stage 6 must show pickup notice")
+	var reached_south := await walk_to(p, Vector2(-160, 360))
+	check(reached_south, "stage 6 should walk from the key pocket side to the south moon gate")
+	await walk("move_down", 24)
+	await run_frames(12)
+	check(msg.visible and msg.get_node("Card/Label").text.begins_with("六个庭院都走完了"), "stage 6 keyed door must show the ending")
 	check_hint_glyphs()
 	var end_position := p.position
-	await walk("move_right", 25)
+	await walk("move_up", 25)
 	check(p.position == end_position, "ending should lock player movement")
-	print("Five-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
+	print("Six-courtyard regression: ", "PASS" if failures == 0 else "FAIL (%d)" % failures)
 	quit(0 if failures == 0 else 1)

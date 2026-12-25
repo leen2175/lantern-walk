@@ -53,6 +53,12 @@
 | `ground_rockery.png` | 假山园泥土地，带苔痕和碎石 |
 | `rockery.png` `rockery_b.png` `rockery_c.png` | 太湖石叠成的假山石组 |
 | `jianshan_tower.png` | 见山楼，两层矩形墙身、花窗、灰瓦飞檐和「见山楼」匾 |
+| `ground_lotus.png` | 荷塘园泥土地，带苔痕 |
+| `pond_lotus.png` | 荷塘水面，带涟漪 |
+| `lotus_leaf.png` `lotus_leaf_sm.png` | 荷叶，圆形带缺口 |
+| `lotus_bloom.png` | 荷花 |
+| `willow.png` | 柳树，带下垂柳枝 |
+| `yuanxiang_hall.png` | 远香堂，矩形墙身、花窗、灰瓦飞檐和「远香堂」匾 |
 
 许可证与仓库代码相同，为 [MIT License](../LICENSE)。
 
