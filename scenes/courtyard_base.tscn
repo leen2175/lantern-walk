@@ -25,6 +25,7 @@
 [ext_resource type="Script" path="res://scripts/key_pickup_notice.gd" id="22_notice"]
 
 [ext_resource type="Script" path="res://scripts/touch_move.gd" id="20_touch"]
+[ext_resource type="Script" path="res://scripts/camera_limits.gd" id="23_camera"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(20, 28)
@@ -217,6 +218,7 @@ volume_db = -9.0
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position_smoothing_enabled = true
 position_smoothing_speed = 5.0
+script = ExtResource("23_camera")
 
 [node name="Lantern" type="PointLight2D" parent="Player"]
 position = Vector2(6, 0)
@@ -249,13 +251,27 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="Label" type="Label" parent="UI/Message/Card"]
+[node name="Lines" type="VBoxContainer" parent="UI/Message/Card"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/Message/Card/Lines"]
 unique_name_in_owner = true
 theme_override_colors/font_color = Color(0.96, 0.93, 0.84, 1)
 theme_override_fonts/font = ExtResource("4_font")
 theme_override_font_sizes/font_size = 28
 text = "六个庭院都走完了。这一版到这里结束。"
 horizontal_alignment = 1
+
+[node name="Restart" type="Label" parent="UI/Message/Card/Lines"]
+unique_name_in_owner = true
+visible = false
+theme_override_colors/font_color = Color(0.98, 0.86, 0.63, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "重新开始"
+horizontal_alignment = 1
+mouse_filter = 2
 
 [node name="LevelIntro" parent="UI" instance=ExtResource("21_intro")]
 

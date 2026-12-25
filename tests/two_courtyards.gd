@@ -427,8 +427,12 @@ func _run() -> void:
 	check(reached_south, "stage 6 should walk from the key pocket side to the south moon gate")
 	await walk("move_down", 24)
 	await run_frames(12)
-	check(msg.visible and msg.get_node("Card/Label").text.begins_with("六个庭院都走完了"), "stage 6 keyed door must show the ending")
+	check(msg.visible and msg.get_node("Card/Lines/Label").text.begins_with("六个庭院都走完了"), "stage 6 keyed door must show the ending")
 	check_hint_glyphs()
+	var restart: Label = current_scene.get_node("%Restart")
+	check(restart.visible and restart.text == "重新开始", "ending should offer a restart")
+	for character in restart.text:
+		check(restart.get_theme_font("font").has_char(character.unicode_at(0)), "missing restart glyph: %s" % character)
 	var end_position := p.position
 	await walk("move_up", 25)
 	check(p.position == end_position, "ending should lock player movement")
