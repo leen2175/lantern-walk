@@ -44,6 +44,13 @@ func _rounded_outline(shape_name: String) -> PackedVector2Array:
 			Vector2(4.0, 26.0), Vector2(-12.0, 22.0), Vector2(-16.0, 4.0),
 			Vector2(-14.0, -16.0), Vector2(-4.0, -24.0),
 		])
+	if "Willow" in shape_name:
+		return PackedVector2Array([
+			Vector2(18.0, 8.0), Vector2(14.0, 20.0), Vector2(4.0, 28.0),
+			Vector2(-6.0, 28.0), Vector2(-16.0, 18.0), Vector2(-20.0, 4.0),
+			Vector2(-16.0, -16.0), Vector2(-6.0, -24.0), Vector2(6.0, -24.0),
+			Vector2(16.0, -14.0), Vector2(20.0, -2.0),
+		])
 	if "Tree" in shape_name:
 		return PackedVector2Array([
 			Vector2(20.5, 5.4), Vector2(16.2, 10.4), Vector2(1.1, 22.0),

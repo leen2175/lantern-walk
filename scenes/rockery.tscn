@@ -1023,6 +1023,8 @@ position = Vector2(-700, 248)
 
 rotation = 1.5707963
 
+next_scene_file = "res://scenes/lotus_pond.tscn"
+
 [node name="Tree" parent="Courtyard/Obstacles"]
 
 position = Vector2(-80, -300)
