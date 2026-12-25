@@ -20,6 +20,13 @@ var _path_i := 0
 var _stuck_frames := 0
 var _last_pos := Vector2.ZERO
 
+## Tall landmark art uses z_index 2. Draw the player above it when standing at the feet.
+const _LANDMARK_Z := 2
+const _FRONT_Z := 3
+const _FOOT_SLACK := 2.0
+
+@onready var _body: Sprite2D = $Body
+
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
 	_last_pos = global_position
@@ -73,6 +80,54 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 	move_and_slide()
 	_watch_stuck()
+	_sort_against_landmarks()
+
+
+func _process(_delta: float) -> void:
+	_sort_against_landmarks()
+
+
+## Front-elevation halls sit on a short foot collision, so the figure overlaps the picture.
+## Compare feet, not sprite centers: stand at or below the building foot and draw in front.
+func _sort_against_landmarks() -> void:
+	z_index = 0
+	var courtyard := get_parent().get_node_or_null("Courtyard")
+	if courtyard == null or _body == null or _body.texture == null:
+		return
+	var feet_y := global_position.y + _collision_half_height()
+	var figure := _sprite_rect(_body)
+	for node in courtyard.get_children():
+		var sprite := node as Sprite2D
+		if sprite == null or sprite.z_index < _LANDMARK_Z or sprite.texture == null:
+			continue
+		if not _sprite_rect(sprite).intersects(figure):
+			continue
+		if feet_y + _FOOT_SLACK >= _landmark_foot_y(courtyard, sprite):
+			z_index = maxi(_FRONT_Z, sprite.z_index + 1)
+			return
+
+
+func _collision_half_height() -> float:
+	var collision := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if collision and collision.shape is RectangleShape2D:
+		return (collision.shape as RectangleShape2D).size.y * 0.5
+	return 14.0
+
+
+func _sprite_rect(sprite: Sprite2D) -> Rect2:
+	var size := sprite.texture.get_size() * sprite.scale.abs()
+	var origin := sprite.global_position
+	if sprite.centered:
+		origin -= size * 0.5
+	return Rect2(origin, size)
+
+
+func _landmark_foot_y(courtyard: Node, sprite: Sprite2D) -> float:
+	var base := String(sprite.name).trim_suffix("Visual")
+	var shape_node := courtyard.get_node_or_null("Obstacles/%s" % base) as CollisionShape2D
+	if shape_node and shape_node.shape is RectangleShape2D:
+		return shape_node.global_position.y + (shape_node.shape as RectangleShape2D).size.y * 0.5
+	return _sprite_rect(sprite).end.y
 
 
 func _set_click_destination(world: Vector2) -> void:
