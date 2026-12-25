@@ -53,7 +53,7 @@ func walk_to(p: CharacterBody2D, goal: Vector2) -> bool:
 			var nxt: Vector2 = cur + d
 			if parents.has(nxt):
 				continue
-			if nxt.x < -760 or nxt.x > 620 or nxt.y < -540 or nxt.y > 450:
+			if nxt.x < -760 or nxt.x > 620 or nxt.y < -540 or nxt.y > 460:
 				continue
 			if body_blocked(p, nxt):
 				continue
