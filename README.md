@@ -25,6 +25,10 @@
 
 四关各自是一个场景，共用 `scenes/courtyard_base.tscn`；出口通过 `next_scene_file` 指向下一关。
 
+## Web / Cloudflare 部署
+
+Web 导出请用预设 **LAN Web**（单线程）。Cloudflare 免费档有单文件 25 MiB 限制，导出后需再跑打包脚本。步骤见 [docs/cloudflare-deploy.md](docs/cloudflare-deploy.md)。
+
 ## 参与贡献
 
 请先阅读 [贡献说明](CONTRIBUTING.md)。改动从 issue 开始，再从 `main` 拉分支；一个 PR 只做一件事。
