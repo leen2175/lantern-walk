@@ -58,4 +58,11 @@ func _rounded_outline(shape_name: String) -> PackedVector2Array:
 			Vector2(-14.8, -0.4), Vector2(-11.9, -7.6), Vector2(-4.7, -9.0),
 			Vector2(4.0, -7.6), Vector2(9.0, -6.1), Vector2(11.9, -0.4),
 		])
+	if "Rockery" in shape_name:
+		return PackedVector2Array([
+			Vector2(28.0, 4.0), Vector2(22.0, 16.0), Vector2(8.0, 22.0),
+			Vector2(-10.0, 20.0), Vector2(-24.0, 10.0), Vector2(-28.0, -2.0),
+			Vector2(-20.0, -16.0), Vector2(-4.0, -22.0), Vector2(14.0, -18.0),
+			Vector2(26.0, -6.0),
+		])
 	return PackedVector2Array()

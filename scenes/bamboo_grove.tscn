@@ -1026,6 +1026,8 @@ position = Vector2(-180, 348)
 
 rotation = 3.14159265
 
+next_scene_file = "res://scenes/rockery.tscn"
+
 
 
 [node name="Tree" parent="Courtyard/Obstacles"]
