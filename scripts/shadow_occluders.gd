@@ -1,39 +1,115 @@
 extends Node2D
 
-## Shadows from collision footprints. Tree and stone are rounded; walls stay rectangular.
+## Shadows from collision footprints. Tree, stone, and Taihu are rounded; walls stay rectangular.
+## Water bodies sit beside this node, so pond and stream collision is read from there too.
 ## Counter-clockwise cull throws the shadow away from the lantern.
 const _LIT_RIM := 12.0
+const _WATER_RIM := 2.0
 
 
 func _ready() -> void:
-	for child in get_children():
-		var shape_node := child as CollisionShape2D
-		if shape_node == null or shape_node.disabled:
+	_occlude_collision_children(self, false)
+	# PondBody / StreamBody are siblings of Obstacles, not children of this node.
+	if name == "Obstacles":
+		_occlude_water_siblings()
+
+
+func _occlude_water_siblings() -> void:
+	var courtyard := get_parent()
+	if courtyard == null:
+		return
+	for sibling in courtyard.get_children():
+		var body := sibling as StaticBody2D
+		if body == null or body == self:
 			continue
-		var rect := shape_node.shape as RectangleShape2D
-		if rect == null:
+		var body_name := String(body.name)
+		if body_name.begins_with("Pond") or body_name.begins_with("Stream"):
+			_occlude_collision_children(body, true)
+
+
+func _occlude_collision_children(body: Node2D, water: bool) -> void:
+	for child in body.get_children():
+		var points := PackedVector2Array()
+		var local := Transform2D.IDENTITY
+		var child_name := ""
+		var shape_node := child as CollisionShape2D
+		if shape_node != null:
+			if shape_node.disabled:
+				continue
+			var rect := shape_node.shape as RectangleShape2D
+			if rect == null:
+				continue
+			child_name = String(shape_node.name)
+			local = shape_node.transform
+			var rounded := PackedVector2Array() if water else _rounded_outline(child_name)
+			points = rounded if not rounded.is_empty() else _rect_outline(rect.size, _WATER_RIM if water else _LIT_RIM)
+		else:
+			var poly_node := child as CollisionPolygon2D
+			if poly_node == null or poly_node.disabled:
+				continue
+			child_name = String(poly_node.name)
+			local = poly_node.transform
+			points = _polygon_outline(poly_node.polygon, _WATER_RIM if water else 0.0)
+		if points.size() < 3:
 			continue
 		var polygon := OccluderPolygon2D.new()
-		# Clockwise on screen (y grows downward); cull the other winding.
-		var rounded := _rounded_outline(shape_node.name)
-		if rounded.is_empty():
-			# Walls stay rectangular, in from the edge so the lit face survives.
-			var half := rect.size * 0.5 - Vector2(_LIT_RIM, _LIT_RIM)
-			half.x = maxf(half.x, 2.0)
-			half.y = maxf(half.y, 2.0)
-			rounded = PackedVector2Array([
-				Vector2(-half.x, -half.y),
-				Vector2(half.x, -half.y),
-				Vector2(half.x, half.y),
-				Vector2(-half.x, half.y),
-			])
-		polygon.polygon = rounded
-		polygon.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
+		polygon.polygon = points if water else _clockwise(points)
+		# Props cull the back faces so a closed outline throws shadow away from the lantern.
+		# Water keeps both faces: pond polygons need that so the bank lantern is blocked.
+		polygon.cull_mode = OccluderPolygon2D.CULL_DISABLED if water else OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
 		var occluder := LightOccluder2D.new()
-		occluder.name = shape_node.name + "Occluder"
-		occluder.transform = shape_node.transform
+		occluder.name = child_name + "Occluder"
+		occluder.transform = local
 		occluder.occluder = polygon
-		add_child(occluder)
+		body.add_child(occluder)
+
+
+func _rect_outline(size: Vector2, rim: float) -> PackedVector2Array:
+	# Walls stay rectangular, in from the edge so the lit face survives.
+	# Water uses a thin rim: some pond pieces are only 18 px tall.
+	var half := size * 0.5 - Vector2(rim, rim)
+	half.x = maxf(half.x, 2.0)
+	half.y = maxf(half.y, 2.0)
+	return PackedVector2Array([
+		Vector2(-half.x, -half.y),
+		Vector2(half.x, -half.y),
+		Vector2(half.x, half.y),
+		Vector2(-half.x, half.y),
+	])
+
+
+func _polygon_outline(points: PackedVector2Array, rim: float) -> PackedVector2Array:
+	if points.size() < 3 or rim <= 0.0:
+		return points
+	var center := Vector2.ZERO
+	for point in points:
+		center += point
+	center /= float(points.size())
+	var inset := PackedVector2Array()
+	for point in points:
+		var offset := point - center
+		var length := offset.length()
+		if length <= rim + 1.0:
+			inset.append(point)
+		else:
+			inset.append(center + offset * ((length - rim) / length))
+	return inset
+
+
+## Match the clockwise-on-screen winding used by wall and prop rectangles.
+func _clockwise(points: PackedVector2Array) -> PackedVector2Array:
+	if points.size() < 3:
+		return points
+	var area := 0.0
+	for i in points.size():
+		var a := points[i]
+		var b := points[(i + 1) % points.size()]
+		area += a.x * b.y - b.x * a.y
+	if area >= 0.0:
+		return points
+	var flipped := points.duplicate()
+	flipped.reverse()
+	return flipped
 
 
 ## Canopy-and-trunk, and the stone blob. Points are sprite-local and already inset.
@@ -64,6 +140,14 @@ func _rounded_outline(shape_name: String) -> PackedVector2Array:
 			Vector2(-1.8, 9.7), Vector2(-10.4, 6.1), Vector2(-14.8, 3.2),
 			Vector2(-14.8, -0.4), Vector2(-11.9, -7.6), Vector2(-4.7, -9.0),
 			Vector2(4.0, -7.6), Vector2(9.0, -6.1), Vector2(11.9, -0.4),
+		])
+	if "Taihu" in shape_name:
+		# Collision is 28×36, taller than the squat garden stone.
+		return PackedVector2Array([
+			Vector2(11.0, 6.0), Vector2(8.0, 13.0), Vector2(2.0, 16.5),
+			Vector2(-4.0, 16.0), Vector2(-10.0, 12.0), Vector2(-12.0, 5.0),
+			Vector2(-11.0, -4.0), Vector2(-8.0, -13.0), Vector2(-2.0, -16.5),
+			Vector2(5.0, -15.5), Vector2(10.0, -10.0), Vector2(12.0, -2.0),
 		])
 	if "Rockery" in shape_name:
 		return PackedVector2Array([
