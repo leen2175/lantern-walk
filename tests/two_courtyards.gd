@@ -128,6 +128,8 @@ func _run() -> void:
 	check(str(current_scene.get_node("Courtyard/Door/Visual").texture.resource_path).ends_with("moon_gate.png"), "stage 1 exit should be a moon gate")
 	check(current_scene.has_node("Courtyard/Obstacles/AlcoveBamboo"), "stage 1 west alcove should have bamboo")
 	check(current_scene.has_node("Courtyard/Obstacles/AlcoveBambooOccluder"), "bamboo should cast a lantern shadow")
+	var taihu := current_scene.get_node_or_null("Courtyard/Obstacles/TaihuSouthEastOccluder") as LightOccluder2D
+	check(taihu != null and taihu.occluder != null and taihu.occluder.polygon.size() > 4, "Taihu stones should cast a rounded lantern shadow")
 	await place(p, Vector2(-430, 70))
 	check(p.position.distance_to(Vector2(-430, 70)) < 8, "stage 1 west alcove should be reachable")
 	var alcove_leaf := current_scene.get_node("Courtyard/AlcoveClues/AlcoveLeaf") as Sprite2D
@@ -270,6 +272,8 @@ func _run() -> void:
 	check(current_scene.has_node("Courtyard/StepStone0"), "stage 4 stream should have stepping stones")
 	check(current_scene.has_node("Courtyard/Obstacles/PocketBambooA"), "stage 4 key pocket should sit by bamboo")
 	check(current_scene.has_node("Courtyard/Obstacles/PocketBambooAOccluder"), "bamboo should cast a lantern shadow")
+	check(current_scene.has_node("Courtyard/PondBody/PondOccluder"), "the bamboo pond should cast a lantern shadow")
+	check(current_scene.has_node("Courtyard/StreamBody/StreamWestOccluder") and current_scene.has_node("Courtyard/StreamBody/StreamEastOccluder"), "the bamboo stream should cast a lantern shadow")
 	check(current_scene.has_node("Courtyard/TowerPath") and current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 4 should keep short disconnected paths")
 	choose_test_spawn()
 	var stage4_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
@@ -382,6 +386,8 @@ func _run() -> void:
 	check(current_scene.has_node("Courtyard/BloomA"), "stage 6 pond should show lotus blooms")
 	check(current_scene.has_node("Courtyard/Obstacles/WillowA"), "stage 6 should have willows")
 	check(current_scene.has_node("Courtyard/Obstacles/WillowAOccluder"), "willows should cast a lantern shadow")
+	var lotus := current_scene.get_node_or_null("Courtyard/PondBody/PondPolyOccluder") as LightOccluder2D
+	check(lotus != null and lotus.occluder != null and lotus.occluder.polygon.size() >= 8, "the lotus pond polygon should cast a lantern shadow")
 	check(current_scene.has_node("Courtyard/Obstacles/PocketWillowN"), "stage 6 key pocket should sit by garden planting")
 	check(current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/HallPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 6 should keep short disconnected paths")
 	choose_test_spawn()
