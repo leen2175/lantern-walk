@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" path="res://assets/lotus_bloom.png" id="26"]
 [ext_resource type="Texture2D" path="res://assets/bamboo.png" id="27"]
 [ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="28"]
+[ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="29"]
 
 [sub_resource type="RectangleShape2D" id="hall"]
 size = Vector2(160, 56)
@@ -207,7 +208,7 @@ z_index = -2
 texture_filter = 2
 texture_repeat = 2
 texture = ExtResource("8")
-color = Color(0.76, 0.82, 0.70, 1)
+color = Color(0.46, 0.52, 0.40, 1)
 polygon = PackedVector2Array(-600, -372, -550, -374, -530, -348, -545, -320, -585, -318, -600, -340)
 uv = PackedVector2Array(-600, -372, -550, -374, -530, -348, -545, -320, -585, -318, -600, -340)
 
@@ -271,8 +272,8 @@ texture_filter = 2
 texture_repeat = 2
 texture = ExtResource("7")
 color = Color(0.92, 0.88, 0.76, 1)
-polygon = PackedVector2Array(-430, -375, -200, -375, -200, -325, -430, -325)
-uv = PackedVector2Array(-430, -375, -200, -375, -200, -325, -430, -325)
+polygon = PackedVector2Array(-470, -375, -200, -375, -200, -325, -470, -325)
+uv = PackedVector2Array(-470, -375, -200, -375, -200, -325, -470, -325)
 
 [node name="SWPath" type="Polygon2D" parent="Courtyard"]
 z_index = -1
@@ -300,6 +301,61 @@ texture = ExtResource("7")
 color = Color(0.92, 0.88, 0.76, 1)
 polygon = PackedVector2Array(-250, 260, -80, 260, -80, 380, -250, 380)
 uv = PackedVector2Array(-250, 260, -80, 260, -80, 380, -250, 380)
+
+[node name="PebblePocket" type="Polygon2D" parent="Courtyard"]
+z_index = -2
+texture_filter = 2
+texture_repeat = 2
+texture = ExtResource("9")
+color = Color(0.88, 0.86, 0.76, 1)
+polygon = PackedVector2Array(-470, -368, -400, -368, -400, -300, -470, -300)
+uv = PackedVector2Array(-470, -368, -400, -368, -400, -300, -470, -300)
+
+[node name="PocketApproachPath" type="Polygon2D" parent="Courtyard"]
+z_index = -1
+texture_filter = 2
+texture_repeat = 2
+texture = ExtResource("7")
+color = Color(0.92, 0.88, 0.76, 1)
+polygon = PackedVector2Array(-470, -356, -400, -356, -400, -316, -470, -316)
+uv = PackedVector2Array(-470, -356, -400, -356, -400, -316, -470, -316)
+
+[node name="NorthOpenFlower" type="Sprite2D" parent="Courtyard"]
+position = Vector2(300, -400)
+texture_filter = 1
+texture = ExtResource("20")
+
+[node name="NorthOpenPlum" type="Sprite2D" parent="Courtyard"]
+position = Vector2(240, -440)
+texture_filter = 1
+texture = ExtResource("22")
+
+[node name="PathClues" type="Node2D" parent="Courtyard"]
+
+[node name="EntryLeaf" type="Sprite2D" parent="Courtyard/PathClues"]
+position = Vector2(348, 32)
+texture_filter = 1
+texture = ExtResource("29")
+
+[node name="NorthLeaf" type="Sprite2D" parent="Courtyard/PathClues"]
+position = Vector2(220, -338)
+texture_filter = 1
+texture = ExtResource("29")
+
+[node name="NWLeaf" type="Sprite2D" parent="Courtyard/PathClues"]
+position = Vector2(-300, -338)
+texture_filter = 1
+texture = ExtResource("29")
+
+[node name="PocketLeaf" type="Sprite2D" parent="Courtyard/PathClues"]
+position = Vector2(-430, -324)
+texture_filter = 1
+texture = ExtResource("29")
+
+[node name="ExitLeaf" type="Sprite2D" parent="Courtyard/PathClues"]
+position = Vector2(-136, 320)
+texture_filter = 1
+texture = ExtResource("29")
 
 [node name="PondVisual" type="Polygon2D" parent="Courtyard"]
 z_index = -1
@@ -899,6 +955,7 @@ position = Vector2(-220, 80)
 shape = SubResource("willow")
 
 [node name="WillowBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+flip_h = true
 position = Vector2(-220, 80)
 texture_filter = 1
 texture = ExtResource("15")
@@ -917,6 +974,7 @@ position = Vector2(240, 60)
 shape = SubResource("willow")
 
 [node name="WillowDVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
+flip_h = true
 position = Vector2(240, 60)
 texture_filter = 1
 texture = ExtResource("15")
@@ -984,24 +1042,6 @@ position = Vector2(-40, -240)
 texture_filter = 1
 texture = ExtResource("15")
 
-[node name="WillowNE2" type="CollisionShape2D" parent="Courtyard/Obstacles"]
-position = Vector2(420, -340)
-shape = SubResource("willow")
-
-[node name="WillowNE2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
-position = Vector2(420, -340)
-texture_filter = 1
-texture = ExtResource("15")
-
-[node name="WillowNorth2" type="CollisionShape2D" parent="Courtyard/Obstacles"]
-position = Vector2(140, -300)
-shape = SubResource("willow")
-
-[node name="WillowNorth2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
-position = Vector2(140, -300)
-texture_filter = 1
-texture = ExtResource("15")
-
 [node name="Tree0" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(-480, 200)
 shape = SubResource("tree")
@@ -1056,15 +1096,6 @@ position = Vector2(160, -420)
 texture_filter = 1
 texture = ExtResource("16")
 
-[node name="Tree6" type="CollisionShape2D" parent="Courtyard/Obstacles"]
-position = Vector2(300, -400)
-shape = SubResource("tree")
-
-[node name="Tree6Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
-position = Vector2(300, -400)
-texture_filter = 1
-texture = ExtResource("16")
-
 [node name="Tree7" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(-80, -420)
 shape = SubResource("tree")
@@ -1083,30 +1114,12 @@ position = Vector2(420, -200)
 texture_filter = 1
 texture = ExtResource("16")
 
-[node name="Tree9" type="CollisionShape2D" parent="Courtyard/Obstacles"]
-position = Vector2(240, -440)
-shape = SubResource("tree")
-
-[node name="Tree9Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
-position = Vector2(240, -440)
-texture_filter = 1
-texture = ExtResource("16")
-
 [node name="Tree10" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(60, -440)
 shape = SubResource("tree")
 
 [node name="Tree10Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 position = Vector2(60, -440)
-texture_filter = 1
-texture = ExtResource("16")
-
-[node name="Tree11" type="CollisionShape2D" parent="Courtyard/Obstacles"]
-position = Vector2(440, -360)
-shape = SubResource("tree")
-
-[node name="Tree11Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
-position = Vector2(440, -360)
 texture_filter = 1
 texture = ExtResource("16")
 
@@ -1657,4 +1670,3 @@ position = Vector2(500, 20)
 level_number = 6
 level_name = "荷塘"
 theme_line = "绕过荷塘，寻找钥匙"
-

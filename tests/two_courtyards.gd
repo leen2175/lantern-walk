@@ -275,6 +275,9 @@ func _run() -> void:
 	check(current_scene.has_node("Courtyard/PondBody/PondOccluder"), "the bamboo pond should cast a lantern shadow")
 	check(current_scene.has_node("Courtyard/StreamBody/StreamWestOccluder") and current_scene.has_node("Courtyard/StreamBody/StreamEastOccluder"), "the bamboo stream should cast a lantern shadow")
 	check(current_scene.has_node("Courtyard/TowerPath") and current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 4 should keep short disconnected paths")
+	var grove_entry := current_scene.get_node("Courtyard/PathClues/EntryLeaf") as Sprite2D
+	var grove_pocket := current_scene.get_node("Courtyard/PathClues/PocketLeaf") as Sprite2D
+	check(grove_entry.texture != null and grove_entry.texture == grove_pocket.texture, "stage 4 path leaves must match")
 	choose_test_spawn()
 	var stage4_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
 	check(stage4_key != null and stage4_key.position.x < -480, "stage 4 key should hide in the west bamboo pocket")
@@ -330,6 +333,9 @@ func _run() -> void:
 	check(current_scene.has_node("Courtyard/Obstacles/RockeryAOccluder"), "rockery should cast a lantern shadow")
 	check(current_scene.has_node("Courtyard/Obstacles/RockeryPocketN1"), "stage 5 key pocket should sit by rockery stones")
 	check(current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/TowerPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 5 should keep short disconnected paths")
+	var rock_entry := current_scene.get_node("Courtyard/PathClues/EntryLeaf") as Sprite2D
+	var rock_pocket := current_scene.get_node("Courtyard/PathClues/PocketLeaf") as Sprite2D
+	check(rock_entry.texture != null and rock_entry.texture == rock_pocket.texture, "stage 5 path leaves must match")
 	choose_test_spawn()
 	var stage5_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
 	check(stage5_key != null and stage5_key.position.x > 400 and stage5_key.position.y > 200, "stage 5 key should hide in the southeast rockery pocket")
@@ -390,6 +396,9 @@ func _run() -> void:
 	check(lotus != null and lotus.occluder != null and lotus.occluder.polygon.size() >= 8, "the lotus pond polygon should cast a lantern shadow")
 	check(current_scene.has_node("Courtyard/Obstacles/PocketWillowN"), "stage 6 key pocket should sit by garden planting")
 	check(current_scene.has_node("Courtyard/EastEntryPath") and current_scene.has_node("Courtyard/HallPath") and current_scene.has_node("Courtyard/ExitPath"), "stage 6 should keep short disconnected paths")
+	var lotus_entry := current_scene.get_node("Courtyard/PathClues/EntryLeaf") as Sprite2D
+	var lotus_pocket := current_scene.get_node("Courtyard/PathClues/PocketLeaf") as Sprite2D
+	check(lotus_entry.texture != null and lotus_entry.texture == lotus_pocket.texture, "stage 6 path leaves must match")
 	choose_test_spawn()
 	var stage6_key := current_scene.get_node_or_null("Courtyard/Key") as Area2D
 	check(stage6_key != null and stage6_key.position.x < -480 and stage6_key.position.y < -280, "stage 6 key should hide in the northwest pocket")
