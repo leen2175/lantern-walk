@@ -61,6 +61,17 @@ content_margin_top = 18.0
 content_margin_right = 28.0
 content_margin_bottom = 18.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keybadge"]
+bg_color = Color(0.08, 0.07, 0.06, 0.85)
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
 [node name="Main" type="Node2D"]
 
 [node name="Night" type="CanvasModulate" parent="."]
@@ -300,4 +311,23 @@ horizontal_alignment = 1
 [node name="TouchMove" type="Node2D" parent="UI"]
 script = ExtResource("20_touch")
 
+[node name="KeyHud" type="PanelContainer" parent="UI"]
+visible = false
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 92.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keybadge")
+
+[node name="Key" type="TextureRect" parent="UI/KeyHud"]
+custom_minimum_size = Vector2(52, 32)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("17_keytex")
+expand_mode = 1
+stretch_mode = 5
+
 [connection signal="key_picked_up" from="Player" to="UI/KeyPickupNotice" method="appear"]
+[connection signal="key_picked_up" from="Player" to="UI/KeyHud" method="show"]
