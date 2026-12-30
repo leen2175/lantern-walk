@@ -1,8 +1,8 @@
 # Deploy to Cloudflare (free tier)
 
-Godot’s Web export produces an `index.wasm` that is larger than Cloudflare
-Pages / Workers Static Assets’ **25 MiB per-file** limit. Our upload path also
-rejects a single upload over about **4 MB**. Cloudflare does not let you set
+Cloudflare Pages / Workers Static Assets reject files over **25 MiB**, which the
+official Godot `index.wasm` exceeds. Our upload path also rejects a single upload
+over about **4 MB**, which even the slim template’s `index.wasm` exceeds. Cloudflare does not let you set
 `Content-Encoding: gzip` on precompressed static files and have the browser
 decode them automatically.
 
@@ -13,7 +13,9 @@ Cloudflare Pages `_headers` file. Upload only the packaged directory
 
 ## Requirements
 
-- **Godot 4.8 stable** with Web export templates installed
+- **Godot 4.8 stable**
+- The slim Web export template, fetched with `git lfs pull`
+  (see [web-template.md](web-template.md))
 - Python 3.9+ (stdlib only; no pip packages)
 - Export preset **`LAN Web`** (`variant/thread_support=false` in `export_presets.cfg`)
 
@@ -35,13 +37,13 @@ Output goes to `build/web/` (gitignored). Typical sizes for this project
 
 | File | Bytes | MiB |
 |------|------:|----:|
-| `index.wasm` | 32012415 | 30.529 |
-| `index.js` | 282807 | 0.270 |
+| `index.wasm` | 14005438 | 13.357 |
+| `index.js` | 239422 | 0.228 |
 | `index.pck` | ~294 KiB | — |
 | `index.html` | ~10 KiB | — |
 | other icons / worklets | small | — |
 
-`index.wasm` alone exceeds the 25 MiB Cloudflare limit.
+`index.wasm` alone exceeds the ~4 MB upload limit.
 
 ## 2. Package for Cloudflare
 
