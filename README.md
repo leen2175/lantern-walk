@@ -31,6 +31,8 @@
 
 Web 导出请用预设 **LAN Web**（单线程）。导出后需再跑打包脚本：压缩并切开引擎 wasm、给静态文件加上内容哈希，并生成加载页所用的清单。步骤见 [docs/cloudflare-deploy.md](docs/cloudflare-deploy.md)。
 
+正式导出使用仓库自带的精简引擎模板（用 Git LFS 存放，先运行 `git lfs pull`）。模板去掉了 3D 和本游戏没用到的节点；新增节点或资源类型后，请按 [docs/web-template.md](docs/web-template.md) 检查是否需要重新构建。
+
 ## 参与贡献
 
 请先阅读 [贡献说明](CONTRIBUTING.md)。改动从 issue 开始，再从 `main` 拉分支；一个 PR 只做一件事。
