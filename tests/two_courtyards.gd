@@ -130,6 +130,14 @@ func _run() -> void:
 	check(current_scene.has_node("Courtyard/Obstacles/AlcoveBambooOccluder"), "bamboo should cast a lantern shadow")
 	var taihu := current_scene.get_node_or_null("Courtyard/Obstacles/TaihuSouthEastOccluder") as LightOccluder2D
 	check(taihu != null and taihu.occluder != null and taihu.occluder.polygon.size() > 4, "Taihu stones should cast a rounded lantern shadow")
+	var body: Sprite2D = p.get_node("Body")
+	await walk("move_right", 20)
+	check(not body.flip_h, "walking right should face right")
+	await walk("move_left", 40)
+	check(body.flip_h, "walking left should face left")
+	await walk("move_up", 12)
+	check(body.flip_h, "vertical movement should keep the last facing")
+	check(p.get_node("Lantern").position.x < 0.0, "a flipped player should carry the lantern in the mirrored hand")
 	await place(p, Vector2(-430, 70))
 	check(p.position.distance_to(Vector2(-430, 70)) < 8, "stage 1 west alcove should be reachable")
 	var alcove_leaf := current_scene.get_node("Courtyard/AlcoveClues/AlcoveLeaf") as Sprite2D

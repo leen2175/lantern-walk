@@ -78,6 +78,11 @@ func _physics_process(_delta: float) -> void:
 		velocity = _follow_path()
 	else:
 		velocity = Vector2.ZERO
+	# Face the travel direction; a standstill or vertical-only move keeps the last facing.
+	if velocity.x < 0.0:
+		_body.flip_h = true
+	elif velocity.x > 0.0:
+		_body.flip_h = false
 	move_and_slide()
 	_watch_stuck()
 	_sort_against_landmarks()

@@ -71,6 +71,10 @@ func _run() -> void:
 
 	await walk_click(p, Vector2(50, 190), 180)
 	check(p.position.distance_to(Vector2(50, 190)) <= 12.0, "click should walk to an open point")
+	check(not p.get_node("Body").flip_h, "clicking to the right should face right")
+	await walk_click(p, Vector2(-40, 190), 180)
+	check(p.position.distance_to(Vector2(-40, 190)) <= 12.0, "click to the left should reach an open point")
+	check(p.get_node("Body").flip_h, "clicking to the left should face left")
 
 	p.position = Vector2(0, 190)
 	p.velocity = Vector2.ZERO
