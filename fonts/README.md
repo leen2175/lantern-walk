@@ -6,7 +6,9 @@
 - 结束卡上的「重新开始」
 - 门口提示「还要先找到钥匙。」
 - 拾取提示「已拾取钥匙」。
+- 查看提示「按 E 或点击查看」与收起提示「按 E 或点击收起」。
 - 六关入场卡的编号、名称和主题（见对应场景的 `LevelIntro` 配置）。
+- 各关景点的查看卡片（见对应场景 `ExamineSpots` 下的 `spot_title` / `spot_text`）。
 
 这份子集由 `fonts/regenerate_subset.py` 生成：脚本从 `scenes/` 和 `scripts/` 收集界面文字，再从完整的 Noto Sans SC 2.004 里抽出需要的字形。改了界面文字后重新生成即可，新增的句子不会再缺字形。
 
@@ -32,7 +34,7 @@ python3 fonts/regenerate_subset.py --verify
 
 ## 收集规则
 
-- `scenes/*.tscn`：`text`、`level_name`、`theme_line` 属性的值，以及 `level_number` 的数字（入场卡标题「第 %d 关 · %s」要用）。以后新增会显示成文字的属性时，把它们加进脚本里的 `SCENE_TEXT_PROPERTIES` / `SCENE_NUMBER_PROPERTIES`。
+- `scenes/*.tscn`：`text`、`level_name`、`theme_line`、`spot_title`、`spot_text` 属性的值，以及 `level_number` 的数字（入场卡标题「第 %d 关 · %s」要用）。以后新增会显示成文字的属性时，把它们加进脚本里的 `SCENE_TEXT_PROPERTIES` / `SCENE_NUMBER_PROPERTIES`。
 - `scripts/*.gd`：含 CJK 字符的字符串字面量（如 `far_door.gd` 的结束语、`level_intro.gd` 的标题格式串）。printf 占位符（`%d`、`%s`）不算字符；纯 ASCII 的字面量（节点路径、输入动作名等）不收。
 - 窗口标题（`project.godot` 的 `config/name`）由操作系统渲染，不用这份字体，不收。
 

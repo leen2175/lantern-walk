@@ -2,16 +2,16 @@
 """Package a Godot Web export for Cloudflare Pages / Workers Static Assets.
 
 Cloudflare free tier rejects any single file >= 25 MiB and does not honor a
-custom Content-Encoding override on precompressed static assets. This script:
+custom Content-Encoding override on precompressed static assets. Our upload
+path also rejects single uploads over about 4 MB. This script:
 
   1. Copies the Godot Web export into an output directory.
-  2. Gzip-compresses large .wasm / .pck files (default threshold: 20 MiB).
-  3. Splits any still-oversized .gz into numbered .partN chunks.
-  4. Injects a small fetch interceptor into index.html that transparently
-     fetches .gz (+ reassembles chunks), decompresses with
-     DecompressionStream('gzip'), and returns a Response with the correct
-     Content-Type so Godot's loader (including instantiateStreaming) works
-     unmodified.
+  2. Gzip-compresses the engine .wasm and splits the .gz into ~1.6 MB parts.
+  3. Renames every runtime asset with a content hash so browsers can cache
+     them forever. The wasm hash depends only on the engine binary, so a
+     content-only release keeps the same wasm URLs.
+  4. Rewrites index.html to the hashed names, injects the pack manifest, and
+     writes a Cloudflare Pages _headers file.
 
 No third-party dependencies. Requires Python 3.9+.
 """
@@ -20,21 +20,32 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import shutil
 import sys
 from pathlib import Path
 
-# Stay under Cloudflare's hard 25 MiB limit with headroom.
-SAFE_MAX_BYTES = 20 * 1024 * 1024
+# Stay under the ~4 MB upload cap with headroom.
+PART_MAX_BYTES = 1_600_000
 CF_HARD_LIMIT_BYTES = 25 * 1024 * 1024
+HASH_LEN = 12
+ASSET_DIR = "a"
+
+PACK_MARKER = "<!-- lantern-walk pack manifest -->"
 
 CONTENT_TYPES = {
     ".wasm": "application/wasm",
     ".pck": "application/octet-stream",
 }
 
-SHIM_MARKER = "<!-- lantern-walk cloudflare gzip shim -->"
+# Godot still requests these logical names; the page maps them to hashed URLs.
+MAPPED_LOGICAL_NAMES = ("index.pck",)
+# AudioWorklet.addModule() does not use window.fetch, so these keep stable names.
+WORKLET_NAMES = (
+    "index.audio.worklet.js",
+    "index.audio.position.worklet.js",
+)
 
 
 def human_mib(n: int) -> str:
@@ -45,203 +56,193 @@ def gzip_bytes(data: bytes) -> bytes:
     return gzip.compress(data, compresslevel=9, mtime=0)
 
 
+def content_hash(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:HASH_LEN]
+
+
 def split_chunks(data: bytes, max_bytes: int) -> list[bytes]:
     if len(data) <= max_bytes:
         return [data]
     return [data[i : i + max_bytes] for i in range(0, len(data), max_bytes)]
 
 
-def build_shim(manifest: dict) -> str:
-    """Inline fetch interceptor. Must run before Godot's index.js."""
-    manifest_json = json.dumps(manifest, separators=(",", ":"), sort_keys=True)
-    return f"""{SHIM_MARKER}
-<script>
-(function () {{
-  const CF_PACK = {manifest_json};
-  const origFetch = window.fetch.bind(window);
-
-  function assetKey(input) {{
-    try {{
-      const href = typeof input === "string" ? input
-        : (input && typeof input.url === "string" ? input.url : String(input));
-      const u = new URL(href, window.location.href);
-      const name = u.pathname.split("/").pop() || "";
-      return Object.prototype.hasOwnProperty.call(CF_PACK, name) ? name : null;
-    }} catch (_) {{
-      return null;
-    }}
-  }}
-
-  function partUrl(baseUrl, partIndex) {{
-    const u = new URL(baseUrl, window.location.href);
-    u.pathname = u.pathname + ".gz.part" + partIndex;
-    return u.href;
-  }}
-
-  function gzUrl(baseUrl) {{
-    const u = new URL(baseUrl, window.location.href);
-    u.pathname = u.pathname + ".gz";
-    return u.href;
-  }}
-
-  async function fetchPacked(baseUrl, meta) {{
-    let compressedBody;
-    if (meta.parts && meta.parts > 1) {{
-      const parts = [];
-      for (let i = 0; i < meta.parts; i++) {{
-        const res = await origFetch(partUrl(baseUrl, i));
-        if (!res.ok) {{
-          throw new Error("Failed loading packed part " + i + " for " + baseUrl);
-        }}
-        parts.push(new Uint8Array(await res.arrayBuffer()));
-      }}
-      let total = 0;
-      for (const p of parts) total += p.byteLength;
-      const merged = new Uint8Array(total);
-      let offset = 0;
-      for (const p of parts) {{
-        merged.set(p, offset);
-        offset += p.byteLength;
-      }}
-      compressedBody = merged;
-    }} else {{
-      const res = await origFetch(gzUrl(baseUrl));
-      if (!res.ok) {{
-        throw new Error("Failed loading gzip asset for " + baseUrl);
-      }}
-      compressedBody = res.body;
-    }}
-
-    const stream = compressedBody instanceof Uint8Array
-      ? new Blob([compressedBody]).stream()
-      : compressedBody;
-    const decompressed = stream.pipeThrough(new DecompressionStream("gzip"));
-    return new Response(decompressed, {{
-      status: 200,
-      statusText: "OK",
-      headers: {{
-        "Content-Type": meta.contentType || "application/octet-stream",
-      }},
-    }});
-  }}
-
-  window.fetch = function (input, init) {{
-    const key = assetKey(input);
-    if (!key) {{
-      return origFetch(input, init);
-    }}
-    const href = typeof input === "string" ? input
-      : (input && typeof input.url === "string" ? input.url : String(input));
-    return fetchPacked(href, CF_PACK[key]);
-  }};
-}})();
-</script>
-"""
+def hashed_name(filename: str, digest: str) -> str:
+    path = Path(filename)
+    if path.suffix:
+        return f"{path.stem}.{digest}{path.suffix}"
+    return f"{filename}.{digest}"
 
 
-def inject_shim(html: str, shim: str) -> str:
-    if SHIM_MARKER in html:
-        # Replace previous injection (idempotent re-runs).
-        start = html.index(SHIM_MARKER)
-        end_tag = "</script>"
-        end = html.index(end_tag, start) + len(end_tag)
-        # Consume following newline if present.
+def inject_pack_manifest(html: str, manifest: dict) -> str:
+    payload = json.dumps(manifest, separators=(",", ":"), sort_keys=True)
+    block = (
+        f"{PACK_MARKER}\n"
+        f"<script>window.LANTERN_PACK = {payload};</script>\n"
+    )
+    if PACK_MARKER in html:
+        start = html.index(PACK_MARKER)
+        end = html.index("</script>", start) + len("</script>")
         if end < len(html) and html[end] == "\n":
             end += 1
         html = html[:start] + html[end:]
 
-    needle = '<script src="index.js"></script>'
+    needle = "<head>"
     if needle not in html:
-        raise SystemExit(
-            "index.html does not contain the expected <script src=\"index.js\"> tag"
-        )
-    return html.replace(needle, shim + needle, 1)
+        raise SystemExit("index.html does not contain a <head> tag")
+    return html.replace(needle, needle + "\n\t\t" + block, 1)
 
 
-def package(src: Path, dst: Path, threshold: int) -> dict:
+def rewrite_html_refs(html: str, replacements: dict[str, str]) -> str:
+    # Longer names first so index.audio.worklet.js is not partially matched.
+    for old in sorted(replacements, key=len, reverse=True):
+        new = replacements[old]
+        html = html.replace(f'"{old}"', f'"{new}"')
+        html = html.replace(f"'{old}'", f"'{new}'")
+        html = html.replace(f'href="{old}"', f'href="{new}"')
+    return html
+
+
+def write_headers(dst: Path, hashed_urls: list[str]) -> None:
+    lines = [
+        "# Generated by scripts/package_cloudflare_web.py",
+        "# Hashed files never change under the same URL, so they can be cached forever.",
+        "# index.html keeps the entry point and must be revalidated on every visit.",
+        "",
+        "/",
+        "  Cache-Control: public, max-age=0, must-revalidate",
+        "",
+        "/index.html",
+        "  Cache-Control: public, max-age=0, must-revalidate",
+        "",
+        f"/{ASSET_DIR}/*",
+        "  Cache-Control: public, max-age=31536000, immutable",
+        "",
+        "/index.audio.worklet.js",
+        "  Cache-Control: public, max-age=0, must-revalidate",
+        "",
+        "/index.audio.position.worklet.js",
+        "  Cache-Control: public, max-age=0, must-revalidate",
+        "",
+        f"/{ASSET_DIR}/index.audio.worklet.js",
+        "  ! Cache-Control",
+        "  Cache-Control: public, max-age=0, must-revalidate",
+        "",
+        f"/{ASSET_DIR}/index.audio.position.worklet.js",
+        "  ! Cache-Control",
+        "  Cache-Control: public, max-age=0, must-revalidate",
+        "",
+    ]
+    dst.joinpath("_headers").write_text("\n".join(lines), encoding="utf-8")
+    unused = hashed_urls  # listed in the pack manifest; headers use a directory rule
+    del unused
+
+
+def package(src: Path, dst: Path, part_max_bytes: int) -> dict:
     if not src.is_dir():
         raise SystemExit(f"Source directory not found: {src}")
     index_html = src / "index.html"
     if not index_html.is_file():
         raise SystemExit(f"Missing Godot export index.html in {src}")
 
+    wasm_path = src / "index.wasm"
+    if not wasm_path.is_file():
+        raise SystemExit(f"Missing index.wasm in {src}")
+
     if dst.exists():
         shutil.rmtree(dst)
     dst.mkdir(parents=True)
+    asset_root = dst / ASSET_DIR
+    asset_root.mkdir()
 
-    # Copy everything first; replace large assets afterward.
-    for path in sorted(src.rglob("*")):
-        rel = path.relative_to(src)
-        target = dst / rel
-        if path.is_dir():
-            target.mkdir(parents=True, exist_ok=True)
-        elif path.is_file():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
-
-    manifest: dict[str, dict] = {}
+    html = index_html.read_text(encoding="utf-8")
+    replacements: dict[str, str] = {}
+    files_map: dict[str, str] = {}
     report_rows: list[tuple[str, int, str]] = []
+    hashed_urls: list[str] = []
+    total_bytes = 0
 
-    for path in sorted(dst.rglob("*")):
-        if not path.is_file():
+    # Engine wasm: hash the uncompressed binary so content-only releases keep
+    # the same wasm URLs. Gzip + split for the upload size cap.
+    wasm_raw = wasm_path.read_bytes()
+    wasm_digest = content_hash(wasm_raw)
+    wasm_gz = gzip_bytes(wasm_raw)
+    wasm_chunks = split_chunks(wasm_gz, part_max_bytes)
+    wasm_parts: list[str] = []
+    wasm_part_bytes: list[int] = []
+    for i, chunk in enumerate(wasm_chunks):
+        part_name = f"index.wasm.{wasm_digest}.gz.part{i}"
+        (asset_root / part_name).write_bytes(chunk)
+        url = f"{ASSET_DIR}/{part_name}"
+        wasm_parts.append(url)
+        wasm_part_bytes.append(len(chunk))
+        hashed_urls.append(url)
+        total_bytes += len(chunk)
+        report_rows.append((url, len(chunk), f"gzip-part{i}"))
+    report_rows.append(("index.wasm", len(wasm_raw), "REMOVED (served via gzip parts)"))
+
+    for path in sorted(src.iterdir()):
+        if not path.is_file() or path.name in {"index.html", "index.wasm", "index.png"}:
             continue
-        rel = path.relative_to(dst)
-        suffix = path.suffix.lower()
-        size = path.stat().st_size
+        if path.name.endswith(".import"):
+            continue
+        data = path.read_bytes()
+        if path.name in WORKLET_NAMES:
+            # Keep the logical worklet URLs Godot requests from the page root and /a/.
+            (dst / path.name).write_bytes(data)
+            (asset_root / path.name).write_bytes(data)
+            report_rows.append((path.name, len(data), "worklet"))
+            report_rows.append((f"{ASSET_DIR}/{path.name}", len(data), "worklet"))
+            total_bytes += len(data)
+            continue
+        digest = content_hash(data)
+        out_name = hashed_name(path.name, digest)
+        (asset_root / out_name).write_bytes(data)
+        url = f"{ASSET_DIR}/{out_name}"
+        replacements[path.name] = url
+        hashed_urls.append(url)
+        report_rows.append((url, len(data), "hashed"))
+        if path.name in MAPPED_LOGICAL_NAMES:
+            files_map[path.name] = url
+            total_bytes += len(data)
+        elif path.name == "index.js":
+            total_bytes += len(data)
+            # Count engine JS in the meter; the script tag performs the download.
+        # Icons are fetched by the browser chrome; omit from the in-game meter.
 
-        if suffix in CONTENT_TYPES and size > threshold:
-            raw = path.read_bytes()
-            compressed = gzip_bytes(raw)
-            content_type = CONTENT_TYPES[suffix]
-            path.unlink()
-
-            chunks = split_chunks(compressed, threshold)
-            if len(chunks) == 1:
-                gz_path = dst / f"{rel}.gz"
-                gz_path.write_bytes(chunks[0])
-                manifest[rel.name] = {
-                    "gzip": True,
-                    "parts": 1,
-                    "contentType": content_type,
-                    "originalBytes": size,
-                }
-                report_rows.append((f"{rel}.gz", len(chunks[0]), "gzip"))
-            else:
-                for i, chunk in enumerate(chunks):
-                    part_name = f"{rel}.gz.part{i}"
-                    (dst / part_name).write_bytes(chunk)
-                    report_rows.append((part_name, len(chunk), f"gzip-part{i}"))
-                manifest[rel.name] = {
-                    "gzip": True,
-                    "parts": len(chunks),
-                    "contentType": content_type,
-                    "originalBytes": size,
-                }
-            report_rows.append((str(rel), size, "REMOVED (served via gzip shim)"))
-        else:
-            report_rows.append((str(rel), size, "copy"))
-
+    html = rewrite_html_refs(html, replacements)
+    engine_js_bytes = (src / "index.js").stat().st_size if (src / "index.js").is_file() else 0
+    manifest = {
+        "engineJsBytes": engine_js_bytes,
+        "files": files_map,
+        "totalBytes": total_bytes,
+        "wasm": {
+            "contentType": CONTENT_TYPES[".wasm"],
+            "logicalName": "index.wasm",
+            "originalBytes": len(wasm_raw),
+            "partBytes": wasm_part_bytes,
+            "parts": wasm_parts,
+            "sha256_12": wasm_digest,
+        },
+    }
+    html = inject_pack_manifest(html, manifest)
     html_path = dst / "index.html"
-    html = html_path.read_text(encoding="utf-8")
-    html_path.write_text(inject_shim(html, build_shim(manifest)), encoding="utf-8")
+    html_path.write_text(html, encoding="utf-8")
+    report_rows.append(("index.html", html_path.stat().st_size, "manifest-injected"))
 
-    # Refresh index.html size after injection.
-    report_rows = [
-        (name, size, note)
-        for (name, size, note) in report_rows
-        if name != "index.html"
-    ]
-    report_rows.append(("index.html", html_path.stat().st_size, "shim-injected"))
+    write_headers(dst, hashed_urls)
+    report_rows.append(("_headers", (dst / "_headers").stat().st_size, "cache-rules"))
 
     return {
         "manifest": manifest,
         "rows": sorted(report_rows, key=lambda r: r[0]),
         "dst": dst,
+        "part_max_bytes": part_max_bytes,
     }
 
 
-def print_summary(result: dict, threshold: int) -> int:
+def print_summary(result: dict) -> int:
     rows = result["rows"]
+    part_max = result["part_max_bytes"]
     print()
     print("Cloudflare packaging summary")
     print("=" * 72)
@@ -255,19 +256,19 @@ def print_summary(result: dict, threshold: int) -> int:
         if present and size >= CF_HARD_LIMIT_BYTES:
             flag = "  !! OVER 25 MiB"
             over.append(name)
-        elif present and size > threshold:
-            flag = "  !! over safe threshold"
+        elif present and size > part_max and name != "index.html" and name != "_headers":
+            flag = "  !! over upload part size"
             over.append(name)
-        print(f"{size:12d} bytes  {human_mib(size):>10}  {name:40}  {note}{flag}")
+        print(f"{size:12d} bytes  {human_mib(size):>10}  {name:48}  {note}{flag}")
 
     print("-" * 72)
     print(f"Output directory : {result['dst']}")
     print(f"Packed assets    : {json.dumps(result['manifest'], indent=2, sort_keys=True)}")
     print(f"Max output file  : {max_size} bytes ({human_mib(max_size)})")
-    print(f"Safe threshold   : {threshold} bytes ({human_mib(threshold)})")
+    print(f"Part size cap    : {part_max} bytes ({human_mib(part_max)})")
     print(f"CF hard limit    : {CF_HARD_LIMIT_BYTES} bytes ({human_mib(CF_HARD_LIMIT_BYTES)})")
     ok = max_size < CF_HARD_LIMIT_BYTES and not over
-    print(f"PASS (< 25 MiB)  : {ok}")
+    print(f"PASS             : {ok}")
     print()
     return 0 if ok else 1
 
@@ -287,14 +288,21 @@ def main(argv: list[str] | None = None) -> int:
         help="Cloudflare-ready output directory (default: build/web-cf)",
     )
     parser.add_argument(
+        "--part-size",
+        type=int,
+        default=PART_MAX_BYTES,
+        help=f"Maximum gzip part size in bytes (default: {PART_MAX_BYTES})",
+    )
+    parser.add_argument(
         "--threshold",
         type=int,
-        default=SAFE_MAX_BYTES,
-        help=f"Gzip files larger than this many bytes (default: {SAFE_MAX_BYTES})",
+        default=None,
+        help="Deprecated alias for --part-size",
     )
     args = parser.parse_args(argv)
-    result = package(args.src.resolve(), args.dst.resolve(), args.threshold)
-    return print_summary(result, args.threshold)
+    part_size = args.part_size if args.threshold is None else args.threshold
+    result = package(args.src.resolve(), args.dst.resolve(), part_size)
+    return print_summary(result)
 
 
 if __name__ == "__main__":

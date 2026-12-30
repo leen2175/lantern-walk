@@ -27,10 +27,14 @@
 [ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="25"]
 [ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="26"]
 [ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="27"]
-[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="28_wtile"]
-[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="29_ntile"]
-[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="30_stile"]
-[ext_resource type="Texture2D" path="res://assets/wall_east_tile.png" id="31_etile"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="28_examine"]
+[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="29_wtile"]
+[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="30_ntile"]
+[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="31_stile"]
+[ext_resource type="Texture2D" path="res://assets/wall_east_tile.png" id="32_etile"]
+
+[sub_resource type="RectangleShape2D" id="examine_tower"]
+size = Vector2(170, 80)
 
 [sub_resource type="RectangleShape2D" id="bamboo"]
 size = Vector2(36, 48)
@@ -470,7 +474,7 @@ region_rect = Rect2(0, 0, 32, 292)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="TowerNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -488,7 +492,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="TowerSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -505,7 +509,7 @@ region_rect = Rect2(0, 0, 184, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="WestNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -522,7 +526,7 @@ region_rect = Rect2(0, 0, 32, 336)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="PocketNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -539,7 +543,7 @@ region_rect = Rect2(0, 0, 152, 32)
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="PocketWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -556,7 +560,7 @@ region_rect = Rect2(0, 0, 32, 152)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="PocketSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -573,7 +577,7 @@ region_rect = Rect2(0, 0, 152, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="WestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -590,7 +594,7 @@ region_rect = Rect2(0, 0, 32, 76)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="MainNorthWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -608,7 +612,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="BumpWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -625,7 +629,7 @@ region_rect = Rect2(0, 0, 32, 112)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="BumpNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -643,7 +647,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="BumpEast" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -660,7 +664,7 @@ region_rect = Rect2(0, 0, 32, 112)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="MainNorthEast" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -678,7 +682,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="EastNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -695,7 +699,7 @@ region_rect = Rect2(0, 0, 32, 312)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="EntryNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -712,7 +716,7 @@ region_rect = Rect2(0, 0, 152, 32)
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="EntryEastNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -729,7 +733,7 @@ region_rect = Rect2(0, 0, 32, 48)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="EntryEastSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -746,7 +750,7 @@ region_rect = Rect2(0, 0, 32, 48)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="EntrySouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -763,7 +767,7 @@ region_rect = Rect2(0, 0, 152, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="EastSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -780,7 +784,7 @@ region_rect = Rect2(0, 0, 32, 236)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="NotchNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -797,7 +801,7 @@ region_rect = Rect2(0, 0, 188, 32)
 
 texture_filter = 1
 
-texture = ExtResource("29_ntile")
+texture = ExtResource("30_ntile")
 
 [node name="NotchEast" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -814,7 +818,7 @@ region_rect = Rect2(0, 0, 32, 124)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="SouthEast" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -831,7 +835,7 @@ region_rect = Rect2(0, 0, 216, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="SouthMid" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -848,7 +852,7 @@ region_rect = Rect2(0, 0, 224, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="ExitEast" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -865,7 +869,7 @@ region_rect = Rect2(0, 0, 32, 112)
 
 texture_filter = 1
 
-texture = ExtResource("31_etile")
+texture = ExtResource("32_etile")
 
 [node name="ExitSouthLeft" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -882,7 +886,7 @@ region_rect = Rect2(0, 0, 68, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="ExitSouthRight" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -899,7 +903,7 @@ region_rect = Rect2(0, 0, 84, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="ExitWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -916,7 +920,7 @@ region_rect = Rect2(0, 0, 32, 112)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="SouthWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -933,7 +937,7 @@ region_rect = Rect2(0, 0, 212, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="Gate" parent="Courtyard/Walls"]
 
@@ -2221,3 +2225,15 @@ level_number = 4
 level_name = "竹林"
 
 theme_line = "穿过竹影，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="YueyangTowerSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(-560, -265)
+script = ExtResource("28_examine")
+spot_title = "岳阳楼"
+spot_text = "三层高楼倚着竹林，红墙金瓦，匾额上三个字：岳阳楼。"
+target_path = NodePath("../../YueyangTowerVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/YueyangTowerSpot"]
+shape = SubResource("examine_tower")

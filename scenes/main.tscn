@@ -27,9 +27,15 @@
 [ext_resource type="Texture2D" path="res://assets/flower_white.png" id="26_fwhite"]
 [ext_resource type="Texture2D" path="res://assets/plum_bush.png" id="27_plum"]
 [ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="28_step"]
-[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="29_wtile"]
-[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="30_ntile"]
-[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="31_stile"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="29_examine"]
+[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="30_wtile"]
+[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="31_ntile"]
+[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="32_stile"]
+
+[sub_resource type="RectangleShape2D" id="examine_hall"]
+size = Vector2(170, 80)
+[sub_resource type="RectangleShape2D" id="examine_pavilion"]
+size = Vector2(110, 80)
 
 [sub_resource type="RectangleShape2D" id="west_north"]
 size = Vector2(32, 462)
@@ -128,7 +134,7 @@ position = Vector2(-336, -201)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 462)
 texture_filter = 1
-texture = ExtResource("29_wtile")
+texture = ExtResource("30_wtile")
 
 [node name="WestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-336, 211)
@@ -139,7 +145,7 @@ position = Vector2(-336, 211)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 122)
 texture_filter = 1
-texture = ExtResource("29_wtile")
+texture = ExtResource("30_wtile")
 
 [node name="AlcoveWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-500, 90)
@@ -150,7 +156,7 @@ position = Vector2(-500, 90)
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 152)
 texture_filter = 1
-texture = ExtResource("29_wtile")
+texture = ExtResource("30_wtile")
 
 [node name="AlcoveNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-426, 30)
@@ -161,7 +167,7 @@ position = Vector2(-426, 30)
 region_enabled = true
 region_rect = Rect2(0, 0, 180, 32)
 texture_filter = 1
-texture = ExtResource("30_ntile")
+texture = ExtResource("31_ntile")
 
 [node name="AlcoveSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-426, 150)
@@ -172,7 +178,7 @@ position = Vector2(-426, 150)
 region_enabled = true
 region_rect = Rect2(0, 0, 180, 32)
 texture_filter = 1
-texture = ExtResource("31_stile")
+texture = ExtResource("32_stile")
 
 [node name="Tree" parent="Courtyard/Obstacles"]
 position = Vector2(-214, -268)
@@ -753,3 +759,25 @@ next_scene_file = "res://scenes/corridor.tscn"
 level_number = 1
 level_name = "庭院"
 theme_line = "提灯初行，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="QinianHallSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(0, 58)
+script = ExtResource("29_examine")
+spot_title = "祈年殿"
+spot_text = "三层圆檐缩在院子中央，夜里只照出檐下一角蓝金的彩画。"
+target_path = NodePath("../../QinianHallVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/QinianHallSpot"]
+shape = SubResource("examine_hall")
+
+[node name="ZuiwengSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(-450, 100)
+script = ExtResource("29_examine")
+spot_title = "醉翁亭"
+spot_text = "竹影里一座四角小亭，檐角翘起，像有人倚着竹杖打盹。"
+target_path = NodePath("../../ZuiwengPavilionVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/ZuiwengSpot"]
+shape = SubResource("examine_pavilion")

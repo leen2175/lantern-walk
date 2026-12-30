@@ -25,10 +25,14 @@
 [ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="24"]
 [ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="25"]
 [ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="26"]
-[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="27_ntile"]
-[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="28_wtile"]
-[ext_resource type="Texture2D" path="res://assets/wall_east_tile.png" id="29_etile"]
-[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="30_stile"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="27_examine"]
+[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="28_ntile"]
+[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="29_wtile"]
+[ext_resource type="Texture2D" path="res://assets/wall_east_tile.png" id="30_etile"]
+[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="31_stile"]
+
+[sub_resource type="RectangleShape2D" id="examine_tower"]
+size = Vector2(170, 80)
 
 [sub_resource type="RectangleShape2D" id="rock_a"]
 size = Vector2(70, 52)
@@ -519,7 +523,7 @@ region_rect = Rect2(0, 0, 216, 32)
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W1" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -536,7 +540,7 @@ region_rect = Rect2(0, 0, 32, 80)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W2" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -554,7 +558,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W3" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -571,7 +575,7 @@ region_rect = Rect2(0, 0, 32, 80)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W4" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -589,7 +593,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W5" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -606,7 +610,7 @@ region_rect = Rect2(0, 0, 32, 112)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W6" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -624,7 +628,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W7" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -641,7 +645,7 @@ region_rect = Rect2(0, 0, 32, 112)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W8" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -658,7 +662,7 @@ region_rect = Rect2(0, 0, 232, 32)
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W9" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -675,7 +679,7 @@ region_rect = Rect2(0, 0, 32, 248)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W10" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -692,7 +696,7 @@ region_rect = Rect2(0, 0, 80, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W11" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -709,7 +713,7 @@ region_rect = Rect2(0, 0, 32, 124)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W12" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -726,7 +730,7 @@ region_rect = Rect2(0, 0, 128, 32)
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W13" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -743,7 +747,7 @@ region_rect = Rect2(0, 0, 32, 28)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W14" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -760,7 +764,7 @@ region_rect = Rect2(0, 0, 32, 28)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W15" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -777,7 +781,7 @@ region_rect = Rect2(0, 0, 128, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W16" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -794,7 +798,7 @@ region_rect = Rect2(0, 0, 32, 156)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W17" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -811,7 +815,7 @@ region_rect = Rect2(0, 0, 80, 32)
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W18" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -828,7 +832,7 @@ region_rect = Rect2(0, 0, 32, 200)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W19" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -845,7 +849,7 @@ region_rect = Rect2(0, 0, 160, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W20" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -862,7 +866,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W21" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -879,7 +883,7 @@ region_rect = Rect2(0, 0, 192, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W22" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -896,7 +900,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 texture_filter = 1
 
-texture = ExtResource("29_etile")
+texture = ExtResource("30_etile")
 
 [node name="W23" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -914,7 +918,7 @@ texture_repeat = 2
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W24" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -931,7 +935,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W25" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -948,7 +952,7 @@ region_rect = Rect2(0, 0, 192, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W26" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -965,7 +969,7 @@ region_rect = Rect2(0, 0, 32, 64)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W27" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -982,7 +986,7 @@ region_rect = Rect2(0, 0, 200, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W28" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -999,7 +1003,7 @@ region_rect = Rect2(0, 0, 32, 52)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W29" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1016,7 +1020,7 @@ region_rect = Rect2(0, 0, 32, 36)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W30" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1033,7 +1037,7 @@ region_rect = Rect2(0, 0, 104, 32)
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W31" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1050,7 +1054,7 @@ region_rect = Rect2(0, 0, 32, 264)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W32" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1067,7 +1071,7 @@ region_rect = Rect2(0, 0, 88, 32)
 
 texture_filter = 1
 
-texture = ExtResource("30_stile")
+texture = ExtResource("31_stile")
 
 [node name="W33" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1084,7 +1088,7 @@ region_rect = Rect2(0, 0, 32, 152)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="W34" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1101,7 +1105,7 @@ region_rect = Rect2(0, 0, 88, 32)
 
 texture_filter = 1
 
-texture = ExtResource("27_ntile")
+texture = ExtResource("28_ntile")
 
 [node name="W35" type="CollisionShape2D" parent="Courtyard/Walls"]
 
@@ -1118,7 +1122,7 @@ region_rect = Rect2(0, 0, 32, 248)
 
 texture_filter = 1
 
-texture = ExtResource("28_wtile")
+texture = ExtResource("29_wtile")
 
 [node name="Gate" parent="Courtyard/Walls"]
 
@@ -2442,3 +2446,15 @@ level_number = 5
 level_name = "假山"
 
 theme_line = "绕过假山，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="JianshanTowerSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(0, 358)
+script = ExtResource("27_examine")
+spot_title = "见山楼"
+spot_text = "小楼藏在假山南麓，花窗里透出山石的影子，匾上写着见山楼。"
+target_path = NodePath("../../JianshanTowerVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/JianshanTowerSpot"]
+shape = SubResource("examine_tower")
