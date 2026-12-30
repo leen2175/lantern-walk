@@ -27,6 +27,9 @@
 [ext_resource type="Texture2D" path="res://assets/flower_white.png" id="26_fwhite"]
 [ext_resource type="Texture2D" path="res://assets/plum_bush.png" id="27_plum"]
 [ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="28_step"]
+[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="29_wtile"]
+[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="30_ntile"]
+[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="31_stile"]
 
 [sub_resource type="RectangleShape2D" id="west_north"]
 size = Vector2(32, 462)
@@ -122,9 +125,10 @@ shape = SubResource("west_north")
 
 [node name="WestNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-336, -201)
-scale = Vector2(1, 0.65625)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 462)
 texture_filter = 1
-texture = ExtResource("2_west")
+texture = ExtResource("29_wtile")
 
 [node name="WestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-336, 211)
@@ -132,9 +136,10 @@ shape = SubResource("west_south")
 
 [node name="WestSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-336, 211)
-scale = Vector2(1, 0.173295)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 122)
 texture_filter = 1
-texture = ExtResource("2_west")
+texture = ExtResource("29_wtile")
 
 [node name="AlcoveWest" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-500, 90)
@@ -142,9 +147,10 @@ shape = SubResource("alcove_west")
 
 [node name="AlcoveWestVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-500, 90)
-scale = Vector2(1, 0.215909)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 152)
 texture_filter = 1
-texture = ExtResource("2_west")
+texture = ExtResource("29_wtile")
 
 [node name="AlcoveNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-426, 30)
@@ -152,9 +158,10 @@ shape = SubResource("alcove_span")
 
 [node name="AlcoveNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-426, 30)
-scale = Vector2(0.592105, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 180, 32)
 texture_filter = 1
-texture = ExtResource("3_north")
+texture = ExtResource("30_ntile")
 
 [node name="AlcoveSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-426, 150)
@@ -162,9 +169,10 @@ shape = SubResource("alcove_span")
 
 [node name="AlcoveSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-426, 150)
-scale = Vector2(0.592105, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 180, 32)
 texture_filter = 1
-texture = ExtResource("4_south")
+texture = ExtResource("31_stile")
 
 [node name="Tree" parent="Courtyard/Obstacles"]
 position = Vector2(-214, -268)

@@ -30,6 +30,9 @@
 [ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="28_step"]
 [ext_resource type="Texture2D" path="res://assets/pond_bank.png" id="29_bank"]
 [ext_resource type="Texture2D" path="res://assets/lake_platform.png" id="30_platform"]
+[ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="31_wtile"]
+[ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="32_ntile"]
+[ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="33_stile"]
 
 [sub_resource type="RectangleShape2D" id="screen"]
 size = Vector2(450, 28)
@@ -211,9 +214,10 @@ shape = SubResource("west_north")
 
 [node name="WestNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-336, -190)
-scale = Vector2(1, 0.6875)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 484)
 texture_filter = 1
-texture = ExtResource("4_west")
+texture = ExtResource("31_wtile")
 
 [node name="WestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-336, 246)
@@ -221,9 +225,10 @@ shape = SubResource("west_south")
 
 [node name="WestSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-336, 246)
-scale = Vector2(1, 0.073864)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 52)
 texture_filter = 1
-texture = ExtResource("4_west")
+texture = ExtResource("31_wtile")
 
 [node name="YardNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-486, 36)
@@ -231,9 +236,11 @@ shape = SubResource("yard_span")
 
 [node name="YardNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-486, 36)
-scale = Vector2(0.986842, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 32)
+texture_repeat = 2
 texture_filter = 1
-texture = ExtResource("5_north")
+texture = ExtResource("32_ntile")
 
 [node name="YardSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-486, 236)
@@ -241,9 +248,11 @@ shape = SubResource("yard_span")
 
 [node name="YardSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-486, 236)
-scale = Vector2(0.986842, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 32)
+texture_repeat = 2
 texture_filter = 1
-texture = ExtResource("6_south")
+texture = ExtResource("33_stile")
 
 [node name="YardWestNorth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-620, 36)
@@ -251,9 +260,10 @@ shape = SubResource("yard_west_north")
 
 [node name="YardWestNorthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-620, 36)
-scale = Vector2(1, 0.045455)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
 texture_filter = 1
-texture = ExtResource("4_west")
+texture = ExtResource("31_wtile")
 
 [node name="YardWestSouth" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-620, 200)
@@ -261,9 +271,10 @@ shape = SubResource("yard_west_south")
 
 [node name="YardWestSouthVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(-620, 200)
-scale = Vector2(1, 0.147727)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 104)
 texture_filter = 1
-texture = ExtResource("4_west")
+texture = ExtResource("31_wtile")
 
 [node name="NorthFill" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(0, -416)
@@ -271,9 +282,10 @@ shape = SubResource("north_fill")
 
 [node name="NorthFillVisual" type="Sprite2D" parent="Courtyard/Walls"]
 position = Vector2(0, -416)
-scale = Vector2(0.315789, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 32)
 texture_filter = 1
-texture = ExtResource("5_north")
+texture = ExtResource("32_ntile")
 
 [node name="Door" parent="Courtyard"]
 position = Vector2(-620, 100)
@@ -301,8 +313,24 @@ position = Vector2(-98, -36)
 shape = SubResource("screen")
 
 [node name="StubVisual" parent="Courtyard/Obstacles"]
-position = Vector2(-98, -36)
-scale = Vector2(3.75, 1)
+position = Vector2(-278, -36)
+texture_filter = 1
+texture = ExtResource("3_wall")
+
+[node name="StubPanelB" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-158, -36)
+texture_filter = 1
+texture = ExtResource("3_wall")
+
+[node name="StubPanelC" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(-38, -36)
+texture_filter = 1
+texture = ExtResource("3_wall")
+
+[node name="StubPanelD" type="Sprite2D" parent="Courtyard/Obstacles"]
+position = Vector2(82, -36)
+texture_filter = 1
+texture = ExtResource("3_wall")
 
 [node name="ShadowPost" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(36, 66)
@@ -328,7 +356,9 @@ shape = SubResource("nook_side")
 [node name="NookScreenVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 position = Vector2(232, -175)
 rotation = 1.5707963
-scale = Vector2(1.083333, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 130, 28)
+texture_repeat = 2
 texture_filter = 1
 texture = ExtResource("3_wall")
 
@@ -338,7 +368,8 @@ shape = SubResource("nook_lip")
 
 [node name="NookLipVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 position = Vector2(281, -110)
-scale = Vector2(0.9, 1)
+region_enabled = true
+region_rect = Rect2(6, 0, 108, 28)
 texture_filter = 1
 texture = ExtResource("3_wall")
 
