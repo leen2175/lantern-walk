@@ -24,6 +24,7 @@ Cloudflare Pages `_headers` file. Upload only the packaged directory
 From the project root:
 
 ```bash
+git lfs pull
 godot --headless --path . --export-release "LAN Web" build/web/index.html
 ```
 

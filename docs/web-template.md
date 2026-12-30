@@ -19,7 +19,8 @@ git lfs install   # once per machine
 git lfs pull
 ```
 
-If the file was not pulled, the export stops with
+Some machines skip LFS downloads on clone, so run the pull even in a fresh checkout. If the
+file was not pulled, the export stops with
 `Could not open template for export` and exits with an error.
 
 Only release exports use it. Debug exports still need the official templates.
