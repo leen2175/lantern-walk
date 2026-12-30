@@ -29,7 +29,7 @@
 
 ## Web / Cloudflare 部署
 
-Web 导出请用预设 **LAN Web**（单线程）。Cloudflare 免费档有单文件 25 MiB 限制，导出后需再跑打包脚本。步骤见 [docs/cloudflare-deploy.md](docs/cloudflare-deploy.md)。
+Web 导出请用预设 **LAN Web**（单线程）。导出后需再跑打包脚本：压缩并切开引擎 wasm、给静态文件加上内容哈希，并生成加载页所用的清单。步骤见 [docs/cloudflare-deploy.md](docs/cloudflare-deploy.md)。
 
 ## 参与贡献
 
