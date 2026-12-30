@@ -478,46 +478,40 @@ texture_filter = 1
 texture = ExtResource("26")
 
 [node name="West" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="WestVisual" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="East" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="EastVisual" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="NorthLeft" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="NorthLeftVisual" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="NorthRight" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="NorthRightVisual" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="SouthLeft" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="SouthLeftVisual" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="SouthRight" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="SouthRightVisual" parent="Courtyard/Walls"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="W0" type="CollisionShape2D" parent="Courtyard/Walls"]
 position = Vector2(-530, -416)
@@ -923,25 +917,22 @@ position = Vector2(-160, 388)
 next_scene_file = ""
 
 [node name="Tree" parent="Courtyard/Obstacles"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="TreeVisual" parent="Courtyard/Obstacles"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="Stone" parent="Courtyard/Obstacles"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="StoneVisual" parent="Courtyard/Obstacles"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="Stub" parent="Courtyard/Obstacles"]
-position = Vector2(0, -4000)
 disabled = true
 
 [node name="StubVisual" parent="Courtyard/Obstacles"]
-position = Vector2(0, -4000)
+visible = false
 
 [node name="YuanxiangHall" type="CollisionShape2D" parent="Courtyard/Obstacles"]
 position = Vector2(100, 300)

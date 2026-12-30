@@ -11,13 +11,11 @@
 | `wall_north_tile.png` `wall_south_tile.png` `wall_west_tile.png` `wall_east_tile.png` | 院墙平铺切片，取自对应院墙原图的整周期片段，供长墙按 `region_rect` + `texture_repeat` 平铺，砖缝不变形 |
 | `corridor_eave_tile.png` | 长廊檐口平铺切片，取自 `corridor_eave.png` 的整周期片段 |
 | `gate.png` | 院门 |
-| `door.png` | 旧木门，当前出口改用月洞门 |
 | `moon_gate.png` | 月洞门 |
 | `bamboo.png` | 竹丛 |
 | `lattice_window.png` | 漏窗 |
 | `pond.png` | 池水，带涟漪和荷叶 |
 | `pond_bank.png` | 池岸石边 |
-| `bridge.png` | 曲桥石板 |
 | `pillar.png` | 回廊柱 |
 | `stepping_stone.png` | 石径 |
 | `key.png` | 院子里的钥匙，原创像素绘制 |
