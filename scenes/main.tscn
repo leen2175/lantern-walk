@@ -27,6 +27,13 @@
 [ext_resource type="Texture2D" path="res://assets/flower_white.png" id="26_fwhite"]
 [ext_resource type="Texture2D" path="res://assets/plum_bush.png" id="27_plum"]
 [ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="28_step"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="29_examine"]
+
+[sub_resource type="RectangleShape2D" id="examine_hall"]
+size = Vector2(170, 80)
+
+[sub_resource type="RectangleShape2D" id="examine_pavilion"]
+size = Vector2(110, 80)
 
 [sub_resource type="RectangleShape2D" id="west_north"]
 size = Vector2(32, 462)
@@ -745,3 +752,25 @@ next_scene_file = "res://scenes/corridor.tscn"
 level_number = 1
 level_name = "庭院"
 theme_line = "提灯初行，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="QinianHallSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(0, 58)
+script = ExtResource("29_examine")
+spot_title = "祈年殿"
+spot_text = "三层圆檐缩在院子中央，夜里只照出檐下一角蓝金的彩画。"
+target_path = NodePath("../../QinianHallVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/QinianHallSpot"]
+shape = SubResource("examine_hall")
+
+[node name="ZuiwengSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(-450, 100)
+script = ExtResource("29_examine")
+spot_title = "醉翁亭"
+spot_text = "竹影里一座四角小亭，檐角翘起，像有人倚着竹杖打盹。"
+target_path = NodePath("../../ZuiwengPavilionVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/ZuiwengSpot"]
+shape = SubResource("examine_pavilion")

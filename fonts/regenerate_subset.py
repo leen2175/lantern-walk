@@ -32,7 +32,7 @@ EXPECTED_FAMILY = "Noto Sans SC"
 EXPECTED_VERSION = "2.004"
 
 # .tscn 里会显示成界面文字的属性；新增显示属性时在这里补上。
-SCENE_TEXT_PROPERTIES = ("text", "level_name", "theme_line")
+SCENE_TEXT_PROPERTIES = ("text", "level_name", "theme_line", "spot_title", "spot_text")
 # 值会被拼进界面文字的数字属性（如「第 %d 关」的关卡号）。
 SCENE_NUMBER_PROPERTIES = ("level_number",)
 

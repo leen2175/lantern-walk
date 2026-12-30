@@ -12,6 +12,7 @@ var _can_move := true
 var has_key := false
 
 @onready var _touch_move := get_node_or_null("../UI/TouchMove")
+@onready var _examine := get_node_or_null("../UI/Examine")
 
 const WalkGrid := preload("res://scripts/walk_grid.gd")
 var _grid = WalkGrid.new()
@@ -57,6 +58,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if _touch_move and _touch_move.covers(event.position):
+			return
+		if _examine and _examine.handles_click(event.position):
 			return
 		var world: Vector2 = get_viewport().get_canvas_transform().affine_inverse() * event.position
 		_set_click_destination(world)

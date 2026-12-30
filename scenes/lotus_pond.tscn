@@ -33,6 +33,10 @@
 [ext_resource type="Texture2D" path="res://assets/wall_east_tile.png" id="31"]
 [ext_resource type="Texture2D" path="res://assets/wall_north_tile.png" id="32"]
 [ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="33"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="34_examine"]
+
+[sub_resource type="RectangleShape2D" id="examine_hall"]
+size = Vector2(180, 80)
 
 [sub_resource type="RectangleShape2D" id="hall"]
 size = Vector2(160, 56)
@@ -1712,3 +1716,15 @@ position = Vector2(500, 20)
 level_number = 6
 level_name = "荷塘"
 theme_line = "绕过荷塘，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="YuanxiangHallSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(100, 345)
+script = ExtResource("34_examine")
+spot_title = "远香堂"
+spot_text = "堂前荷叶田田，夜风把荷香送过来，匾额上写着远香堂。"
+target_path = NodePath("../../YuanxiangHallVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/YuanxiangHallSpot"]
+shape = SubResource("examine_hall")

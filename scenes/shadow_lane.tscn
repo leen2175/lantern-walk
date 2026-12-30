@@ -30,6 +30,10 @@
 [ext_resource type="Texture2D" path="res://assets/stepping_stone.png" id="28_step"]
 [ext_resource type="Texture2D" path="res://assets/pond_bank.png" id="29_bank"]
 [ext_resource type="Texture2D" path="res://assets/lake_platform.png" id="30_platform"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="31_examine"]
+
+[sub_resource type="RectangleShape2D" id="examine_lake"]
+size = Vector2(130, 90)
 
 [sub_resource type="RectangleShape2D" id="screen"]
 size = Vector2(450, 28)
@@ -973,3 +977,15 @@ texture = ExtResource("18_flower")
 level_number = 3
 level_name = "影巷"
 theme_line = "留意光与影的线索"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="LakePavilionSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(-520, 130)
+script = ExtResource("31_examine")
+spot_title = "湖心亭"
+spot_text = "曲桥尽头的小亭贴着水面，灯影落在水里，随水纹轻轻晃。"
+target_path = NodePath("../../LakePavilionVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/LakePavilionSpot"]
+shape = SubResource("examine_lake")
