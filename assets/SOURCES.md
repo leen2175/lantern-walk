@@ -8,6 +8,8 @@
 | `tree.png` | 树冠和树干 |
 | `stone.png` | 太湖石，带孔洞的园石 |
 | `wall_west.png` `wall_east.png` `wall_north.png` `wall_south.png` `wall_stub.png` | 白粉墙和深色瓦檐；`wall_stub.png` 兼作影壁 |
+| `wall_north_tile.png` `wall_south_tile.png` `wall_west_tile.png` `wall_east_tile.png` | 院墙平铺切片，取自对应院墙原图的整周期片段，供长墙按 `region_rect` + `texture_repeat` 平铺，砖缝不变形 |
+| `corridor_eave_tile.png` | 长廊檐口平铺切片，取自 `corridor_eave.png` 的整周期片段 |
 | `gate.png` | 院门 |
 | `door.png` | 旧木门，当前出口改用月洞门 |
 | `moon_gate.png` | 月洞门 |

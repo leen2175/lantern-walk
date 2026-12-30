@@ -1182,7 +1182,9 @@ shape = SubResource("rock_a")
 
 [node name="RockeryAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-500, -300)
+position = Vector2(-500, -298)
+rotation = 0.08
+scale = Vector2(1.06, 0.96)
 
 texture_filter = 1
 
@@ -1195,9 +1197,11 @@ position = Vector2(-420, -250)
 shape = SubResource("rock_b")
 
 [node name="RockeryBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(-420, -250)
+position = Vector2(-418, -249)
+rotation = -0.11
+flip_h = true
+scale = Vector2(1.04, 0.95)
 
 texture_filter = 1
 
@@ -1211,7 +1215,9 @@ shape = SubResource("rock_c")
 
 [node name="RockeryCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-280, -220)
+position = Vector2(-278, -221)
+rotation = -0.09
+scale = Vector2(0.96, 1.05)
 
 texture_filter = 1
 
@@ -1224,9 +1230,11 @@ position = Vector2(40, -280)
 shape = SubResource("rock_b")
 
 [node name="RockeryEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(40, -280)
+position = Vector2(38, -281)
+rotation = 0.09
+flip_h = true
+scale = Vector2(0.95, 1.06)
 
 texture_filter = 1
 
@@ -1240,7 +1248,9 @@ shape = SubResource("rock_a")
 
 [node name="RockeryGVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(300, -280)
+position = Vector2(298, -280)
+rotation = -0.1
+scale = Vector2(0.94, 1.05)
 
 texture_filter = 1
 
@@ -1253,9 +1263,10 @@ position = Vector2(360, -160)
 shape = SubResource("rock_b")
 
 [node name="RockeryHVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-scale = Vector2(0.92, 1.06)
 
-position = Vector2(360, -160)
+position = Vector2(360, -158)
+rotation = -0.14
+scale = Vector2(0.92, 1.06)
 
 texture_filter = 1
 
@@ -1269,7 +1280,10 @@ shape = SubResource("rock_c")
 
 [node name="RockeryIVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-540, -140)
+position = Vector2(-541, -138)
+rotation = 0.12
+flip_h = true
+scale = Vector2(1.04, 0.94)
 
 texture_filter = 1
 
@@ -1282,9 +1296,11 @@ position = Vector2(-360, -80)
 shape = SubResource("rock_a")
 
 [node name="RockeryJVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(-360, -80)
+position = Vector2(-358, -82)
+rotation = 0.12
+flip_h = true
+scale = Vector2(0.97, 1.04)
 
 texture_filter = 1
 
@@ -1297,9 +1313,10 @@ position = Vector2(20, -140)
 shape = SubResource("rock_c")
 
 [node name="RockeryLVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-scale = Vector2(1.05, 0.94)
 
-position = Vector2(20, -140)
+position = Vector2(20, -142)
+rotation = -0.06
+scale = Vector2(1.05, 0.94)
 
 texture_filter = 1
 
@@ -1312,9 +1329,11 @@ position = Vector2(320, -40)
 shape = SubResource("rock_b")
 
 [node name="RockeryNVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(320, -40)
+position = Vector2(322, -40)
+rotation = 0.07
+flip_h = true
+scale = Vector2(1.05, 0.94)
 
 texture_filter = 1
 
@@ -1328,7 +1347,10 @@ shape = SubResource("rock_a")
 
 [node name="RockeryOVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-500, 20)
+position = Vector2(-500, 23)
+rotation = -0.07
+flip_h = true
+scale = Vector2(1.02, 0.97)
 
 texture_filter = 1
 
@@ -1341,9 +1363,11 @@ position = Vector2(-300, 20)
 shape = SubResource("rock_c")
 
 [node name="RockeryPVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(-300, 20)
+position = Vector2(-298, 21)
+rotation = 0.1
+flip_h = true
+scale = Vector2(0.95, 1.06)
 
 texture_filter = 1
 
@@ -1356,9 +1380,10 @@ position = Vector2(120, 40)
 shape = SubResource("rock_a")
 
 [node name="RockeryRVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-scale = Vector2(0.9, 1.08)
 
-position = Vector2(120, 40)
+position = Vector2(122, 40)
+rotation = 0.15
+scale = Vector2(0.9, 1.08)
 
 texture_filter = 1
 
@@ -1372,7 +1397,10 @@ shape = SubResource("rock_b")
 
 [node name="RockeryTVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-560, 120)
+position = Vector2(-562, 122)
+rotation = 0.12
+flip_h = true
+scale = Vector2(0.94, 1.04)
 
 texture_filter = 1
 
@@ -1385,9 +1413,11 @@ position = Vector2(-180, 140)
 shape = SubResource("rock_c")
 
 [node name="RockeryVVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(-180, 140)
+position = Vector2(-182, 140)
+rotation = -0.12
+flip_h = true
+scale = Vector2(1.06, 0.95)
 
 texture_filter = 1
 
@@ -1401,7 +1431,10 @@ shape = SubResource("rock_a")
 
 [node name="RockeryXVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(240, 160)
+position = Vector2(237, 161)
+rotation = -0.12
+flip_h = true
+scale = Vector2(1.05, 0.93)
 
 texture_filter = 1
 
@@ -1415,7 +1448,10 @@ shape = SubResource("rock_c")
 
 [node name="RockeryYVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-480, 240)
+position = Vector2(-479, 238)
+rotation = 0.08
+flip_h = true
+scale = Vector2(0.94, 1.04)
 
 texture_filter = 1
 
@@ -1428,9 +1464,10 @@ position = Vector2(-280, 250)
 shape = SubResource("rock_b")
 
 [node name="RockeryZVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-scale = Vector2(1.04, 0.95)
 
-position = Vector2(-280, 250)
+position = Vector2(-279, 249)
+rotation = -0.08
+scale = Vector2(1.04, 0.95)
 
 texture_filter = 1
 
@@ -1443,9 +1480,11 @@ position = Vector2(210, 200)
 shape = SubResource("rock_a")
 
 [node name="RockeryAAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
-flip_h = true
 
-position = Vector2(210, 200)
+position = Vector2(210, 198)
+rotation = 0.06
+flip_h = true
+scale = Vector2(0.96, 1.06)
 
 texture_filter = 1
 
@@ -1459,7 +1498,9 @@ shape = SubResource("rock_c")
 
 [node name="RockeryABVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(250, 300)
+position = Vector2(249, 301)
+rotation = -0.1
+scale = Vector2(1.05, 0.96)
 
 texture_filter = 1
 
@@ -1473,7 +1514,9 @@ shape = SubResource("rock_b")
 
 [node name="RockeryPocketN1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(424, 188)
+position = Vector2(423, 189)
+rotation = -0.12
+scale = Vector2(1.06, 0.96)
 
 texture_filter = 1
 
@@ -1487,7 +1530,9 @@ shape = SubResource("rock_a")
 
 [node name="RockeryPocketN2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(484, 192)
+position = Vector2(486, 193)
+rotation = 0.14
+scale = Vector2(0.9, 1.02)
 
 texture_filter = 1
 
@@ -1501,7 +1546,10 @@ shape = SubResource("rock_b")
 
 [node name="RockeryPocketE1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(508, 236)
+position = Vector2(510, 235)
+rotation = 0.1
+flip_h = true
+scale = Vector2(0.93, 1.05)
 
 texture_filter = 1
 
@@ -1515,7 +1563,10 @@ shape = SubResource("rock_a")
 
 [node name="RockeryPocketE2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(500, 284)
+position = Vector2(498, 286)
+rotation = -0.09
+flip_h = true
+scale = Vector2(1.04, 0.94)
 
 texture_filter = 1
 
@@ -1529,7 +1580,9 @@ shape = SubResource("rock_b")
 
 [node name="RockeryPocketS1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(430, 316)
+position = Vector2(428, 317)
+rotation = 0.13
+scale = Vector2(0.96, 0.94)
 
 texture_filter = 1
 
@@ -1543,7 +1596,9 @@ shape = SubResource("rock_c")
 
 [node name="RockeryPocketS2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(484, 318)
+position = Vector2(486, 317)
+rotation = 0.11
+scale = Vector2(0.95, 1.03)
 
 texture_filter = 1
 
@@ -1557,7 +1612,10 @@ shape = SubResource("rock_b")
 
 [node name="RockeryPocketW1Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(392, 176)
+position = Vector2(393, 178)
+rotation = -0.07
+flip_h = true
+scale = Vector2(1.03, 0.97)
 
 texture_filter = 1
 
@@ -1571,7 +1629,9 @@ shape = SubResource("rock_a")
 
 [node name="RockeryPocketW2Visual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(388, 324)
+position = Vector2(389, 322)
+rotation = 0.1
+scale = Vector2(0.95, 1.05)
 
 texture_filter = 1
 
@@ -1585,7 +1645,9 @@ shape = SubResource("rock_b")
 
 [node name="RockeryExitAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-620, 180)
+position = Vector2(-622, 179)
+rotation = 0.11
+scale = Vector2(0.95, 1.05)
 
 texture_filter = 1
 
@@ -1599,7 +1661,10 @@ shape = SubResource("rock_a")
 
 [node name="RockeryExitBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-640, 300)
+position = Vector2(-637, 300)
+rotation = -0.13
+flip_h = true
+scale = Vector2(1.07, 0.96)
 
 texture_filter = 1
 
@@ -1613,7 +1678,10 @@ shape = SubResource("rock_b")
 
 [node name="RockeryEntryAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(400, -140)
+position = Vector2(401, -139)
+rotation = -0.1
+flip_h = true
+scale = Vector2(1.05, 0.95)
 
 texture_filter = 1
 
@@ -1627,7 +1695,9 @@ shape = SubResource("rock_a")
 
 [node name="RockeryEntryBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(400, 80)
+position = Vector2(399, 82)
+rotation = -0.06
+scale = Vector2(0.93, 1.03)
 
 texture_filter = 1
 
@@ -1767,7 +1837,10 @@ shape = SubResource("stone")
 
 [node name="StonePathAVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-240, -40)
+position = Vector2(-238, -39)
+rotation = 0.1
+flip_h = true
+scale = Vector2(1.05, 0.96)
 
 texture_filter = 1
 
@@ -1781,7 +1854,10 @@ shape = SubResource("taihu")
 
 [node name="StonePathBVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(140, -20)
+position = Vector2(141, -18)
+rotation = -0.1
+flip_h = true
+scale = Vector2(1, 0.96)
 
 texture_filter = 1
 
@@ -1795,7 +1871,9 @@ shape = SubResource("stone")
 
 [node name="StonePathCVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-80, 200)
+position = Vector2(-81, 202)
+rotation = -0.12
+scale = Vector2(0.94, 1.05)
 
 texture_filter = 1
 
@@ -1809,7 +1887,9 @@ shape = SubResource("taihu")
 
 [node name="StonePathDVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(80, 220)
+position = Vector2(79, 219)
+rotation = 0.12
+scale = Vector2(0.96, 1.04)
 
 texture_filter = 1
 
@@ -1823,7 +1903,10 @@ shape = SubResource("taihu")
 
 [node name="StonePathEVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-420, -180)
+position = Vector2(-418, -179)
+rotation = 0.09
+flip_h = true
+scale = Vector2(1.04, 0.97)
 
 texture_filter = 1
 
@@ -1837,7 +1920,10 @@ shape = SubResource("stone")
 
 [node name="StonePathFVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(220, 80)
+position = Vector2(221, 79)
+rotation = -0.08
+flip_h = true
+scale = Vector2(0.97, 1.04)
 
 texture_filter = 1
 
@@ -1851,7 +1937,9 @@ shape = SubResource("stone")
 
 [node name="StonePathGVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(-140, -300)
+position = Vector2(-142, -299)
+rotation = 0.12
+scale = Vector2(1.06, 0.95)
 
 texture_filter = 1
 
@@ -1865,7 +1953,9 @@ shape = SubResource("taihu")
 
 [node name="StonePathHVisual" type="Sprite2D" parent="Courtyard/Obstacles"]
 
-position = Vector2(40, 80)
+position = Vector2(38, 81)
+rotation = -0.12
+scale = Vector2(0.97, 1.05)
 
 texture_filter = 1
 
