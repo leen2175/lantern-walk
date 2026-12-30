@@ -27,6 +27,10 @@
 [ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="25"]
 [ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="26"]
 [ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="27"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="28_examine"]
+
+[sub_resource type="RectangleShape2D" id="examine_tower"]
+size = Vector2(170, 80)
 
 [sub_resource type="RectangleShape2D" id="bamboo"]
 size = Vector2(36, 48)
@@ -2185,3 +2189,15 @@ level_number = 4
 level_name = "竹林"
 
 theme_line = "穿过竹影，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="YueyangTowerSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(-560, -265)
+script = ExtResource("28_examine")
+spot_title = "岳阳楼"
+spot_text = "三层高楼倚着竹林，红墙金瓦，匾额上三个字：岳阳楼。"
+target_path = NodePath("../../YueyangTowerVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/YueyangTowerSpot"]
+shape = SubResource("examine_tower")

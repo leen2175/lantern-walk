@@ -25,6 +25,10 @@
 [ext_resource type="Texture2D" path="res://assets/lattice_window.png" id="24"]
 [ext_resource type="Script" path="res://scripts/garden_lamp.gd" id="25"]
 [ext_resource type="Texture2D" path="res://assets/leaf_mark.svg" id="26"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="27_examine"]
+
+[sub_resource type="RectangleShape2D" id="examine_tower"]
+size = Vector2(170, 80)
 
 [sub_resource type="RectangleShape2D" id="rock_a"]
 size = Vector2(70, 52)
@@ -2398,3 +2402,15 @@ level_number = 5
 level_name = "假山"
 
 theme_line = "绕过假山，寻找钥匙"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="JianshanTowerSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(0, 358)
+script = ExtResource("27_examine")
+spot_title = "见山楼"
+spot_text = "小楼藏在假山南麓，花窗里透出山石的影子，匾上写着见山楼。"
+target_path = NodePath("../../JianshanTowerVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/JianshanTowerSpot"]
+shape = SubResource("examine_tower")

@@ -40,6 +40,10 @@
 [ext_resource type="Texture2D" path="res://assets/wall_south_tile.png" id="38_stile"]
 [ext_resource type="Texture2D" path="res://assets/wall_west_tile.png" id="39_wtile"]
 [ext_resource type="Texture2D" path="res://assets/corridor_eave_tile.png" id="40_eavetile"]
+[ext_resource type="Script" path="res://scripts/examine_spot.gd" id="41_examine"]
+
+[sub_resource type="RectangleShape2D" id="examine_paifang"]
+size = Vector2(140, 80)
 
 [sub_resource type="RectangleShape2D" id="side"]
 size = Vector2(32, 800)
@@ -1126,3 +1130,15 @@ texture = ExtResource("35_step")
 level_number = 2
 level_name = "回廊"
 theme_line = "读懂沿途的痕迹"
+
+[node name="ExamineSpots" type="Node2D" parent="Courtyard"]
+
+[node name="PaifangSpot" type="Area2D" parent="Courtyard/ExamineSpots"]
+position = Vector2(70, 80)
+script = ExtResource("41_examine")
+spot_title = "牌坊"
+spot_text = "回廊弯位立着一座木牌坊，漆色斑驳，是长廊里最老的东西。"
+target_path = NodePath("../../PaifangVisual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard/ExamineSpots/PaifangSpot"]
+shape = SubResource("examine_paifang")
