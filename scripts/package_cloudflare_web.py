@@ -6,25 +6,39 @@ custom Content-Encoding override on precompressed static assets. Our upload
 path also rejects single uploads over about 4 MB. This script:
 
   1. Copies the Godot Web export into an output directory.
-  2. Gzip-compresses the engine .wasm and splits the .gz into ~1.6 MB parts.
+  2. Brotli-compresses the engine .wasm and splits the .br into ~1.6 MB parts.
+     The game .pck is Brotli-compressed too: Cloudflare does not compress it.
   3. Renames every runtime asset with a content hash so browsers can cache
-     them forever. The wasm hash depends only on the engine binary, so a
-     content-only release keeps the same wasm URLs.
-  4. Rewrites index.html to the hashed names, injects the pack manifest, and
+     them forever. The wasm part names depend only on the engine binary (and the
+     Brotli encoder output), so a content-only release keeps the same wasm URLs.
+  4. Adds the small Brotli decoder used by browsers without native support.
+  5. Rewrites index.html to the hashed names, injects the pack manifest, and
      writes a Cloudflare Pages _headers file.
 
-No third-party dependencies. Requires Python 3.9+.
+Requires Python 3.9+ and the packages in scripts/requirements.txt. Compressing
+the engine at maximum quality takes a minute or two.
 """
 
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import json
 import shutil
 import sys
 from pathlib import Path
+
+try:
+    import brotli
+except ImportError:
+    raise SystemExit(
+        "Missing the 'brotli' package. Run: python3 -m pip install -r scripts/requirements.txt"
+    )
+
+BROTLI_DECODER = (
+    Path(__file__).resolve().parents[1]
+    / "web/vendor/tiny-brotli-dec/tiny-brotli-dec-wasm.wasm"
+)
 
 # Stay under the ~4 MB upload cap with headroom.
 PART_MAX_BYTES = 1_600_000
@@ -34,12 +48,8 @@ ASSET_DIR = "a"
 
 PACK_MARKER = "<!-- lantern-walk pack manifest -->"
 
-CONTENT_TYPES = {
-    ".wasm": "application/wasm",
-    ".pck": "application/octet-stream",
-}
-
-# Godot still requests these logical names; the page maps them to hashed URLs.
+# Godot still requests these logical names; the page maps them to hashed URLs
+# and decompresses them.
 MAPPED_LOGICAL_NAMES = ("index.pck",)
 # AudioWorklet.addModule() does not use window.fetch, so these keep stable names.
 WORKLET_NAMES = (
@@ -52,8 +62,9 @@ def human_mib(n: int) -> str:
     return f"{n / (1024 * 1024):.3f} MiB"
 
 
-def gzip_bytes(data: bytes) -> bytes:
-    return gzip.compress(data, compresslevel=9, mtime=0)
+def brotli_bytes(data: bytes) -> bytes:
+    # 16 MiB is the largest window that standard Brotli decoders accept.
+    return brotli.compress(data, quality=11, lgwin=24)
 
 
 def content_hash(data: bytes) -> str:
@@ -161,24 +172,30 @@ def package(src: Path, dst: Path, part_max_bytes: int) -> dict:
     hashed_urls: list[str] = []
     total_bytes = 0
 
-    # Engine wasm: hash the uncompressed binary so content-only releases keep
-    # the same wasm URLs. Gzip + split for the upload size cap.
+    # Each part is named by its own bytes. Naming parts by the raw binary would let
+    # a browser mix cached parts from two encoder versions or part sizes.
     wasm_raw = wasm_path.read_bytes()
     wasm_digest = content_hash(wasm_raw)
-    wasm_gz = gzip_bytes(wasm_raw)
-    wasm_chunks = split_chunks(wasm_gz, part_max_bytes)
+    wasm_br = brotli_bytes(wasm_raw)
+    wasm_chunks = split_chunks(wasm_br, part_max_bytes)
     wasm_parts: list[str] = []
     wasm_part_bytes: list[int] = []
     for i, chunk in enumerate(wasm_chunks):
-        part_name = f"index.wasm.{wasm_digest}.gz.part{i}"
+        part_name = f"index.wasm.{content_hash(chunk)}.br.part{i}"
         (asset_root / part_name).write_bytes(chunk)
         url = f"{ASSET_DIR}/{part_name}"
         wasm_parts.append(url)
         wasm_part_bytes.append(len(chunk))
         hashed_urls.append(url)
         total_bytes += len(chunk)
-        report_rows.append((url, len(chunk), f"gzip-part{i}"))
-    report_rows.append(("index.wasm", len(wasm_raw), "REMOVED (served via gzip parts)"))
+        report_rows.append((url, len(chunk), f"brotli-part{i}"))
+    report_rows.append(("index.wasm", len(wasm_raw), "REMOVED (served via brotli parts)"))
+
+    decoder = BROTLI_DECODER.read_bytes()
+    decoder_url = f"{ASSET_DIR}/{hashed_name('brotli-decoder.wasm', content_hash(decoder))}"
+    (dst / decoder_url).write_bytes(decoder)
+    hashed_urls.append(decoder_url)
+    report_rows.append((decoder_url, len(decoder), "brotli decoder, only fetched when needed"))
 
     for path in sorted(src.iterdir()):
         if not path.is_file() or path.name in {"index.html", "index.wasm", "index.png"}:
@@ -194,8 +211,11 @@ def package(src: Path, dst: Path, part_max_bytes: int) -> dict:
             report_rows.append((f"{ASSET_DIR}/{path.name}", len(data), "worklet"))
             total_bytes += len(data)
             continue
-        digest = content_hash(data)
-        out_name = hashed_name(path.name, digest)
+        if path.name in MAPPED_LOGICAL_NAMES:
+            data = brotli_bytes(data)
+            out_name = hashed_name(path.name, content_hash(data)) + ".br"
+        else:
+            out_name = hashed_name(path.name, content_hash(data))
         (asset_root / out_name).write_bytes(data)
         url = f"{ASSET_DIR}/{out_name}"
         replacements[path.name] = url
@@ -212,11 +232,11 @@ def package(src: Path, dst: Path, part_max_bytes: int) -> dict:
     html = rewrite_html_refs(html, replacements)
     engine_js_bytes = (src / "index.js").stat().st_size if (src / "index.js").is_file() else 0
     manifest = {
+        "brotliDecoder": decoder_url,
         "engineJsBytes": engine_js_bytes,
         "files": files_map,
         "totalBytes": total_bytes,
         "wasm": {
-            "contentType": CONTENT_TYPES[".wasm"],
             "logicalName": "index.wasm",
             "originalBytes": len(wasm_raw),
             "partBytes": wasm_part_bytes,
@@ -291,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
         "--part-size",
         type=int,
         default=PART_MAX_BYTES,
-        help=f"Maximum gzip part size in bytes (default: {PART_MAX_BYTES})",
+        help=f"Maximum wasm part size in bytes (default: {PART_MAX_BYTES})",
     )
     parser.add_argument(
         "--threshold",

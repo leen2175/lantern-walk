@@ -266,6 +266,20 @@ body {
 			if (!pack) return;
 			const origFetch = window.fetch.bind(window);
 			window.__lanternOrigFetch = origFetch;
+			try {
+				new DecompressionStream("brotli");
+				window.__lanternNativeBrotli = true;
+			} catch (_) {
+				window.__lanternBrotliModule = origFetch(pack.brotliDecoder).then(function (response) {
+					if (!response.ok) throw new Error("bad status " + response.status);
+					return response.arrayBuffer();
+				}).then(function (bytes) {
+					return WebAssembly.compile(bytes);
+				});
+				window.__lanternBrotliModule.catch(function () {
+					window.__lanternLoadFailed = true;
+				});
+			}
 			if (pack.wasm && pack.wasm.parts) {
 				window.__lanternWasmParts = pack.wasm.parts.map(function (url) {
 					const pending = origFetch(url);
@@ -362,54 +376,40 @@ const engine = new Engine(GODOT_CONFIG);
 		showError("加载失败，请检查网络后重试。");
 	}
 
-	async function readWithProgress(response) {
-		if (!response.ok) {
-			throw new Error("bad status " + response.status);
-		}
-		if (!response.body || !response.body.getReader) {
-			const buf = await response.arrayBuffer();
-			addBytes(buf.byteLength);
-			return buf;
-		}
-		const reader = response.body.getReader();
-		const chunks = [];
-		let size = 0;
-		while (true) {
-			const step = await reader.read();
-			if (step.done) break;
-			chunks.push(step.value);
-			size += step.value.byteLength;
-			addBytes(step.value.byteLength);
-		}
-		const out = new Uint8Array(size);
-		let offset = 0;
-		for (const chunk of chunks) {
-			out.set(chunk, offset);
-			offset += chunk.byteLength;
-		}
-		return out.buffer;
-	}
-
-	function orderedPartStream(partPromises) {
+	// Reads one part as it arrives, so the meter covers parts still waiting to be decoded.
+	function countedPartStream(pending) {
 		return new ReadableStream({
 			async start(controller) {
 				try {
-					for (const pending of partPromises) {
-						const response = await pending;
-						if (!response.ok) {
-							throw new Error("part failed");
-						}
-						if (!response.body || !response.body.getReader) {
-							const buf = new Uint8Array(await response.arrayBuffer());
-							addBytes(buf.byteLength);
-							controller.enqueue(buf);
-							continue;
-						}
-						const reader = response.body.getReader();
+					const response = await pending;
+					if (!response.ok) {
+						throw new Error("bad status " + response.status);
+					}
+					const reader = response.body.getReader();
+					while (true) {
+						const step = await reader.read();
+						if (step.done) break;
+						addBytes(step.value.byteLength);
+						controller.enqueue(step.value);
+					}
+					controller.close();
+				} catch (err) {
+					controller.error(err);
+				}
+			},
+		});
+	}
+
+	function orderedPartStream(partPromises) {
+		const parts = partPromises.map(countedPartStream);
+		return new ReadableStream({
+			async start(controller) {
+				try {
+					for (const part of parts) {
+						const reader = part.getReader();
 						while (true) {
 							const step = await reader.read();
 							if (step.done) break;
-							addBytes(step.value.byteLength);
 							controller.enqueue(step.value);
 						}
 					}
@@ -421,42 +421,74 @@ const engine = new Engine(GODOT_CONFIG);
 		});
 	}
 
-	let wasmResponsePromise = null;
-	const fileResponsePromises = {};
-
-	function wasmStreamingResponse() {
-		if (!wasmResponsePromise) {
-			wasmResponsePromise = Promise.resolve().then(function () {
-				const parts = window.__lanternWasmParts;
-				if (!parts || !parts.length) {
-					throw new Error("missing wasm parts");
-				}
-				const compressed = orderedPartStream(parts);
-				const decompressed = compressed.pipeThrough(new DecompressionStream("gzip"));
-				return new Response(decompressed, {
-					status: 200,
-					statusText: "OK",
-					headers: { "Content-Type": "application/wasm" },
+	// Streams through the bundled WebAssembly Brotli decoder.
+	function bundledBrotliStream() {
+		const OUT_SIZE = 256 * 1024;
+		const DONE = 1;
+		const NEEDS_MORE_OUTPUT = 3;
+		let c;
+		let state;
+		let vars;
+		let out;
+		let input = 0;
+		let inputSize = 0;
+		let result = 0;
+		return new TransformStream({
+			start: async function () {
+				const instance = await WebAssembly.instantiate(await window.__lanternBrotliModule, {
+					env: { memory_grown: function () {} },
 				});
-			});
-		}
-		return wasmResponsePromise;
+				c = instance.exports;
+				state = c.BrotliDecoderCreateInstance(0, 0, 0);
+				// Four uint32 in/out params: available_in, next_in, available_out, next_out.
+				vars = c.malloc(16);
+				out = c.malloc(OUT_SIZE);
+			},
+			transform: function (chunk, controller) {
+				if (chunk.byteLength > inputSize) {
+					c.free(input);
+					inputSize = chunk.byteLength;
+					input = c.malloc(inputSize);
+				}
+				new Uint8Array(c.memory.buffer).set(chunk, input);
+				new Uint32Array(c.memory.buffer, vars, 2).set([chunk.byteLength, input]);
+				do {
+					new Uint32Array(c.memory.buffer, vars + 8, 2).set([OUT_SIZE, out]);
+					result = c.BrotliDecoderDecompressStream(state, vars, vars + 4, vars + 8, vars + 12, 0);
+					if (result === 0) throw new Error("corrupt brotli data");
+					// Decoding can grow the memory, which detaches earlier views.
+					const size = OUT_SIZE - new Uint32Array(c.memory.buffer, vars + 8, 1)[0];
+					if (size) controller.enqueue(new Uint8Array(c.memory.buffer, out, size).slice());
+				} while (result === NEEDS_MORE_OUTPUT);
+			},
+			flush: function () {
+				if (result !== DONE) throw new Error("truncated brotli data");
+			},
+		});
 	}
 
-	function fileResponsePromise(name) {
-		if (!fileResponsePromises[name]) {
-			const pending = (window.__lanternPrefetch && window.__lanternPrefetch[name])
-				? window.__lanternPrefetch[name]
-				: origFetch(pack.files[name]);
-			fileResponsePromises[name] = pending.then(function (response) {
-				if (!response.ok) throw new Error("bad status " + response.status);
-				return response;
-			});
-		}
-		return fileResponsePromises[name];
+	function brotliResponse(partPromises, contentType) {
+		const decoder = window.__lanternNativeBrotli
+			? new DecompressionStream("brotli")
+			: bundledBrotliStream();
+		// The engine never settles when a response body fails, so report it here.
+		orderedPartStream(partPromises).pipeTo(decoder.writable).catch(function (err) {
+			console.error(err);
+			window.__lanternLoadFailed = true;
+		});
+		return new Response(decoder.readable, {
+			status: 200,
+			statusText: "OK",
+			headers: { "Content-Type": contentType },
+		});
 	}
 
 	if (pack) {
+		const responses = {};
+		responses[pack.wasm.logicalName] = brotliResponse(window.__lanternWasmParts, "application/wasm");
+		Object.keys(pack.files).forEach(function (name) {
+			responses[name] = brotliResponse([window.__lanternPrefetch[name]], "application/octet-stream");
+		});
 		window.fetch = function (input, init) {
 			const href = typeof input === "string" ? input
 				: (input && typeof input.url === "string" ? input.url : String(input));
@@ -466,29 +498,11 @@ const engine = new Engine(GODOT_CONFIG);
 			} catch (_) {
 				return origFetch(input, init);
 			}
-			if (pack.wasm && name === pack.wasm.logicalName) {
-				return wasmStreamingResponse();
-			}
-			if (pack.files && Object.prototype.hasOwnProperty.call(pack.files, name)) {
-				return fileResponsePromise(name).then(function (response) {
-					return response.clone();
-				}).then(function (response) {
-					readWithProgress(response.clone()).catch(function () {});
-					return response;
-				});
+			if (Object.prototype.hasOwnProperty.call(responses, name)) {
+				return Promise.resolve(responses[name]);
 			}
 			return origFetch(input, init);
 		};
-		wasmStreamingResponse().catch(function () {
-			showError("加载失败，请检查网络后重试。");
-		});
-		Object.keys(pack.files || {}).forEach(function (name) {
-			fileResponsePromise(name).then(function (response) {
-				return readWithProgress(response.clone());
-			}).catch(function () {
-				showError("加载失败，请检查网络后重试。");
-			});
-		});
 		if (pack.engineJsBytes) addBytes(pack.engineJsBytes);
 	}
 

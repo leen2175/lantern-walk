@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Sanity checks for the Cloudflare packager. Run from the repo root:
 
+    python3 -m pip install -r scripts/requirements.txt
     python3 tests/test_package_cloudflare_web.py
 """
 
 from __future__ import annotations
 
-import gzip
 import importlib.util
 import os
 import tempfile
 import unittest
 from pathlib import Path
+
+import brotli
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -54,10 +56,17 @@ class PackagerTest(unittest.TestCase):
             parts = manifest["wasm"]["parts"]
             self.assertGreater(len(parts), 1)
             merged = b"".join((dst / part).read_bytes() for part in parts)
-            self.assertEqual(gzip.decompress(merged), wasm)
+            self.assertEqual(brotli.decompress(merged), wasm)
             for part in parts:
                 self.assertLessEqual((dst / part).stat().st_size, 800)
                 self.assertTrue(part.startswith("a/index.wasm."))
+                self.assertIn(pkg.content_hash((dst / part).read_bytes()), part)
+
+            pck_url = manifest["files"]["index.pck"]
+            self.assertEqual(brotli.decompress((dst / pck_url).read_bytes()), b"pck-bytes")
+            self.assertEqual(
+                (dst / manifest["brotliDecoder"]).read_bytes(), pkg.BROTLI_DECODER.read_bytes()
+            )
 
             html = (dst / "index.html").read_text(encoding="utf-8")
             self.assertIn("window.LANTERN_PACK", html)

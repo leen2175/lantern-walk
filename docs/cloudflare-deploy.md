@@ -3,10 +3,10 @@
 Godot’s official Web template produces an `index.wasm` that is larger than Cloudflare
 Pages / Workers Static Assets’ **25 MiB per-file** limit. Our upload path also
 rejects a single upload over about **4 MB**. Cloudflare does not let you set
-`Content-Encoding: gzip` on precompressed static files and have the browser
+`Content-Encoding: br` on precompressed static files and have the browser
 decode them automatically.
 
-This repo’s packaging step gzip-compresses the engine wasm, splits it into
+This repo’s packaging step Brotli-compresses the engine wasm, splits it into
 parts of at most **1,600,000 bytes**, hashes every runtime asset, and writes a
 Cloudflare Pages `_headers` file. Upload only the packaged directory
 (`build/web-cf/`), never the raw Godot export.
@@ -14,7 +14,7 @@ Cloudflare Pages `_headers` file. Upload only the packaged directory
 ## Requirements
 
 - **Godot 4.8 stable** with Web export templates installed
-- Python 3.9+ (stdlib only; no pip packages)
+- Python 3.9+ and the `brotli` package: `python3 -m pip install -r scripts/requirements.txt`
 - Export preset **`LAN Web`** (`variant/thread_support=false` in `export_presets.cfg`)
 - The slim release template, fetched with `git lfs pull`
   (see [web-template.md](web-template.md))
@@ -57,24 +57,39 @@ python3 scripts/package_cloudflare_web.py \
 The script:
 
 - Copies the export into `build/web-cf/`
-- Gzip-compresses `index.wasm` and splits the `.gz` into
-  `a/index.wasm.<hash>.gz.part0`, `part1`, … of at most **1,600,000 bytes**
+- Brotli-compresses `index.wasm` at maximum quality (this takes a minute or two)
+  and splits the `.br` into `a/index.wasm.<hash>.br.part0`, `part1`, … of at most
+  **1,600,000 bytes**
+- Brotli-compresses `index.pck` into `a/index.<hash>.pck.br`, because Cloudflare
+  sends `application/octet-stream` files uncompressed
+- Copies the Brotli decoder from `web/vendor/tiny-brotli-dec/` to
+  `a/brotli-decoder.<hash>.wasm`
 - Renames every other runtime file to `a/<stem>.<hash><suffix>`
-- Hashes the wasm from the uncompressed engine binary, so a release that only
-  changes game content keeps the same wasm URLs
+- Names each wasm part by its own content. The encoder is deterministic, so a
+  release that only changes game content keeps the same wasm URLs. Upgrading the
+  `brotli` package can change them once
 - Rewrites `index.html` to the hashed names and injects `window.LANTERN_PACK`
 - Writes `_headers` so hashed files are `Cache-Control: public, max-age=31536000, immutable`
   while `/` and `/index.html` stay `max-age=0, must-revalidate`
 - Prints every output file size and confirms max size is under the upload cap
 
 The loading page fetches the wasm parts in parallel as soon as the manifest is
-parsed, decompresses with `DecompressionStream('gzip')` while the parts arrive,
-and reports progress from the actual downloaded bytes.
+parsed, decompresses them while they arrive, and reports progress from the actual
+downloaded bytes. It uses `DecompressionStream('brotli')` where the browser has it
+(Firefox 147+, Safari 18.4+). Other browsers, including Chrome and Edge, download
+the small bundled decoder and stream through that instead.
+
+### Why not let Cloudflare compress the parts?
+
+Pages does compress `application/wasm` at the edge, but at a fast Brotli level
+(about quality 3–4). For this engine that is about 8.9 MB instead of 6.7 MB. Those
+responses also have no `Content-Length`, and the page would only see decompressed
+byte counts.
 
 ## 3. Local smoke test (matches Cloudflare behavior)
 
 Serve the packaged tree with a plain static server — **no** COOP/COEP headers and
-**no** `Content-Encoding: gzip` on `.gz` files:
+**no** `Content-Encoding` on the `.br` files:
 
 ```bash
 python3 -m http.server 8080 --directory build/web-cf
