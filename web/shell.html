@@ -376,26 +376,40 @@ const engine = new Engine(GODOT_CONFIG);
 		showError("加载失败，请检查网络后重试。");
 	}
 
-	function orderedPartStream(partPromises) {
+	// Reads one part as it arrives, so the meter covers parts still waiting to be decoded.
+	function countedPartStream(pending) {
 		return new ReadableStream({
 			async start(controller) {
 				try {
-					for (const pending of partPromises) {
-						const response = await pending;
-						if (!response.ok) {
-							throw new Error("part failed");
-						}
-						if (!response.body || !response.body.getReader) {
-							const buf = new Uint8Array(await response.arrayBuffer());
-							addBytes(buf.byteLength);
-							controller.enqueue(buf);
-							continue;
-						}
-						const reader = response.body.getReader();
+					const response = await pending;
+					if (!response.ok) {
+						throw new Error("bad status " + response.status);
+					}
+					const reader = response.body.getReader();
+					while (true) {
+						const step = await reader.read();
+						if (step.done) break;
+						addBytes(step.value.byteLength);
+						controller.enqueue(step.value);
+					}
+					controller.close();
+				} catch (err) {
+					controller.error(err);
+				}
+			},
+		});
+	}
+
+	function orderedPartStream(partPromises) {
+		const parts = partPromises.map(countedPartStream);
+		return new ReadableStream({
+			async start(controller) {
+				try {
+					for (const part of parts) {
+						const reader = part.getReader();
 						while (true) {
 							const step = await reader.read();
 							if (step.done) break;
-							addBytes(step.value.byteLength);
 							controller.enqueue(step.value);
 						}
 					}
